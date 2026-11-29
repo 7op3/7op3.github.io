@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-11-28T20:29:19.276Z",
+  "fetchedAt": "2026-11-29T07:52:15.136Z",
   "user": "ropeburns",
   "profileUrl": "https://www.last.fm/user/ropeburns",
   "stats": {
-    "playcount": 86445
+    "playcount": 86464
   },
   "topArtists": [
     {
@@ -14,25 +14,25 @@
     },
     {
       "name": "xaviersobased",
-      "plays": 5520,
+      "plays": 5522,
       "url": "https://www.last.fm/music/xaviersobased",
       "image": ""
     },
     {
       "name": "Kuru",
-      "plays": 3034,
+      "plays": 3035,
       "url": "https://www.last.fm/music/Kuru",
       "image": ""
     },
     {
       "name": "Tropes",
-      "plays": 2982,
+      "plays": 2984,
       "url": "https://www.last.fm/music/Tropes",
       "image": ""
     },
     {
       "name": "Yuke",
-      "plays": 2862,
+      "plays": 2864,
       "url": "https://www.last.fm/music/Yuke",
       "image": ""
     },
@@ -44,7 +44,7 @@
     },
     {
       "name": "Lucy Bedroque",
-      "plays": 2510,
+      "plays": 2512,
       "url": "https://www.last.fm/music/Lucy+Bedroque",
       "image": ""
     },
@@ -62,7 +62,7 @@
     },
     {
       "name": "heartstopmiami",
-      "plays": 2412,
+      "plays": 2414,
       "url": "https://www.last.fm/music/heartstopmiami",
       "image": ""
     },
@@ -74,13 +74,13 @@
     },
     {
       "name": "osquinn",
-      "plays": 1734,
+      "plays": 1735,
       "url": "https://www.last.fm/music/osquinn",
       "image": ""
     },
     {
       "name": "ksuuvi",
-      "plays": 1732,
+      "plays": 1733,
       "url": "https://www.last.fm/music/ksuuvi",
       "image": ""
     },
@@ -325,7 +325,7 @@
     {
       "name": "#sameone2",
       "artist": "ksuuvi",
-      "plays": 1458,
+      "plays": 1459,
       "url": "https://www.last.fm/music/ksuuvi/%23sameone2",
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/766e55c555a194a1195bbfa08dd13842.jpg"
     },
@@ -388,7 +388,7 @@
     {
       "name": "SISTERHOOD",
       "artist": "Lucy Bedroque",
-      "plays": 988,
+      "plays": 989,
       "url": "https://www.last.fm/music/Lucy+Bedroque/SISTERHOOD",
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/88ea705e99c07e1a0cab9c82e4f89574.jpg"
     },
@@ -428,6 +428,13 @@
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/ed7440c5486d6a1e63cc11a883ccb0b3.png"
     },
     {
+      "name": "Cheetah World 2",
+      "artist": "Yuke",
+      "plays": 766,
+      "url": "https://www.last.fm/music/Yuke/Cheetah+World+2",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/e2cae905c072e944733d47855de68a5a.jpg"
+    },
+    {
       "name": "stay true forever",
       "artist": "Kuru",
       "plays": 765,
@@ -440,13 +447,6 @@
       "plays": 765,
       "url": "https://www.last.fm/music/Tropes/Aero+Manic",
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/0b686d9435a05eca7fb95a77201c43c8.jpg"
-    },
-    {
-      "name": "Cheetah World 2",
-      "artist": "Yuke",
-      "plays": 765,
-      "url": "https://www.last.fm/music/Yuke/Cheetah+World+2",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/e2cae905c072e944733d47855de68a5a.jpg"
     },
     {
       "name": "unmusique",
@@ -591,7 +591,7 @@
     {
       "name": "xavier",
       "artist": "xaviersobased",
-      "plays": 374,
+      "plays": 375,
       "url": "https://www.last.fm/music/xaviersobased/xavier",
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/422eec2835825a60381f51df77aeed9b.jpg"
     },
@@ -654,7 +654,7 @@
     {
       "name": "lowlife",
       "artist": "osquinn",
-      "plays": 298,
+      "plays": 299,
       "url": "https://www.last.fm/music/osquinn/lowlife",
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/d7904189e6162a14103909a0e98c9423.jpg"
     }
@@ -794,6 +794,13 @@
       "image": ""
     },
     {
+      "name": "world is Yours",
+      "artist": "Tropes",
+      "plays": 142,
+      "url": "https://www.last.fm/music/Tropes/_/world+is+Yours",
+      "image": ""
+    },
+    {
       "name": "far",
       "artist": "xaviersobased",
       "plays": 142,
@@ -805,13 +812,6 @@
       "artist": "xaviersobased",
       "plays": 142,
       "url": "https://www.last.fm/music/xaviersobased/_/patchmade",
-      "image": ""
-    },
-    {
-      "name": "world is Yours",
-      "artist": "Tropes",
-      "plays": 141,
-      "url": "https://www.last.fm/music/Tropes/_/world+is+Yours",
       "image": ""
     },
     {
@@ -1013,14 +1013,175 @@
   ],
   "recentTracks": [
     {
+      "name": "DTNS",
+      "artist": "osquinn",
+      "album": "lowlife",
+      "url": "https://www.last.fm/music/osquinn/_/DTNS",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/d7904189e6162a14103909a0e98c9423.jpg",
+      "date": "28 Nov 2026, 21:10",
+      "uts": 1795900254
+    },
+    {
+      "name": "USE YOUR WINGS",
+      "artist": "Lucy Bedroque",
+      "album": "SISTERHOOD",
+      "url": "https://www.last.fm/music/Lucy+Bedroque/_/USE+YOUR+WINGS",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/88ea705e99c07e1a0cab9c82e4f89574.jpg",
+      "date": "28 Nov 2026, 21:06",
+      "uts": 1795900001
+    },
+    {
+      "name": "13A. K LiKE MEDLEY",
+      "artist": "heartstopmiami",
+      "album": "MiSS SWAMP",
+      "url": "https://www.last.fm/music/heartstopmiami/_/13A.+K+LiKE+MEDLEY",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/95b4a9599bd8756e9357eae778b663cc.jpg",
+      "date": "28 Nov 2026, 21:02",
+      "uts": 1795899764
+    },
+    {
+      "name": "Antagonists",
+      "artist": "Tropes",
+      "album": "Antagonists",
+      "url": "https://www.last.fm/music/Tropes/_/Antagonists",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/065820b1e580fbddf4538eba6219bdc3.jpg",
+      "date": "28 Nov 2026, 21:00",
+      "uts": 1795899607
+    },
+    {
+      "name": "Stone In Focus",
+      "artist": "Lucy Bedroque",
+      "album": "C",
+      "url": "https://www.last.fm/music/Lucy+Bedroque/_/Stone+In+Focus",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/fe70a827d3d057c3d88382d2c86ba696.jpg",
+      "date": "28 Nov 2026, 20:57",
+      "uts": 1795899458
+    },
+    {
+      "name": "NBA Jam",
+      "artist": "heartstopmiami",
+      "album": "S.M.H.",
+      "url": "https://www.last.fm/music/heartstopmiami/_/NBA+Jam",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/1d6f3ce258e53c75d790360c5da3225a.jpg",
+      "date": "28 Nov 2026, 20:55",
+      "uts": 1795899351
+    },
+    {
+      "name": "Serotonin",
+      "artist": "Yuke",
+      "album": "Cheetah World 3",
+      "url": "https://www.last.fm/music/Yuke/_/Serotonin",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/3038c7d7576fb2ed4f7699d5b815ea13.jpg",
+      "date": "28 Nov 2026, 20:54",
+      "uts": 1795899252
+    },
+    {
+      "name": "IDONTREALLYTHINKIMSAFE",
+      "artist": "DYINGHILL",
+      "album": "FELIX, Vol. 2",
+      "url": "https://www.last.fm/music/DYINGHILL/_/IDONTREALLYTHINKIMSAFE",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/6930640e6a5544323fa3bd77cc3a8f8b.jpg",
+      "date": "28 Nov 2026, 20:52",
+      "uts": 1795899144
+    },
+    {
+      "name": "walk around it",
+      "artist": "xaviersobased",
+      "album": "reivax",
+      "url": "https://www.last.fm/music/xaviersobased/_/walk+around+it",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/1cf5757fdd3c19b8c7bf8c6895670833.jpg",
+      "date": "28 Nov 2026, 20:50",
+      "uts": 1795899026
+    },
+    {
+      "name": "r u dumb??",
+      "artist": "Young Eman",
+      "album": "Steeze Kills.",
+      "url": "https://www.last.fm/music/Young+Eman/_/r+u+dumb%3F%3F",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/20e9d49004b6880716718991ba6376e4.jpg",
+      "date": "28 Nov 2026, 20:48",
+      "uts": 1795898903
+    },
+    {
+      "name": "stereo",
+      "artist": "ksuuvi",
+      "album": "#sameone2",
+      "url": "https://www.last.fm/music/ksuuvi/_/stereo",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/766e55c555a194a1195bbfa08dd13842.jpg",
+      "date": "28 Nov 2026, 20:46",
+      "uts": 1795898804
+    },
+    {
+      "name": "dolce gabbana",
+      "artist": "Xang",
+      "album": "GroakdontCroak vol. 1",
+      "url": "https://www.last.fm/music/Xang/_/dolce+gabbana",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/284aa76d0d27edc3bf3d8b02ec0a6329.jpg",
+      "date": "28 Nov 2026, 20:44",
+      "uts": 1795898672
+    },
+    {
+      "name": "PLEXIGLASS",
+      "artist": "DYINGHILL",
+      "album": "HORROR RADIO: BETWEEN THE EYE",
+      "url": "https://www.last.fm/music/DYINGHILL/_/PLEXIGLASS",
+      "image": "",
+      "date": "28 Nov 2026, 20:42",
+      "uts": 1795898555
+    },
+    {
+      "name": "off da hook",
+      "artist": "Xang",
+      "album": "GroakdontCroak vol. 1",
+      "url": "https://www.last.fm/music/Xang/_/off+da+hook",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/284aa76d0d27edc3bf3d8b02ec0a6329.jpg",
+      "date": "28 Nov 2026, 20:40",
+      "uts": 1795898441
+    },
+    {
+      "name": "world is Yours",
+      "artist": "Tropes",
+      "album": "world is Yours",
+      "url": "https://www.last.fm/music/Tropes/_/world+is+Yours",
+      "image": "",
+      "date": "28 Nov 2026, 20:38",
+      "uts": 1795898309
+    },
+    {
+      "name": "Shibuya transfer",
+      "artist": "Kuru",
+      "album": "Backstage Hologram",
+      "url": "https://www.last.fm/music/Kuru/_/Shibuya+transfer",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/c10941bd2c9446944e46b2bacd35cd5c.jpg",
+      "date": "28 Nov 2026, 20:35",
+      "uts": 1795898146
+    },
+    {
+      "name": "Wheel Man",
+      "artist": "xaviersobased",
+      "album": "xavier",
+      "url": "https://www.last.fm/music/xaviersobased/_/Wheel+Man",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/422eec2835825a60381f51df77aeed9b.jpg",
+      "date": "28 Nov 2026, 20:32",
+      "uts": 1795897957
+    },
+    {
+      "name": "sydney runner",
+      "artist": "bbyazul",
+      "album": "sydney runner",
+      "url": "https://www.last.fm/music/bbyazul/_/sydney+runner",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/73d23bb20316e0b43a6effb18ac5147c.jpg",
+      "date": "28 Nov 2026, 20:30",
+      "uts": 1795897825
+    },
+    {
       "name": "backstabber",
       "artist": "Yuke",
       "album": "Cheetah World 2",
       "url": "https://www.last.fm/music/Yuke/_/backstabber",
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/e2cae905c072e944733d47855de68a5a.jpg",
-      "date": "",
-      "uts": 0,
-      "nowPlaying": true
+      "date": "28 Nov 2026, 20:28",
+      "uts": 1795897716
     },
     {
       "name": "same language",
@@ -1300,177 +1461,6 @@
       "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/766e55c555a194a1195bbfa08dd13842.jpg",
       "date": "28 Nov 2026, 19:21",
       "uts": 1795893673
-    },
-    {
-      "name": "viva la vida",
-      "artist": "Gunk",
-      "album": "viva la vida",
-      "url": "https://www.last.fm/music/Gunk/_/viva+la+vida",
-      "image": "",
-      "date": "28 Nov 2026, 19:18",
-      "uts": 1795893538
-    },
-    {
-      "name": "Rolled1",
-      "artist": "prettifun",
-      "album": "FunHouse",
-      "url": "https://www.last.fm/music/prettifun/_/Rolled1",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/9593aa7098c5f86b185d19aaa6459ad6.gif",
-      "date": "28 Nov 2026, 19:16",
-      "uts": 1795893370
-    },
-    {
-      "name": "Orochimaru",
-      "artist": "Lucy Bedroque",
-      "album": "C",
-      "url": "https://www.last.fm/music/Lucy+Bedroque/_/Orochimaru",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/fe70a827d3d057c3d88382d2c86ba696.jpg",
-      "date": "28 Nov 2026, 19:13",
-      "uts": 1795893205
-    },
-    {
-      "name": "xoxoOooOo",
-      "artist": "Yuke",
-      "album": "Cheetah World",
-      "url": "https://www.last.fm/music/Yuke/_/xoxoOooOo",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/a4b6795b91fc8104501df183efbac9d9.jpg",
-      "date": "28 Nov 2026, 19:11",
-      "uts": 1795893078
-    },
-    {
-      "name": "charlie",
-      "artist": "froe",
-      "album": "die with an Audience",
-      "url": "https://www.last.fm/music/froe/_/charlie",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/d8e63d5bcb106d4976b07169f773b5f3.jpg",
-      "date": "28 Nov 2026, 19:09",
-      "uts": 1795892960
-    },
-    {
-      "name": "WE NOT GANG",
-      "artist": "Gunk",
-      "album": "WE NOT GANG",
-      "url": "https://www.last.fm/music/Gunk/_/WE+NOT+GANG",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/c81662dc68fc38014fd7fa117f25870c.jpg",
-      "date": "28 Nov 2026, 19:07",
-      "uts": 1795892826
-    },
-    {
-      "name": "choir",
-      "artist": "xaviersobased",
-      "album": "someone help",
-      "url": "https://www.last.fm/music/xaviersobased/_/choir",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/cfd2473f7b6c1f8b4a0f1a6d53888094.jpg",
-      "date": "28 Nov 2026, 19:06",
-      "uts": 1795892767
-    },
-    {
-      "name": "bipolaR",
-      "artist": "Gunk",
-      "album": "I LOVE ALL MY DOGS",
-      "url": "https://www.last.fm/music/Gunk/_/bipolaR",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/ce90caf0e0766a8a4bfbc4c480066b8e.jpg",
-      "date": "28 Nov 2026, 19:03",
-      "uts": 1795892633
-    },
-    {
-      "name": "Roku",
-      "artist": "Tropes",
-      "album": "Roku",
-      "url": "https://www.last.fm/music/Tropes/_/Roku",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/01ca55dfb00e07c4e34f760ba6409ebb.jpg",
-      "date": "28 Nov 2026, 19:02",
-      "uts": 1795892530
-    },
-    {
-      "name": "Halfay",
-      "artist": "Harto Falión",
-      "album": "Extra Curriculum",
-      "url": "https://www.last.fm/music/Harto+Fali%C3%B3n/_/Halfay",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/92a5fbe219b9e2af30a500cc36f0d8fe.jpg",
-      "date": "28 Nov 2026, 19:00",
-      "uts": 1795892435
-    },
-    {
-      "name": "as above so below",
-      "artist": "osquinn",
-      "album": "i used to just cry about it",
-      "url": "https://www.last.fm/music/osquinn/_/as+above+so+below",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/91783453fdfa627663c7e51a7bf231f5.jpg",
-      "date": "28 Nov 2026, 18:59",
-      "uts": 1795892362
-    },
-    {
-      "name": "like a boss",
-      "artist": "Yamamaya",
-      "album": "ctmb // like a boss ✩࿐࿔",
-      "url": "https://www.last.fm/music/Yamamaya/_/like+a+boss",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/9db51e5c39c6b2b34db584b26cb1d315.png",
-      "date": "28 Nov 2026, 18:57",
-      "uts": 1795892254
-    },
-    {
-      "name": "I wish this could have been easier on you",
-      "artist": "d0llywood1",
-      "album": "This is just a Dream (and soon I will awake)",
-      "url": "https://www.last.fm/music/d0llywood1/_/I+wish+this+could+have+been+easier+on+you",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/b468ed31cbf68fe1f2a11930b38d41d0.jpg",
-      "date": "28 Nov 2026, 18:55",
-      "uts": 1795892110
-    },
-    {
-      "name": "Ruthless Fun",
-      "artist": "Yuke",
-      "album": "Cheetah World 3",
-      "url": "https://www.last.fm/music/Yuke/_/Ruthless+Fun",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/3038c7d7576fb2ed4f7699d5b815ea13.jpg",
-      "date": "28 Nov 2026, 18:52",
-      "uts": 1795891945
-    },
-    {
-      "name": "drac drac",
-      "artist": "froe",
-      "album": "drac drac",
-      "url": "https://www.last.fm/music/froe/_/drac+drac",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/01c4b08d3504b67ba417c2bc4922c07f.jpg",
-      "date": "28 Nov 2026, 18:50",
-      "uts": 1795891801
-    },
-    {
-      "name": "fenty face",
-      "artist": "Lucy Bedroque",
-      "album": "unmusique",
-      "url": "https://www.last.fm/music/Lucy+Bedroque/_/fenty+face",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/a4d4343e730ea2902a90058284ffe0da.jpg",
-      "date": "28 Nov 2026, 18:47",
-      "uts": 1795891667
-    },
-    {
-      "name": "hold me back (bonus outro)",
-      "artist": "Yuke",
-      "album": "miss misery",
-      "url": "https://www.last.fm/music/Yuke/_/hold+me+back+(bonus+outro)",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/1ac86fa37bc4fb79468d10125681427b.jpg",
-      "date": "28 Nov 2026, 18:45",
-      "uts": 1795891547
-    },
-    {
-      "name": "Hope",
-      "artist": "SINN6R",
-      "album": "2often",
-      "url": "https://www.last.fm/music/SINN6R/_/Hope",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/51f82cd84cf9abf2b15799bf28054a36.jpg",
-      "date": "28 Nov 2026, 18:44",
-      "uts": 1795891452
-    },
-    {
-      "name": "how i feel (me & ssh1be) mv in desc",
-      "artist": "xaviersobased",
-      "album": "how i feel (me & ssh1be) mv in desc",
-      "url": "https://www.last.fm/music/xaviersobased/_/how+i+feel+(me+&+ssh1be)+mv+in+desc",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/174s/b0c25e7693a3ba6de58e89fc56602720.jpg",
-      "date": "28 Nov 2026, 18:40",
-      "uts": 1795891257
     }
   ]
 }
