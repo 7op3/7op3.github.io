@@ -38,7 +38,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 79,
-                "trending": 3
+                "trending": 9
               }
             },
             {
@@ -74,7 +74,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 83,
-                "trending": 4
+                "trending": 7
               }
             },
             {
@@ -111,7 +111,7 @@
                   "Fantasy"
                 ],
                 "averageScore": 90,
-                "trending": 20
+                "trending": 27
               }
             },
             {
@@ -148,7 +148,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 67,
-                "trending": 1
+                "trending": 2
               }
             },
             {
@@ -186,7 +186,43 @@
                   "Slice of Life"
                 ],
                 "averageScore": 80,
-                "trending": 12
+                "trending": 13
+              }
+            },
+            {
+              "status": "PAUSED",
+              "progress": 5,
+              "score": 0,
+              "startedAt": {
+                "year": 2026,
+                "month": 3,
+                "day": 3
+              },
+              "completedAt": {
+                "year": null,
+                "month": null,
+                "day": null
+              },
+              "media": {
+                "id": 181841,
+                "title": {
+                  "romaji": "CITY THE ANIMATION",
+                  "english": "CITY THE ANIMATION",
+                  "native": "CITY THE ANIMATION"
+                },
+                "status": "FINISHED",
+                "episodes": 13,
+                "chapters": null,
+                "description": "This town, is not just a normal town.<br>\nThere's laughter, love and emotional moments.<br>\nAn unpredictable ordinary life presented by the residents.<br>\nExciting stuffs come one after another. Welcome to CITY. \n<br><br>\n(Source: Kyoto Animation)",
+                "coverImage": {
+                  "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181841-R6fB3bmU5eOE.jpg"
+                },
+                "genres": [
+                  "Comedy",
+                  "Slice of Life"
+                ],
+                "averageScore": 80,
+                "trending": 2
               }
             }
           ]
@@ -228,7 +264,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 87,
-                "trending": 7
+                "trending": 10
               }
             }
           ]
@@ -238,12 +274,12 @@
           "entries": [
             {
               "status": "CURRENT",
-              "progress": 5,
+              "progress": 1,
               "score": 0,
               "startedAt": {
                 "year": 2026,
-                "month": 3,
-                "day": 3
+                "month": 11,
+                "day": 30
               },
               "completedAt": {
                 "year": null,
@@ -251,25 +287,26 @@
                 "day": null
               },
               "media": {
-                "id": 181841,
+                "id": 147864,
                 "title": {
-                  "romaji": "CITY THE ANIMATION",
-                  "english": "CITY THE ANIMATION",
-                  "native": "CITY THE ANIMATION"
+                  "romaji": "Onii-chan wa Oshimai!",
+                  "english": "ONIMAI: I'm Now Your Sister!",
+                  "native": "お兄ちゃんはおしまい！"
                 },
                 "status": "FINISHED",
-                "episodes": 13,
+                "episodes": 12,
                 "chapters": null,
-                "description": "This town, is not just a normal town.<br>\nThere's laughter, love and emotional moments.<br>\nAn unpredictable ordinary life presented by the residents.<br>\nExciting stuffs come one after another. Welcome to CITY. \n<br><br>\n(Source: Kyoto Animation)",
+                "description": "Mahiro Oyama was just a normal erotic-game loving dude…until he woke up one morning as a woman! Turns out his mad-scientist little sister, Mihari, tried out one of her new experiments on him…with a disastrous outcome, as far as Mahiro’s concerned! But Mihari is as determined to study him as he is determined to go back to his shut-in, game-playing life, and one thing’s for sure…life is going to get a whole lot weirder from here on out! <br>\n<br>\n(Source: Kodansha USA)",
                 "coverImage": {
-                  "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx181841-R6fB3bmU5eOE.jpg"
+                  "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx147864-EBt29GeJ6G2P.png"
                 },
                 "genres": [
                   "Comedy",
+                  "Ecchi",
                   "Slice of Life"
                 ],
-                "averageScore": 80,
-                "trending": 0
+                "averageScore": 75,
+                "trending": 3
               }
             }
           ]
@@ -351,7 +388,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 84,
-                "trending": 0
+                "trending": 5
               }
             },
             {
@@ -429,7 +466,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 82,
-                "trending": 2
+                "trending": 1
               }
             },
             {
