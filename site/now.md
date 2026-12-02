@@ -2,7 +2,7 @@
 layout: page.liquid
 title: Now
 permalink: /now/
-updated: "2026-21-01"
+updated: "2026-12-01"
 ---
 
 <p class="now-updated">Last updated <time datetime="{{ updated }}">{{ updated | date: "%d %B %Y", "UTC" }}</time></p>
