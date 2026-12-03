@@ -79,6 +79,7 @@ My listening history from <a href="{{ sonosphere.profileUrl }}">Sonosphere</a>, 
   {%- endif -%}
 </div>
 
+<script src="/assets/pagination.js" defer></script>
 <script>
 (function () {
   var data = {{ sonosphere | jsonify | default: "null" }};
