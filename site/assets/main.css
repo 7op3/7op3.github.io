@@ -944,14 +944,14 @@ table {
   margin: 10px auto 0;
 }
 
-/* ---- Last.fm ---- */
+/* ---- Sonosphere ---- */
 
-.lastfm-list { counter-reset: lastfm-rank; }
+.sonosphere-list { counter-reset: sonosphere-rank; }
 
-.lastfm-item { counter-increment: lastfm-rank; }
+.sonosphere-item { counter-increment: sonosphere-rank; }
 
-.lastfm-item::before {
-  content: counter(lastfm-rank);
+.sonosphere-item::before {
+  content: counter(sonosphere-rank);
   flex-shrink: 0;
   align-self: center;
   min-width: 1.5em;

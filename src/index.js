@@ -1,4 +1,6 @@
 const CACHE_TTL = 30;
+const USERNAME = 'ame';
+const httpsUrl = (value) => (value || '').replace(/^http:\/\/sonosphere\.fm/, 'https://sonosphere.fm');
 
 const respond = (data, jsonHeaders, ctx, cache, cacheKey) => {
   const body = JSON.stringify(data);
@@ -44,7 +46,7 @@ export default {
 
     if (env.RATE_LIMITER) {
       const clientIP = request.headers.get('CF-Connecting-IP') || 'unknown';
-      const { success } = await env.RATE_LIMITER.limit({ key: `lastfm:${clientIP}` });
+      const { success } = await env.RATE_LIMITER.limit({ key: `sonosphere:${clientIP}` });
       if (!success) {
         return new Response(JSON.stringify({ available: false }), {
           status: 429,
@@ -53,9 +55,9 @@ export default {
       }
     }
 
-    // Shared edge cache so repeated GETs don't each spend the owner's Last.fm quota.
+    // Shared edge cache so repeated GETs don't each spend the owner's Sonosphere quota.
     const cache = caches.default;
-    const cacheKey = new Request(new URL('/__lastfm-recent', request.url).toString());
+    const cacheKey = new Request(new URL('/__sonosphere-recent', request.url).toString());
     const cached = await cache.match(cacheKey);
     if (cached) {
       return new Response(cached.body, {
@@ -63,32 +65,26 @@ export default {
       });
     }
 
-    const apiKey = env.LASTFM_API_KEY;
-    if (!apiKey) {
-      return new Response(JSON.stringify({ available: false }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      });
-    }
-
+    const username = env.SONOSPHERE_USERNAME || USERNAME;
+    const profileUrl = `https://sonosphere.fm/user/${username}`;
     const params = new URLSearchParams({
       method: 'user.getrecenttracks',
-      user: 'ropeburns',
-      api_key: apiKey,
+      user: username,
       format: 'json',
       limit: '1'
     });
 
     try {
-      const response = await fetch(`https://ws.audioscrobbler.com/2.0/?${params}`, {
+      const response = await fetch(`https://sonosphere.fm/2.0/?${params}`, {
         headers: {
           'User-Agent': '7op3-personal-site/1.0'
         }
       });
 
-      if (!response.ok) throw new Error(`Last.fm returned ${response.status}`);
+      if (!response.ok) throw new Error(`Sonosphere returned ${response.status}`);
 
       const payload = await response.json();
-      if (payload.error) throw new Error(payload.message || 'Last.fm returned an error.');
+      if (payload.error) throw new Error(payload.message || 'Sonosphere returned an error.');
 
       const tracks = payload.recenttracks?.track;
       const track = Array.isArray(tracks) ? tracks[0] : tracks;
@@ -97,7 +93,9 @@ export default {
         return respond({ available: false }, jsonHeaders, ctx, cache, cacheKey);
       }
 
-      const artist = track.artist?.['#text'] || track.artist?.name || '';
+      const artist = typeof track.artist === 'string'
+        ? track.artist
+        : track.artist?.['#text'] || track.artist?.name || '';
       const images = Array.isArray(track?.image) ? track.image : [];
       const image = images.find(item => item.size === 'extralarge' && item['#text'])
         || images.find(item => item.size === 'large' && item['#text'])
@@ -109,14 +107,14 @@ export default {
         name: track.name,
         artist,
         album: track.album?.['#text'] || '',
-        image: image?.['#text'] || '',
-        url: track.url || 'https://www.last.fm/user/ropeburns',
+        image: httpsUrl(image?.['#text'] || ''),
+        url: httpsUrl(track.url) || profileUrl,
         timestamp: track.date?.uts || ''
       };
 
       return respond(data, jsonHeaders, ctx, cache, cacheKey);
     } catch (error) {
-      console.error('Last.fm proxy error:', error);
+      console.error('Sonosphere proxy error:', error);
       return respond({ available: false }, jsonHeaders, ctx, cache, cacheKey);
     }
   }

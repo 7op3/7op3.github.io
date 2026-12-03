@@ -1,4 +1,4 @@
-name: Update Last.fm data
+name: Update Sonosphere data
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: "lastfm-data"
+  group: "sonosphere-data"
   cancel-in-progress: false
 
 jobs:
@@ -19,26 +19,20 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v7.0.1
 
-      - name: Fetch Last.fm data and update site/_data/lastfm.json
+      - name: Fetch Sonosphere data and update site/_data/sonosphere.json
         uses: actions/github-script@v9
         env:
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-          LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}
+          SONOSPHERE_USERNAME: ${{ vars.SONOSPHERE_USERNAME }}
         with:
           script: |
             const fs = require('fs');
-            const apiKey = process.env.LASTFM_API_KEY;
-            const user = process.env.LASTFM_USERNAME || 'ropeburns';
+            const user = process.env.SONOSPHERE_USERNAME || 'ame';
 
-            if (!apiKey) {
-              console.log('LASTFM_API_KEY secret is not set, skipping update');
-              return;
-            }
+            const BASE = 'https://sonosphere.fm/2.0/';
+            const https = (url) => (url || '').replace(/^http:\/\/sonosphere\.fm/, 'https://sonosphere.fm');
 
-            const BASE = 'https://ws.audioscrobbler.com/2.0/';
-
-            async function lfm(method, extra = {}) {
-              const params = new URLSearchParams({ method, user, api_key: apiKey, format: 'json', ...extra });
+            async function sono(method, extra = {}) {
+              const params = new URLSearchParams({ method, user, format: 'json', ...extra });
               const res = await fetch(`${BASE}?${params}`);
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
               const json = await res.json();
@@ -58,13 +52,7 @@ jobs:
               const found = arr.find((i) => i.size === size && i['#text']) || arr.find((i) => i['#text']);
               return found ? found['#text'] : '';
             };
-            // Last.fm serves this placeholder for missing artwork (mostly artists/tracks);
-            // blank it out so the page shows its fallback tile instead
-            const PLACEHOLDER_HASH = '2a96cbd8b46e442fc41c2b86b821562f';
-            const art = (images) => {
-              const url = pickImage(images, 'large');
-              return url && !url.includes(PLACEHOLDER_HASH) ? url : '';
-            };
+            const art = (images) => https(pickImage(images, 'large'));
 
             async function safe(name, fn) {
               try {
@@ -75,15 +63,14 @@ jobs:
               }
             }
 
-            // Sequential calls: ~5 requests every 6 hours, far below Last.fm's rate limit
-            const info = await safe('user.getinfo', () => lfm('user.getinfo'));
-            const topArtists = await safe('user.gettopartists', () => lfm('user.gettopartists', { period: 'overall', limit: '50' }));
-            const topAlbums = await safe('user.gettopalbums', () => lfm('user.gettopalbums', { period: 'overall', limit: '50' }));
-            const topTracks = await safe('user.gettoptracks', () => lfm('user.gettoptracks', { period: 'overall', limit: '50' }));
-            const recent = await safe('user.getrecenttracks', () => lfm('user.getrecenttracks', { limit: '50' }));
+            const info = await safe('user.getinfo', () => sono('user.getinfo'));
+            const topArtists = await safe('user.gettopartists', () => sono('user.gettopartists', { period: 'overall', limit: '50' }));
+            const topAlbums = await safe('user.gettopalbums', () => sono('user.gettopalbums', { period: 'overall', limit: '50' }));
+            const topTracks = await safe('user.gettoptracks', () => sono('user.gettoptracks', { period: 'overall', limit: '50' }));
+            const recent = await safe('user.getrecenttracks', () => sono('user.getrecenttracks', { limit: '50' }));
 
             if (!info && !topArtists && !topAlbums && !topTracks && !recent) {
-              console.log('All Last.fm requests failed, keeping existing data');
+              console.log('All Sonosphere requests failed, keeping existing data');
               return;
             }
 
@@ -95,26 +82,26 @@ jobs:
             const data = {
               fetchedAt: new Date().toISOString(),
               user,
-              profileUrl: `https://www.last.fm/user/${user}`,
+              profileUrl: `https://sonosphere.fm/user/${user}`,
               stats: info && info.user ? { playcount: toInt(info.user.playcount) } : null,
               topArtists: rawArtists.map((a) => ({
                 name: a.name || '',
                 plays: toInt(a.playcount),
-                url: a.url || '',
+                url: https(a.url),
                 image: art(a.image)
               })),
               topAlbums: rawAlbums.map((a) => ({
                 name: a.name || '',
                 artist: artistName(a.artist),
                 plays: toInt(a.playcount),
-                url: a.url || '',
+                url: https(a.url),
                 image: art(a.image)
               })),
               topTracks: rawTracks.map((t) => ({
                 name: t.name || '',
                 artist: artistName(t.artist),
                 plays: toInt(t.playcount),
-                url: t.url || '',
+                url: https(t.url),
                 image: art(t.image)
               })),
               recentTracks: rawRecent.map((t) => {
@@ -123,7 +110,7 @@ jobs:
                   name: t.name || '',
                   artist: artistName(t.artist),
                   album: (t.album && t.album['#text']) || '',
-                  url: t.url || `https://www.last.fm/user/${user}`,
+                  url: https(t.url) || `https://sonosphere.fm/user/${user}`,
                   image: art(t.image),
                   date: d['#text'] || '',
                   uts: toInt(d.uts),
@@ -132,14 +119,14 @@ jobs:
               })
             };
 
-            fs.writeFileSync('site/_data/lastfm.json', JSON.stringify(data, null, 2) + '\n');
-            console.log('Last.fm data updated successfully');
+            fs.writeFileSync('site/_data/sonosphere.json', JSON.stringify(data, null, 2) + '\n');
+            console.log('Sonosphere data updated successfully');
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add site/_data/lastfm.json
-          git commit -m "Update Last.fm data" || true
+          git add site/_data/sonosphere.json
+          git commit -m "Update Sonosphere data" || true
           git pull --rebase
           git push

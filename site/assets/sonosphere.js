@@ -1,5 +1,5 @@
 (function () {
-  var widget = document.getElementById('lastfm-track');
+  var widget = document.getElementById('sonosphere-track');
   if (!widget) return;
 
   var intervalId = null;
@@ -59,7 +59,7 @@
 
     var name = document.createElement('a');
     name.className = 'listening-name';
-    name.href = track.url || 'https://www.last.fm/user/ropeburns';
+    name.href = track.url || 'https://sonosphere.fm/user/ame';
     name.textContent = track.name;
     details.appendChild(name);
     details.appendChild(textElement('p', 'listening-artist', track.artist));
@@ -72,7 +72,7 @@
   function fetchTrack() {
     showLoading();
 
-    fetch('https://lastfm-proxy.unkwngly28.workers.dev/api/lastfm', { cache: 'no-store', credentials: 'omit' })
+    fetch('https://lastfm-proxy.unkwngly28.workers.dev/api/sonosphere', { cache: 'no-store', credentials: 'omit' })
       .then(function (response) {
         if (!response.ok) throw new Error('Listening data is unavailable.');
         return response.json();
@@ -88,7 +88,7 @@
         intervalId = setInterval(fetchTrack, track.nowPlaying ? 30000 : 120000);
       })
       .catch(function (error) {
-        console.error('Last.fm fetch error:', error);
+        console.error('Sonosphere fetch error:', error);
         showMessage('listening-empty', 'Listening data is unavailable right now.', true);
       });
   }
