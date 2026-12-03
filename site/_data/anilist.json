@@ -38,7 +38,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 79,
-                "trending": 4
+                "trending": 6
               }
             },
             {
@@ -111,7 +111,7 @@
                   "Fantasy"
                 ],
                 "averageScore": 90,
-                "trending": 26
+                "trending": 10
               }
             },
             {
@@ -148,7 +148,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 67,
-                "trending": 1
+                "trending": 3
               }
             },
             {
@@ -186,7 +186,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 80,
-                "trending": 20
+                "trending": 17
               }
             },
             {
@@ -274,7 +274,7 @@
           "entries": [
             {
               "status": "CURRENT",
-              "progress": 1,
+              "progress": 2,
               "score": 0,
               "startedAt": {
                 "year": 2026,
@@ -388,7 +388,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 84,
-                "trending": 0
+                "trending": 1
               }
             },
             {
@@ -424,7 +424,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 89,
-                "trending": 1
+                "trending": 2
               }
             }
           ]
