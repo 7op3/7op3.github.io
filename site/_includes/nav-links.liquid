@@ -1,0 +1,5 @@
+<ul class="widget-list nav-links">
+  {%- for destination in navigation -%}
+  <li><a class="page-link{% if destination.url == page.url %} current{% endif %}" href="{{ destination.url }}"{% if destination.url == page.url %} aria-current="page"{% endif %}>{{ destination.title | escape }}</a></li>
+  {%- endfor -%}
+</ul>

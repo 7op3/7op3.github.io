@@ -1,0 +1,9 @@
+[
+  { "title": "Now", "url": "/now/" },
+  { "title": "Socials", "url": "/socials/" },
+  { "title": "Recommendations", "url": "/recs/" },
+  { "title": "Projects", "url": "/projects/" },
+  { "title": "Contact", "url": "/contact/" },
+  { "title": "Sonosphere", "url": "/sonosphere/" },
+  { "title": "AniList", "url": "/anilist/" }
+]
