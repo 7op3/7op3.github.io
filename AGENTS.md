@@ -85,8 +85,8 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
   `eleventy.config.mjs` under `addGlobalData("site", ...)`, not a data file.
 - To add a nav page: create `site/<name>.md` with front matter
   (`layout: page.liquid`, `title`, `permalink`), then add the link in
-  `site/_data/navigation.json`. Both the desktop sidebar and mobile menu
-  use `site/_includes/nav-links.liquid` to render the same destinations.
+  `site/_data/navigation.json`. The responsive header navigation uses
+  `site/_includes/nav-links.liquid` to render those destinations.
 
 ## Verification Steps
 

@@ -1,10 +1,12 @@
 <aside class="sidebar" aria-label="Sidebar">
-  <div class="widget navigation-widget">
-    <h2 class="widget-title" id="navigation-heading">Navigation</h2>
+  <div class="widget">
+    <h2 class="widget-title">Elsewhere</h2>
     <div class="widget-body">
-      <nav class="sidebar-nav" aria-labelledby="navigation-heading">
-        {%- include "nav-links.liquid" -%}
-      </nav>
+      <ul class="widget-list">
+        {%- for social in site.socials -%}
+        <li><a href="{{ social.url }}" rel="me">{{ social.name | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
     </div>
   </div>
 
