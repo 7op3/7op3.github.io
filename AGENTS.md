@@ -6,6 +6,7 @@ This is an Eleventy-based personal site with a hand-authored CSS theme
 ## Development Setup
 
 ### Prerequisites
+
 - Node.js (for Eleventy and the Cloudflare Worker)
 - Pre-commit (optional, for code quality checks)
 
@@ -31,11 +32,13 @@ npm run lint         # pre-commit hooks across all files
 ## Project Structure
 
 - `site/` — the website input directory
-  - `index.md`, `socials.md`, `recs.md`, `projects.md`, `contact.md`, `anilist.md`, `sonosphere.md` — content pages
+  - `index.md`, `socials.md`, `recs.md`, `projects.md`, `contact.md`,
+    `anilist.md`, `sonosphere.md` — content pages
   - `404.md` — not-found page, `feed.liquid` — Atom feed at `/feed.xml`
   - `_layouts/` — `base.liquid` (shell), `home.liquid`, `page.liquid`
   - `_includes/` — head, header, footer, sidebar, AniList/Sonosphere item partials
-  - `_data/anilist.json`, `_data/sonosphere.json` — external data (updated by GitHub Actions)
+  - `_data/anilist.json`, `_data/sonosphere.json` — external data
+    (updated by GitHub Actions)
   - `assets/` — `main.css` (single hand-authored stylesheet), `sonosphere.js`,
     `pagination.js` (show-more pagination for `/sonosphere/` + `/anilist/` lists),
     favicons
@@ -82,7 +85,8 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
   `eleventy.config.mjs` under `addGlobalData("site", ...)`, not a data file.
 - To add a nav page: create `site/<name>.md` with front matter
   (`layout: page.liquid`, `title`, `permalink`), then add the link in
-  `site/_includes/header.liquid`.
+  `site/_data/navigation.json`. Both the desktop sidebar and mobile menu
+  use `site/_includes/nav-links.liquid` to render the same destinations.
 
 ## Verification Steps
 

@@ -7,16 +7,14 @@
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <div class="site-shell">
-      {%- include "header.liquid", page_url: page.url -%}
+    {%- include "header.liquid" -%}
 
 
-      <main id="main-content" class="page-content" aria-label="Content">
-        <div class="wrapper">
-          {{ content }}
-        </div>
-      </main>
-    </div>
+    <main id="main-content" class="page-content" aria-label="Content">
+      <div class="wrapper">
+        {{ content }}
+      </div>
+    </main>
 
   </body>
 

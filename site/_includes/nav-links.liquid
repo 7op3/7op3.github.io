@@ -1,0 +1,3 @@
+{%- for destination in navigation -%}
+<a class="page-link{% if destination.url == page.url %} current{% endif %}" href="{{ destination.url }}"{% if destination.url == page.url %} aria-current="page"{% endif %}>{{ destination.title | escape }}</a>
+{%- endfor -%}
