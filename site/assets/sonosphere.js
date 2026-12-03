@@ -32,6 +32,9 @@
   }
 
   function renderTrack(track) {
+    var profile = widget.parentElement && widget.parentElement.querySelector('.listening-profile');
+    if (profile && track.profileUrl) profile.href = track.profileUrl;
+
     var row = document.createElement('div');
     row.className = 'listening-track';
 
@@ -59,7 +62,7 @@
 
     var name = document.createElement('a');
     name.className = 'listening-name';
-    name.href = track.url || 'https://sonosphere.fm/user/ame';
+    name.href = track.url || track.profileUrl || 'https://sonosphere.fm/user/ame';
     name.textContent = track.name;
     details.appendChild(name);
     details.appendChild(textElement('p', 'listening-artist', track.artist));

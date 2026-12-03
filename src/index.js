@@ -103,6 +103,7 @@ export default {
 
       const data = {
         available: true,
+        profileUrl,
         nowPlaying: track['@attr']?.nowplaying === 'true',
         name: track.name,
         artist,
