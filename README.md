@@ -4,7 +4,7 @@ Personal site of Amelia — [seven.oops.wtf](https://seven.oops.wtf).
 
 Built with [Eleventy](https://www.11ty.dev/) and a hand-authored CSS theme
 ("modern with retro anchors": glossy header, tactile buttons, 88×31s).
-Integrations: live Last.fm scrobbles (via a Cloudflare Worker proxy) and
+Integrations: live Sonosphere scrobbles (via a Cloudflare Worker proxy) and
 auto-updating AniList data (via a scheduled GitHub Action).
 
 ## Development
@@ -26,8 +26,8 @@ npm run lint       # run pre-commit hooks across all files
   - `_includes/` — head, header, footer, sidebar, AniList item partials
   - `_data/anilist.json` — AniList data, refreshed every 6 hours by GitHub Actions
   - `assets/` — `main.css` (the single stylesheet, hand-authored),
-    `lastfm.js` (sidebar Listening widget), favicons
-- `src/index.js` — Cloudflare Worker proxying Last.fm for the Listening widget
+    `sonosphere.js` (sidebar Listening widget), favicons
+- `src/index.js` — Cloudflare Worker proxying Sonosphere for the Listening widget
 - `eleventy.config.mjs` — Eleventy config, global site data, Liquid filter shims
 - `.github/workflows/update-anilist.yml` — refreshes `site/_data/anilist.json`
 
@@ -44,14 +44,14 @@ The site is deployed with **Cloudflare Pages** (project `sevens`):
 
 GitHub Actions is only used for the AniList data refresh, not deploys.
 
-## Cloudflare Worker (Last.fm proxy)
+## Cloudflare Worker (Sonosphere proxy)
 
 ```bash
 npm run worker:dev      # run locally
 npm run worker:deploy   # deploy
 ```
 
-The `LASTFM_API_KEY` secret must be set in the Cloudflare dashboard. The worker's
+The worker uses Sonosphere's public Last.fm-compatible reads, so no API key is required. Set `SONOSPHERE_USERNAME` as a Worker variable only if the username changes from `ame`. The worker's
 CORS allowlist includes `https://seven.oops.wtf` and `http://localhost:4173` for
 local dev.
 

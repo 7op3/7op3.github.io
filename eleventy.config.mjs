@@ -13,7 +13,7 @@ export default function (eleventyConfig) {
     socials: [
       { name: "YouTube", url: "https://youtube.com/@7op3" },
       { name: "Twitter / X", url: "https://twitter.com/shockhorrors" },
-      { name: "Last.fm", url: "https://www.last.fm/user/ropeburns" },
+      { name: "Sonosphere", url: "https://sonosphere.fm/user/ame" },
       { name: "GitHub", url: "https://github.com/7op3" },
       { name: "AniList", url: "https://anilist.co/user/warps" },
     ],
@@ -30,7 +30,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("posts", () => []);
 
   // Static assets (CSS, JS, favicons)
-  eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "site/assets": "assets", "_redirects": "_redirects" });
 
   // Jekyll filter shims for Liquid
   eleventyConfig.addFilter("relativeUrl", (path) => {
