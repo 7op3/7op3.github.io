@@ -144,6 +144,7 @@ a {
   display: inline-block;
   font-size: inherit;
   color: var(--accent);
+  text-decoration: none;
   white-space: normal;
   transition: color 0.15s ease;
 
@@ -162,7 +163,6 @@ a {
   &.current {
     color: var(--text);
     font-weight: 650;
-    text-decoration-thickness: 2px;
   }
 }
 
