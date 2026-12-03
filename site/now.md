@@ -2,17 +2,17 @@
 layout: page.liquid
 title: Now
 permalink: /now/
-updated: "2026-11-23"
+updated: "2026-12-01"
 ---
 
 <p class="now-updated">Last updated <time datetime="{{ updated }}">{{ updated | date: "%d %B %Y", "UTC" }}</time></p>
 
 Stuff that I'm doing now.
 
-## Working on this site
+## Site wise,
 
-I recently redesigned the whole site to use a tokyo night color scheme. I think that it looks a lot better than the previous theming.
+I haven't really worked on the site because I don't really have the motivation to at the moment sadly.
 
 ## Elsewhere,
 
-I kinda got back into playing NIKKE again. I'm at chapter 18 at the moment.
+I'm at chapter 19 on NIKKE, I also got Red Hood too, so I'm currently just doing dailies to grind for the materials to max her out to as good as possible. Hopefully I can get to chapter 20 (maybe 21 if I'm lucky enough) by the end of December. I'm also probably gonna try and pull for the Bready alt when it releases. (even if she isn't meta, waifu rule before meta ofc)
