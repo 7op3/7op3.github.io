@@ -1,11 +1,13 @@
 ---
 layout: page.liquid
 title: Socials
+category: Elsewhere
+description: "My accounts around the web."
 permalink: /socials/
 ---
 
-Find me around the web:
-
+<ul class="social-list">
 {% for social in site.socials %}
-- [{{ social.name }}]({{ social.url }})
+  <li><a href="{{ social.url | escape }}"><span><span class="social-name">{{ social.name | escape }}</span><span class="social-handle">{{ social.handle | escape }}</span></span><span class="social-arrow" aria-hidden="true">↗</span></a></li>
 {% endfor %}
+</ul>

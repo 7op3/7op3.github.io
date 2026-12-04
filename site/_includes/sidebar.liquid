@@ -1,29 +1,28 @@
-<aside class="sidebar" aria-label="Sidebar">
-  <div class="widget navigation-widget">
-    <h2 class="widget-title" id="navigation-heading">Navigation</h2>
+<aside class="sidebar" aria-label="Around the site">
+  <section class="widget navigation-widget" id="site-navigation" tabindex="-1" aria-labelledby="navigation-heading">
+    <h2 class="widget-title" id="navigation-heading">Around here</h2>
     <div class="widget-body">
-      <p>Take a look around:</p>
+      <p>My pages, lists, and current interests.</p>
       <nav class="sidebar-nav" aria-labelledby="navigation-heading">
         {%- include "nav-links.liquid" -%}
       </nav>
+      <a class="back-to-content" href="#main-content">Back to content ↑</a>
     </div>
-  </div>
-
-  <div class="widget listening-widget">
-    <h2 class="widget-title">Listening</h2>
+  </section>
+  <section class="widget listening-widget" aria-labelledby="listening-heading">
+    <h2 class="widget-title" id="listening-heading">Listening</h2>
     <div class="widget-body">
-      <div id="sonosphere-track" aria-live="polite">
-        <p class="listening-empty">Loading latest track...</p>
+      <div id="sonosphere-track" aria-live="polite" aria-atomic="true">
+        <p class="listening-empty">Loading latest track…</p>
       </div>
-      <a class="listening-profile" href="https://sonosphere.fm/user/ame">View on Sonosphere</a>
+      <a class="button listening-profile" href="https://sonosphere.fm/user/ame">Sonosphere <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-
-  <div class="widget">
-    <h2 class="widget-title">Subscribe</h2>
+  </section>
+  <section class="widget" aria-labelledby="feed-heading">
+    <h2 class="widget-title" id="feed-heading">Follow along</h2>
     <div class="widget-body">
-      <p class="subscribe-text">Keep up with the feed:</p>
-      <a class="rss-button" href="/feed.xml">RSS</a>
+      <p>The site’s Atom feed. There are no posts yet.</p>
+      <a class="button rss-button" href="/feed.xml">Subscribe via RSS <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
+  </section>
 </aside>

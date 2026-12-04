@@ -3,15 +3,17 @@ layout: base.liquid
 ---
 
 <div class="layout-grid">
-  <div class="panel">
+  <article class="panel">
     <div class="box-header">
+      <p class="eyebrow">{{ category | default: "Personal" | escape }}</p>
       <h1 class="page-heading">{{ title | escape }}</h1>
+      {% if description %}<p class="page-description">{{ description | escape }}</p>{% endif %}
     </div>
 
     <div class="panel-content">
       {{ content }}
     </div>
-  </div>
+  </article>
 
   {%- include "sidebar.liquid" -%}
 </div>

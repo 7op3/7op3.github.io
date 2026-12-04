@@ -75,7 +75,11 @@
   function fetchTrack() {
     showLoading();
 
-    fetch('https://lastfm-proxy.unkwngly28.workers.dev/api/sonosphere', { cache: 'no-store', credentials: 'omit' })
+    // Eleventy local dev uses the Worker's existing local CORS allowlist.
+    // Pages (including branch previews) uses its fixed same-origin relay.
+    var localDev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^(4000|8080)$/.test(location.port);
+    var endpoint = localDev ? 'https://lastfm-proxy.unkwngly28.workers.dev/api/sonosphere' : '/api/sonosphere';
+    fetch(endpoint, { cache: 'no-store', credentials: 'omit' })
       .then(function (response) {
         if (!response.ok) throw new Error('Listening data is unavailable.');
         return response.json();

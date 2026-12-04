@@ -1,29 +1,22 @@
 ---
 layout: page.liquid
 title: Projects
+category: Making
+description: "Two parts of this site, with their source code."
 permalink: /projects/
 ---
 
-A collection of projects I've worked on. Some are active, some are experiments, and some are just for fun.
-
 <div class="projects-grid">
-  <div class="project-card">
-    <h3>This Website</h3>
-    <p class="project-description">My personal site built with Eleventy, featuring a custom theme and integrations with Sonosphere and AniList.</p>
-    <div class="project-links">
-      <a href="https://github.com/7op3/7op3.github.io" class="project-link">View Source</a>
-    </div>
-  </div>
-
-  <div class="project-card">
-    <h3>Sonosphere Proxy</h3>
-    <p class="project-description">A tiny Cloudflare Worker that proxies my Sonosphere scrobbles for the "Listening" widget in the sidebar, with per-IP rate limiting and caching.</p>
-    <div class="project-links">
-      <a href="https://github.com/7op3/7op3.github.io/blob/main/src/index.js" class="project-link">View Source</a>
-    </div>
-  </div>
-</div>
-
-<div class="projects-empty">
-  <p>More projects coming soon! I'm always building something new.</p>
+  <section class="project-card">
+    <p class="project-type">01 / Website</p>
+    <h2>seven.oops.wtf</h2>
+    <p class="project-description">My personal site, built with Eleventy. The music and anime lists update from Sonosphere and AniList.</p>
+    <a href="https://github.com/7op3/7op3.github.io" class="button">Website source <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="project-card">
+    <p class="project-type">02 / Cloudflare Worker</p>
+    <h2>Sonosphere proxy</h2>
+    <p class="project-description">The small service behind the Listening panel. It fetches my latest scrobble, caches the response, and limits requests.</p>
+    <a href="https://github.com/7op3/7op3.github.io/blob/main/src/index.js" class="button">Worker source <span aria-hidden="true">↗</span></a>
+  </section>
 </div>

@@ -1,7 +1,7 @@
 # Personal Site Development Guide
 
-This is an Eleventy-based personal site with a hand-authored CSS theme
-("modern with retro anchors"). Node only — no Ruby, no build step for CSS.
+This is an Eleventy-based personal site with a hand-authored paper-and-ink
+CSS theme. Node only — no Ruby, no build step for CSS.
 
 ## Development Setup
 
@@ -25,6 +25,7 @@ pre-commit install
 ```bash
 npm run dev          # build + dev server (watch mode)
 npm run build        # build to _site/
+npm test             # normalization and Pages relay regression tests
 npm run clean        # remove _site/
 npm run lint         # pre-commit hooks across all files
 ```
@@ -36,7 +37,7 @@ npm run lint         # pre-commit hooks across all files
     `anilist.md`, `sonosphere.md` — content pages
   - `404.md` — not-found page, `feed.liquid` — Atom feed at `/feed.xml`
   - `_layouts/` — `base.liquid` (shell), `home.liquid`, `page.liquid`
-  - `_includes/` — head, header, footer, sidebar, AniList/Sonosphere item partials
+  - `_includes/` — head, header, sidebar, AniList/Sonosphere item partials
   - `_data/anilist.json`, `_data/sonosphere.json` — external data
     (updated by GitHub Actions)
   - `assets/` — `main.css` (single hand-authored stylesheet), `sonosphere.js`,
@@ -44,7 +45,9 @@ npm run lint         # pre-commit hooks across all files
     favicons
 - `eleventy.config.mjs` — config, global site data, Liquid filter shims
   (`relativeUrl`, `first_where` replaces Jekyll's `where_exp`, `jsonify`)
-- `src/index.js` — Cloudflare Worker for the Sonosphere API proxy
+- `src/index.js` — existing Cloudflare Worker for the Sonosphere API proxy
+- `functions/api/sonosphere.js` — fixed same-origin listening relay for Pages
+- `lib/anilist.js` — deduplicated media/status sections for templates
 - `.github/workflows/update-anilist.yml` — refreshes AniList data every 6 hours
 - `.github/workflows/update-sonosphere.yml` — refreshes Sonosphere data every 6 hours
 
@@ -65,14 +68,15 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
 
 - **Theme Toggle**: light/dark via CSS custom properties, persisted in
   `localStorage`, falls back to OS preference, no flash of wrong theme
-- **Mobile Navigation**: hamburger menu below 760px
+- **Mobile Navigation**: bottom shortcut to the same sidebar panel below 760px;
+  no top menu, separate rail, underlined nav links, or active vertical line
 - **AniList Integration**: auto-updated data with client-side filtering
 - **Sonosphere Widget**: currently playing / last scrobbled track, with retry
 - **Sonosphere page**: top artists/albums/tracks + recent plays, rendered
   statically from `_data/sonosphere.json` (no runtime API calls, so no
   rate-limit exposure)
-- **Retro anchors**: glossy header bar, tactile round theme toggle,
-  glossy pressable buttons, 88×31 sidebar buttons
+- **Visual system**: serif headings, sans-serif text, monospace metadata;
+  shared palette, spacing, ruled rows, panels, and controls in both themes
 - **Accessibility**: skip link, focus states, ARIA labels, reduced-motion support
 - **Security**: CSP meta tag whitelisting the worker and AniList CDNs
 
@@ -85,17 +89,18 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
   `eleventy.config.mjs` under `addGlobalData("site", ...)`, not a data file.
 - To add a nav page: create `site/<name>.md` with front matter
   (`layout: page.liquid`, `title`, `permalink`), then add the link in
-  `site/_data/navigation.json`. The desktop sidebar and mobile header menus
-  share `site/_includes/nav-links.liquid` to render those destinations.
+  `site/_data/navigation.json`. The sidebar at every screen size uses
+  `site/_includes/nav-links.liquid` to render those destinations.
 
 ## Verification Steps
 
 1. `npm run dev` and check all pages
 2. Theme toggle: light/dark switch, persistence, no flash
-3. Mobile: hamburger menu opens/closes, layout collapses
+3. Mobile: layout collapses; Browse pages jumps to navigation and Back to
+   content returns; navigation remains usable without JavaScript
 4. Sonosphere and AniList widgets load (check console for CSP errors)
 5. All nav links and in-page links work; `/404.html` renders for unknown paths
-6. `npm run lint` before committing
+6. `npm test` and `npm run lint` before committing
 
 ## Troubleshooting
 

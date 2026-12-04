@@ -1,20 +1,19 @@
 ---
 layout: page.liquid
 title: Contact
+category: Elsewhere
+description: "How to get in touch with me."
 permalink: /contact/
 ---
 
-Want to get in touch? Here are the best ways to reach me:
-
 <div class="contact-methods">
-  <div class="contact-method">
-    <h3>Email</h3>
-    <p>The most reliable way to reach me. I try to respond within a few days.</p>
+  <section class="contact-method">
+    <h2>Email</h2>
+    <p>The best place to reach me.</p>
     <a href="mailto:seventh@disroot.org" class="contact-link">seventh@disroot.org</a>
-  </div>
-
-  <div class="contact-method">
-    <h3>Social Media</h3>
-    <p>Feel free to reach out on any of my social platforms listed on the <a href="/socials/">socials page</a>.</p>
-  </div>
+  </section>
+  <section class="contact-method">
+    <h2>Socials</h2>
+    <p>You can also find me on <a href="/socials/">these platforms</a>.</p>
+  </section>
 </div>

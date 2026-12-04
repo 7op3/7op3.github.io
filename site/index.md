@@ -1,73 +1,37 @@
 ---
 layout: home.liquid
 title: Home
+description: "Amelia’s personal site: things I’m making, watching, reading, and listening to."
 permalink: /
 ---
 
-# Hi, I'm Amelia 👋
+<p class="eyebrow">7op3 / personal site</p>
+<h1 class="home-heading">Hi, I’m Amelia.</h1>
+<p class="home-lead">I build things for the web, watch anime, read manga, and listen to a lot of music.</p>
+<p class="home-note">This is where I keep my projects and interests. For a more personal update, there’s my <a href="/now/">now page</a>.</p>
 
-Welcome to my little corner of the internet.
-
-## About me
-
-I'm a developer and creative enthusiast who enjoys building things on the web. When I'm not coding, you can usually find me watching anime, reading manga, or discovering new music. This site is my personal space to share what I'm working on, what I'm enjoying, and where you can find me around the internet.
-
-## Latest activity
-
-<div class="latest-activity">
-  {%- if anilist and anilist.data %}
-    <div class="activity-section">
-      <h3>Currently Watching</h3>
-      {%- assign anime = anilist.data.anime %}
-      {%- if anime and anime.lists.size > 0 %}
-        {%- assign watching = anime.lists | first_where: "name", "Watching" %}
-        {%- if watching and watching.entries.size > 0 %}
-          {%- for entry in watching.entries limit: 3 %}
-            {%- if entry.status == 'CURRENT' %}
-              {%- assign m = entry.media %}
-              {%- if m %}
-              <div class="activity-item">
-                <span class="activity-title"><a href="https://www.anilist.co/media/{{ m.id }}">{{ m.title.romaji | default: m.title.english | default: 'Unknown' }}</a></span>
-                <span class="activity-progress">{{ entry.progress }} / {{ m.episodes | default: '?' }}</span>
-              </div>
-              {%- endif %}
-            {%- endif %}
-          {%- endfor %}
-        {%- else %}
-          <p class="activity-empty">Not currently watching anything</p>
-        {%- endif %}
-      {%- else %}
-        <p class="activity-empty">No anime data available</p>
-      {%- endif %}
-    </div>
-
-    <div class="activity-section">
-      <h3>Currently Reading</h3>
-      {%- assign manga = anilist.data.manga %}
-      {%- if manga and manga.lists.size > 0 %}
-        {%- assign reading = manga.lists | first_where: "name", "Reading" %}
-        {%- if reading and reading.entries.size > 0 %}
-          {%- for entry in reading.entries limit: 3 %}
-            {%- if entry.status == 'CURRENT' %}
-              {%- assign m = entry.media %}
-              {%- if m %}
-              <div class="activity-item">
-                <span class="activity-title"><a href="https://www.anilist.co/media/{{ m.id }}">{{ m.title.romaji | default: m.title.english | default: 'Unknown' }}</a></span>
-                <span class="activity-progress">{{ entry.progress }} / {{ m.chapters | default: '?' }}</span>
-              </div>
-              {%- endif %}
-            {%- endif %}
-          {%- endfor %}
-        {%- else %}
-          <p class="activity-empty">Not currently reading anything</p>
-        {%- endif %}
-      {%- else %}
-        <p class="activity-empty">No manga data available</p>
-      {%- endif %}
-    </div>
-  {%- else %}
-    <p class="activity-empty">AniList data is currently unavailable. Please check back later.</p>
-  {%- endif %}
-</div>
-
-It's still a work in progress, but a much tidier one than before. Thanks for stopping by.
+{% assign library = anilist | library %}
+<section class="home-activity" aria-labelledby="activity-heading">
+  <div class="section-heading">
+    <h2 id="activity-heading">Currently into</h2>
+    <a href="/anilist/">Full AniList list ↗</a>
+  </div>
+  <div class="activity-grid">
+    <section class="activity-section" aria-labelledby="watching-heading">
+      <h3 id="watching-heading">Watching</h3>
+      {% for entry in library.watching limit: 3 %}
+        {% include "anilist-current-item.liquid", media: entry.media, entry: entry, kind: "anime", progress_type: "episodes" %}
+      {% else %}
+        <p class="activity-empty">Nothing on the watch list right now.</p>
+      {% endfor %}
+    </section>
+    <section class="activity-section" aria-labelledby="reading-heading">
+      <h3 id="reading-heading">Reading</h3>
+      {% for entry in library.reading limit: 3 %}
+        {% include "anilist-current-item.liquid", media: entry.media, entry: entry, kind: "manga", progress_type: "chapters" %}
+      {% else %}
+        <p class="activity-empty">Nothing on the reading list right now.</p>
+      {% endfor %}
+    </section>
+  </div>
+</section>
