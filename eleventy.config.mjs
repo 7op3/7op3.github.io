@@ -1,21 +1,23 @@
 import pluginRss from "@11ty/eleventy-plugin-rss";
+import { library } from "./lib/anilist.js";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addFilter("library", library);
 
   // Site data (replaces Jekyll's _config.yml globals)
   eleventyConfig.addGlobalData("site", {
     title: "Amelia",
     description:
-      "Personal website of Amelia (7op3) — links, recommendations, and the occasional work in progress.",
+      "Amelia’s personal site: projects, anime, manga, music, and monthly updates.",
     author: "Amelia",
     url: "https://seven.oops.wtf",
     socials: [
-      { name: "YouTube", url: "https://youtube.com/@7op3" },
-      { name: "Twitter / X", url: "https://twitter.com/shockhorrors" },
-      { name: "Sonosphere", url: "https://sonosphere.fm/user/ame" },
-      { name: "GitHub", url: "https://github.com/7op3" },
-      { name: "AniList", url: "https://anilist.co/user/warps" },
+      { name: "YouTube", handle: "@7op3", url: "https://youtube.com/@7op3" },
+      { name: "Twitter / X", handle: "@shockhorrors", url: "https://twitter.com/shockhorrors" },
+      { name: "Sonosphere", handle: "ame", url: "https://sonosphere.fm/user/ame" },
+      { name: "GitHub", handle: "7op3", url: "https://github.com/7op3" },
+      { name: "AniList", handle: "warps", url: "https://anilist.co/user/warps" },
     ],
   });
 
@@ -30,7 +32,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("posts", () => []);
 
   // Static assets (CSS, JS, favicons)
-  eleventyConfig.addPassthroughCopy({ "site/assets": "assets", "_redirects": "_redirects" });
+  eleventyConfig.addPassthroughCopy({ "site/assets": "assets", "_redirects": "_redirects", "site/_routes.json": "_routes.json" });
 
   // Jekyll filter shims for Liquid
   eleventyConfig.addFilter("relativeUrl", (path) => {

@@ -1,81 +1,11 @@
-<header class="site-header" role="banner">
-  <div class="wrapper">
-    <div class="header-bar">
-      <a class="site-title" rel="author" href="/">{{ site.title | escape }}</a>
-
-      <div class="header-controls">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle light and dark mode"></button>
-
-        <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="site-nav" aria-expanded="false">
-          <span class="hamburger"></span>
-          <span class="hamburger"></span>
-          <span class="hamburger"></span>
-        </button>
-      </div>
-
-      <nav class="site-nav" id="site-nav" aria-label="Mobile navigation">
-        {%- include "nav-links.liquid" -%}
-      </nav>
-    </div>
-
-    <script>
-      (function () {
-        var btn = document.getElementById('theme-toggle');
-        if (!btn) return;
-        function render() {
-          var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-          var favicons = document.querySelectorAll('link[rel="icon"]');
-          favicons.forEach(function (favicon) {
-            if (dark && favicon.href.includes('favicon.svg') && !favicon.href.includes('favicon-dark.svg')) {
-              favicon.setAttribute('media', '(prefers-color-scheme: light)');
-            } else if (!dark && favicon.href.includes('favicon-dark.svg')) {
-              favicon.setAttribute('media', '(prefers-color-scheme: dark)');
-            }
-          });
-        }
-        render();
-        btn.addEventListener('click', function () {
-          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try { localStorage.setItem('theme', next); } catch (e) {}
-          render();
-        });
-      })();
-
-      (function () {
-        var menuToggle = document.getElementById('mobile-menu-toggle');
-        var siteNav = document.getElementById('site-nav');
-        if (!menuToggle || !siteNav) return;
-
-        function closeMenu() {
-          menuToggle.setAttribute('aria-expanded', 'false');
-          siteNav.classList.remove('mobile-menu-open');
-        }
-
-        menuToggle.addEventListener('click', function () {
-          var isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-          menuToggle.setAttribute('aria-expanded', !isExpanded);
-          siteNav.classList.toggle('mobile-menu-open');
-        });
-
-        document.addEventListener('click', function (e) {
-          if (!menuToggle.contains(e.target) && !siteNav.contains(e.target)) {
-            closeMenu();
-          }
-        });
-
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-            closeMenu();
-            menuToggle.focus();
-          }
-        });
-
-        siteNav.querySelectorAll('.page-link').forEach(function (link) {
-          link.addEventListener('click', closeMenu);
-        });
-      })();
-    </script>
+<header class="site-header">
+  <div class="wrapper header-bar">
+    <a class="site-title" rel="author" href="/">
+      <span class="site-name">seven<span class="site-domain">.oops.wtf</span></span>
+    </a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg>
+      <span id="theme-label">Theme</span>
+    </button>
   </div>
 </header>

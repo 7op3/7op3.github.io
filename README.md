@@ -1,64 +1,68 @@
 # 7op3.github.io
 
-Personal site of Amelia — [seven.oops.wtf](https://seven.oops.wtf).
+Amelia’s personal site — [seven.oops.wtf](https://seven.oops.wtf).
 
-Built with [Eleventy](https://www.11ty.dev/) and a hand-authored CSS theme
-("modern with retro anchors": glossy header, tactile buttons, 88×31s).
-Integrations: live Sonosphere scrobbles (via a Cloudflare Worker proxy) and
-auto-updating AniList data (via a scheduled GitHub Action).
+Built with Eleventy and one hand-authored stylesheet. Tokyo Night and Tokyo
+Night Light themes, sidebar navigation, live Sonosphere listening, and
+automatically refreshed AniList and Sonosphere lists.
 
 ## Development
 
-```bash
-npm install        # install dependencies (Node only — no Ruby anymore)
-npm run dev        # build + local dev server with watch
-npm run build      # build the site to _site/
-npm run clean      # remove _site/
-npm run lint       # run pre-commit hooks across all files
+```sh
+npm install
+npm run dev        # Eleventy at http://localhost:8080
+npm run build      # static output in _site/
+npm test           # library normalization and listening relay regression tests
+npm run lint       # pre-commit hooks
 ```
 
-## Structure
+If Node is installed through nvm but missing from the shell’s PATH, source
+`~/.nvm/nvm.sh` before running these commands.
 
-- `site/` — everything that becomes the website
-  - `*.md` — content pages (home, socials, recs, projects, contact, anilist, 404)
-  - `feed.liquid` — Atom feed (available at `/feed.xml`, currently empty until posts exist)
-  - `_layouts/` — base, home and page layouts
-  - `_includes/` — head, header, footer, sidebar, AniList item partials
-  - `_data/anilist.json` — AniList data, refreshed every 6 hours by GitHub Actions
-  - `assets/` — `main.css` (the single stylesheet, hand-authored),
-    `sonosphere.js` (sidebar Listening widget), favicons
-- `src/index.js` — Cloudflare Worker proxying Sonosphere for the Listening widget
-- `eleventy.config.mjs` — Eleventy config, global site data, Liquid filter shims
-- `.github/workflows/update-anilist.yml` — refreshes `site/_data/anilist.json`
+## Content and styling
 
-## Deploy
+- `site/*.md`: all nine pages, including the monthly Now update and 404.
+- `site/_layouts/`, `site/_includes/`: shared page shell and media rows.
+- `site/_data/navigation.json`: the single navigation list.
+- `site/assets/main.css`: shared tokens, components, and responsive layouts.
+- `site/assets/site.js`: theme preference and favicon switching.
+- `site/assets/pagination.js`: progressive-enhancement filters and show-more.
+- `lib/anilist.js`: normalizes all anime/manga statuses and custom lists.
+- `site/_data/anilist.json` and `sonosphere.json`: snapshots refreshed by
+  the corresponding GitHub Actions every six hours.
 
-The site is deployed with **Cloudflare Pages** (project `sevens`):
+Navigation stays in the sidebar. On narrow screens a bottom “Browse pages”
+shortcut jumps to that same panel; there is no second header menu.
+Without JavaScript, all navigation and complete media lists remain available.
 
-- Pushes to `main` build and deploy automatically (build command
-  `npx @11ty/eleventy`, output `_site`)
-- Other branches get preview deployments; PR comments are enabled
-- The custom domain `seven.oops.wtf` is attached to the Pages project
-- The AniList data bot pushes to `main` every 6 hours, which also triggers
-  a production redeploy
+## Listening integration
 
-GitHub Actions is only used for the AniList data refresh, not deploys.
+`src/index.js` is the existing Sonosphere proxy Worker. It is deployed
+separately from Pages. The redesign does not change or deploy it.
 
-## Cloudflare Worker (Sonosphere proxy)
+`functions/api/sonosphere.js` relays one fixed public Worker URL at
+`/api/sonosphere`. This makes the live widget work on Pages branch previews
+without widening the Worker’s CORS allowlist. It accepts GET only, forwards
+no user input or cookies, preserves errors/rate limits, and times out after
+eight seconds. Successful responses share a 30-second Pages edge cache before
+contacting the Worker, because cross-zone subrequests share an upstream IP.
+`site/_routes.json` restricts Function invocations to this route.
 
-```bash
-npm run worker:dev      # run locally
-npm run worker:deploy   # deploy
+Local Eleventy development on ports 8080/4000 uses the Worker’s existing
+localhost CORS support. To exercise the Pages Function locally after a build:
+
+```sh
+npx wrangler pages dev _site --port 8788 --compatibility-date 2026-11-26
 ```
 
-The worker uses Sonosphere's public Last.fm-compatible reads, so no API key is required. Set `SONOSPHERE_USERNAME` as a Worker variable only if the username changes from `ame`. The worker's
-CORS allowlist includes `https://seven.oops.wtf` and `http://localhost:4173` for
-local dev.
+The Sonosphere history page is rendered from its snapshot, independent of
+the live sidebar request. AniList is also fully build-time data.
 
-## Notes
+## Deployment and previews
 
-- The theme uses CSS custom properties for light/dark; `[data-theme="dark"]`
-  in `site/assets/main.css` is the only place colors change. The toggle button
-  persists the choice in `localStorage` and falls back to the OS preference.
-- To add a nav page: create a page in `site/`, then add a link in
-  `site/_includes/header.liquid`.
+Cloudflare Pages project `sevens` builds `npx @11ty/eleventy`, output `_site`.
+Branch pushes create previews; pushes to `main` publish to the custom domain.
+The repository’s scheduled data refreshes also push to `main`.
+
+Review redesigns on a preview branch before merging. Worker deployment is
+separate and is not needed for this redesign.

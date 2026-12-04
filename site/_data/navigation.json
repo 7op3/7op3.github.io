@@ -1,4 +1,5 @@
 [
+  { "title": "Home", "url": "/" },
   { "title": "Now", "url": "/now/" },
   { "title": "Socials", "url": "/socials/" },
   { "title": "Recommendations", "url": "/recs/" },

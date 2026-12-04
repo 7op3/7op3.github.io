@@ -1,13 +1,12 @@
-{% comment %}
-Reusable AniList current media item component (simplified for lists).
-Expects (passed via {% render %}):
-  - media: The media object from AniList API
-  - entry: The entry object with progress
-  - progress_type: "episodes" or "chapters"
-{% endcomment %}
-{%- if media %}
+{% if media %}
 <div class="anilist-current-item">
-  <span class="anilist-current-title"><a href="https://www.anilist.co/media/{{ media.id | escape }}">{{ media.title.romaji | default: media.title.english | default: 'Unknown' | escape }}</a></span>
-  <span class="anilist-current-status">{{ entry.progress | escape }} / {% if progress_type == "episodes" %}{{ media.episodes | default: '?' | escape }}{% else %}{{ media.chapters | default: '?' | escape }}{% endif %}</span>
+  <div class="cover-slot" aria-hidden="true">
+    <span class="cover-placeholder">{{ kind | capitalize }}</span>
+    {% if media.coverImage.large %}<img class="current-cover" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="160" height="224" loading="lazy">{% endif %}
+  </div>
+  <div class="anilist-current-details">
+    <span class="anilist-current-title"><a href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">{{ media.title.romaji | default: media.title.english | default: 'Unknown title' | escape }}</a></span>
+    <span class="anilist-current-status">{{ entry.progress | default: 0 | escape }} / {% if kind == "anime" %}{{ media.episodes | default: '?' | escape }}{% else %}{{ media.chapters | default: '?' | escape }}{% endif %} {{ progress_type }}</span>
+  </div>
 </div>
-{%- endif -%}
+{% endif %}
