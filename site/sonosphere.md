@@ -13,7 +13,7 @@ permalink: /sonosphere/
 </header>
 <div class="music-overview">
   <section class="tile listening-summary"><span class="eyebrow">THE RUNNING TOTAL</span><strong>{{ sonosphere.stats.playcount | default: 0 | number_format }}</strong><p>scrobbles</p><span class="tiny-note">A lot of music. A few familiar names.</span></section>
-  <section class="tile last-track" data-listening>
+  <section class="tile last-track" data-listening aria-live="polite" aria-atomic="true">
     <div>{% include "image.liquid", image_url: track.image, eager: true, image_fallback: '♪' %}</div>
     <div>
       <p class="eyebrow" data-track-status>LAST SCROBBLED</p>

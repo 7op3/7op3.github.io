@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { setImmediate } from 'node:timers/promises';
+import vm from 'node:vm';
+
+const script = await readFile(new URL('../site/assets/sonosphere.js', import.meta.url), 'utf8');
+const track = { available: true, name: 'New track', artist: 'New artist', album: 'New album', nowPlaying: false };
+
+async function listeningPage(fetch) {
+  const fields = Object.fromEntries(Object.entries({
+    name: 'Snapshot track', artist: 'Snapshot artist', album: 'Snapshot album',
+    status: 'LAST SCROBBLED', date: 'At last sync',
+  }).map(([key, initial]) => {
+    let text = initial;
+    return [key, {
+      writes: 0,
+      get textContent() { return text; },
+      set textContent(value) { text = value; this.writes++; },
+    }];
+  }));
+  const scheduled = [];
+  const widget = {
+    querySelectorAll(selector) { return [fields[selector.slice(12, -1)]]; },
+    querySelector() { return null; },
+  };
+  vm.runInNewContext(script, {
+    document: { hidden: false, querySelectorAll: () => [widget], addEventListener() {} },
+    location: { hostname: 'preview.pages.dev', port: '' },
+    URL, fetch, clearTimeout() {},
+    setTimeout(callback, delay) { scheduled.push({ callback, delay }); },
+  });
+  await setImmediate();
+  return { fields, scheduled, async poll() {
+    scheduled.at(-1).callback();
+    await setImmediate();
+  } };
+}
+
+test('live listening updates metadata but identical polls do not repeat live-region mutations', async () => {
+  let responseTrack = track;
+  const page = await listeningPage(async () => ({ ok: true, json: async () => responseTrack }));
+  assert.equal(page.fields.name.textContent, 'New track');
+  assert.equal(page.fields.artist.textContent, 'New artist');
+  const writes = Object.values(page.fields).map(field => field.writes);
+  await page.poll();
+  assert.deepEqual(Object.values(page.fields).map(field => field.writes), writes);
+  responseTrack = { ...track, artist: 'Another artist' };
+  await page.poll();
+  assert.equal(page.fields.artist.textContent, 'Another artist');
+  assert.equal(page.fields.artist.writes, writes[1] + 1);
+  assert.equal(page.fields.name.writes, writes[0], 'same title should not be rewritten');
+});
+
+test('a failed live request preserves the snapshot metadata and schedules a retry', async () => {
+  const page = await listeningPage(async () => { throw new Error('Unavailable'); });
+  assert.equal(page.fields.name.textContent, 'Snapshot track');
+  assert.equal(page.fields.artist.textContent, 'Snapshot artist');
+  assert.equal(page.fields.album.textContent, 'Snapshot album');
+  assert.equal(page.fields.status.textContent, 'LAST SYNCED');
+  assert.equal(page.scheduled.at(-1).delay, 15000);
+});

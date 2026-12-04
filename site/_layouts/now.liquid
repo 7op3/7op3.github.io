@@ -23,7 +23,7 @@ layout: base.liquid
       {{ section.body }}
     </section>
     {% endfor %}
-    <a class="tile now-listening" href="/sonosphere/" data-listening>
+    <a class="tile now-listening" href="/sonosphere/" data-listening aria-live="polite" aria-atomic="true">
       {% include "image.liquid", image_url: track.image, eager: false, image_fallback: '♪' %}
       <span class="track-details"><span class="eyebrow">AND IN THE BACKGROUND</span><strong data-track-name>{{ track.name | default: 'My listening history' | escape }}</strong><small data-track-artist>{{ track.artist | escape }}</small></span>
       <span class="arrow" aria-hidden="true">↗</span>

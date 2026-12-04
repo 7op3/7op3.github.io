@@ -16,7 +16,7 @@ permalink: /
     <div><h1>Hi, I’m<br><em>Amelia.</em></h1><p>I write code, watch anime, read manga, and listen to music.</p></div>
     <div class="intro-bottom"><span>A few things I’m into.</span><span aria-hidden="true">↘</span></div>
   </section>
-  <a class="tile music-tile" href="/sonosphere/" id="sonosphere-track" data-listening>
+  <a class="tile music-tile" href="/sonosphere/" id="sonosphere-track" data-listening aria-live="polite" aria-atomic="true">
     <div class="music-copy">
       <p class="eyebrow"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-track-status>LAST SCROBBLED</span></p>
       <h2 data-track-name>{{ track.name | default: 'Nothing scrobbled yet.' | escape }}</h2>

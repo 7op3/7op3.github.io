@@ -11,7 +11,9 @@
 
   function text(widget, field, value) {
     widget.querySelectorAll('[data-track-' + field + ']').forEach(function (element) {
-      element.textContent = value || '';
+      // Unchanged polls must not retrigger the polite live region.
+      var next = value || '';
+      if (element.textContent !== next) element.textContent = next;
     });
   }
 
