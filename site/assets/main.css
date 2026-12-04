@@ -188,6 +188,8 @@ h3 { font-size: 17px; margin: 1.5em 0 .6em; }
   .layout-grid { grid-template-columns: minmax(0, 1fr) 252px; gap: 32px; }
   .anilist-list { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
+  .listening-track { grid-template-columns: 64px minmax(0, 1fr); align-items: start; }
+  .listening-art { width: 64px; height: 64px; }
   .activity-section { padding: 16px; }
   .cover-shelf { gap: 16px; }
   .anilist-current-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -210,6 +212,8 @@ h3 { font-size: 17px; margin: 1.5em 0 .6em; }
   .mobile-browse { display: flex; position: fixed; z-index: 5; right: 18px; bottom: 18px; align-items: center; gap: 16px; padding: 10px 16px; min-height: 44px; background: var(--accent); color: var(--on-accent); border-radius: 7px; border: 1px solid var(--border-strong); text-decoration: none; font-size: 13px; box-shadow: 0 4px 16px #0003; }
   .activity-grid { grid-template-columns: 1fr; }
   .cover-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .anilist-current-item:only-child { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; grid-column: 1 / -1; align-items: center; }
+  .anilist-current-item:only-child .cover-slot { width: 76px; height: 106px; margin: 0; }
   .social-list { gap: 12px; }
   .anilist-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sonosphere-list { display: block; }
