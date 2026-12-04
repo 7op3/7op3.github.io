@@ -1,5 +1,5 @@
 {% if media %}
-<a class="media-card" href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">
+<a class="media-card" data-search="{{ media.title.english | escape }} {{ media.title.romaji | escape }} {{ media.title.native | escape }}" href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">
   <div class="media-cover">
     {% include "image.liquid", image_url: media.coverImage.large, image_fallback: kind, eager: false %}
     <span>{% if entry.status == "CURRENT" %}{% if kind == "anime" %}Watching{% else %}Reading{% endif %}{% else %}{{ entry.status | downcase | escape }}{% endif %}</span>

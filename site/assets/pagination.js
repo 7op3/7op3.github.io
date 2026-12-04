@@ -10,7 +10,8 @@ function filterLibrary() {
   for (const section of document.querySelectorAll('section[data-kind]')) {
     let visible = 0;
     for (const card of section.querySelectorAll('.media-card')) {
-      card.hidden = !card.querySelector('h3').textContent.toLocaleLowerCase().includes(query);
+      const titles = card.dataset.search || card.querySelector('h3').textContent;
+      card.hidden = !titles.toLocaleLowerCase().includes(query);
       if (!card.hidden) visible++;
     }
     section.hidden = !visible || (selectedKind !== 'all' && section.dataset.kind !== selectedKind);
