@@ -1,4 +1,14 @@
 (function () {
+  // External artwork is decorative; leave titles and progress usable if a CDN fails.
+  document.addEventListener('error', function (event) {
+    if (event.target.matches && event.target.matches('img[data-optional-art]')) {
+      event.target.hidden = true;
+    }
+  }, true);
+  document.querySelectorAll('img[data-optional-art]').forEach(function (art) {
+    if (art.complete && !art.naturalWidth) art.hidden = true;
+  });
+
   var button = document.getElementById('theme-toggle');
   var label = document.getElementById('theme-label');
   var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');

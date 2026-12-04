@@ -1,7 +1,7 @@
 {% if item and item.name %}
 <article class="anilist-item sonosphere-item">
   {% if item.image and item.image != '' %}
-    <img class="anilist-item-art" src="{{ item.image | escape }}" alt="" width="48" height="48" loading="lazy">
+    <img class="anilist-item-art" data-optional-art src="{{ item.image | escape }}" alt="" width="48" height="48" loading="lazy">
   {% else %}
     <div class="anilist-item-art anilist-item-art-empty" aria-hidden="true">LP</div>
   {% endif %}

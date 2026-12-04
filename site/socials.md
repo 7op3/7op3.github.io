@@ -1,5 +1,6 @@
 ---
 layout: page.liquid
+templateEngineOverride: liquid
 title: Socials
 category: Elsewhere
 description: "My accounts around the web."

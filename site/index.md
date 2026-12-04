@@ -1,5 +1,6 @@
 ---
 layout: home.liquid
+templateEngineOverride: liquid
 title: Home
 description: "Amelia’s personal site: things I’m making, watching, reading, and listening to."
 permalink: /

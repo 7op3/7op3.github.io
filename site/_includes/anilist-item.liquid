@@ -1,7 +1,7 @@
 {% if media %}
 <article class="anilist-item">
   {% if media.coverImage.large %}
-    <img class="anilist-item-art" src="{{ media.coverImage.large | escape }}" alt="" width="52" height="72" loading="lazy">
+    <img class="anilist-item-art" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="52" height="72" loading="lazy">
   {% else %}
     <div class="anilist-item-art anilist-item-art-empty" aria-hidden="true">—</div>
   {% endif %}

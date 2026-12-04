@@ -1,5 +1,6 @@
 ---
 layout: page.liquid
+templateEngineOverride: liquid
 title: AniList
 category: Watching & reading
 description: "My anime and manga, grouped by progress. Updated every six hours."

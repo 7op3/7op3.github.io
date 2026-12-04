@@ -52,7 +52,7 @@ Local Eleventy development on ports 8080/4000 uses the Worker’s existing
 localhost CORS support. To exercise the Pages Function locally after a build:
 
 ```sh
-npx wrangler pages dev _site --port 8788 --compatibility-date 2026-12-04
+npx wrangler pages dev _site --port 8788 --compatibility-date 2026-11-26
 ```
 
 The Sonosphere history page is rendered from its snapshot, independent of

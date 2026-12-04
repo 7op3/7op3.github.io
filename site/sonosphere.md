@@ -1,5 +1,6 @@
 ---
 layout: page.liquid
+templateEngineOverride: liquid
 title: Sonosphere
 category: Listening
 description: "My listening history, updated every six hours."

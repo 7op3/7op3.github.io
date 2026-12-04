@@ -1,5 +1,6 @@
 ---
 layout: page.liquid
+templateEngineOverride: liquid
 title: Recommendations
 category: Interests
 description: "Things I’d like to pass along, plus what I’m watching and reading."

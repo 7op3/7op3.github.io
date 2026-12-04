@@ -1,7 +1,7 @@
 {% if media %}
 <div class="anilist-current-item">
   {% if media.coverImage.large %}
-    <img class="current-cover" src="{{ media.coverImage.large | escape }}" alt="" width="44" height="62" loading="lazy">
+    <img class="current-cover" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="44" height="62" loading="lazy">
   {% endif %}
   <div class="anilist-current-details">
     <span class="anilist-current-title"><a href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">{{ media.title.romaji | default: media.title.english | default: 'Unknown title' | escape }}</a></span>
