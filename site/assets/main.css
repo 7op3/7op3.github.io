@@ -941,7 +941,23 @@ a.subtle-button:hover {
   display:grid;
   grid-template-columns:5fr 7fr;
   gap:16px;
+  align-items:stretch;
+}
+/* Match the overview tiles without spreading a short list across expanded albums. */
+.listening-grid:has(>.top-artists>[aria-expanded="true"],>.top-albums>[aria-expanded="true"]) {
   align-items:start;
+}
+.top-artists,.top-albums {
+  display:flex;
+  flex-direction:column;
+}
+.top-artists>.expandable {
+  display:grid;
+  flex:1;
+}
+.top-albums>.album-grid {
+  flex:1;
+  align-content:space-between;
 }
 .listening-grid>.tile {
   padding:27px 30px;
