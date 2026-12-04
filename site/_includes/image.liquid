@@ -1,0 +1,4 @@
+{% if image_url and image_url != "" %}
+<img{% if image_class %} class="{{ image_class | escape }}"{% endif %} data-optional-art src="{{ image_url | escape }}" alt="" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+{% endif %}
+<span class="art-fallback" data-art-fallback aria-hidden="true"{% if image_url and image_url != "" %} hidden{% endif %}>{{ image_fallback | default: '♪' | escape }}</span>

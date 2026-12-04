@@ -1,39 +1,39 @@
 ---
-layout: page.liquid
+layout: base.liquid
 templateEngineOverride: liquid
 title: AniList
-category: Watching & reading
-description: "My anime and manga, grouped by progress. Updated every six hours."
+description: "My anime and manga, grouped by progress."
 permalink: /anilist/
 ---
 
 {% assign library = anilist | library %}
-<div class="collection-summary">
-  <div class="anilist-stats" id="anilist-stats">
-    <span class="stat-item"><strong>{{ library.animeCount }}</strong> anime</span>
-    <span class="stat-item"><strong>{{ library.mangaCount }}</strong> manga</span>
-    <span class="stat-item"><strong>{{ library.completedCount }}</strong> completed in total</span>
-  </div>
-  <a href="https://anilist.co/user/warps">My profile ↗</a>
+<header class="page-heading">
+  <div><p class="eyebrow">THE COLLECTION</p><h1>Anime & manga<span>.</span></h1><p>{{ description }}</p></div>
+  <a class="subtle-button" href="https://anilist.co/user/warps">warps on AniList <span class="arrow" aria-hidden="true">↗</span></a>
+</header>
+<div class="stats-grid" aria-label="Collection totals">
+  <div class="tile stat"><span class="eyebrow">ANIME</span><strong>{{ library.animeCount }}<small>titles</small></strong></div>
+  <div class="tile stat"><span class="eyebrow">MANGA</span><strong>{{ library.mangaCount }}<small>titles</small></strong></div>
+  <div class="tile stat"><span class="eyebrow">COMPLETED</span><strong>{{ library.completedCount }}<small>in total</small></strong></div>
 </div>
-<div id="anilist-media" data-collection aria-label="Anime and manga collection">
-  <div class="anilist-filters" role="group" aria-label="Filter by media type" hidden>
-    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="filter-btn" data-filter="anime" aria-pressed="false">Anime</button>
-    <button type="button" class="filter-btn" data-filter="manga" aria-pressed="false">Manga</button>
+<div class="collection-controls" data-library-controls hidden>
+  <div class="segments" role="group" aria-label="Media type">
+    <button type="button" data-kind="all" aria-pressed="true">All titles</button>
+    <button type="button" data-kind="anime" aria-pressed="false">Anime</button>
+    <button type="button" data-kind="manga" aria-pressed="false">Manga</button>
   </div>
+  <label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a title…" aria-label="Find an anime or manga"></label>
+</div>
+<div class="library">
   {% for section in library.sections %}
-    <section data-collection-section data-type="{{ section.kind }}" aria-labelledby="section-{{ section.id }}">
-      <h2 class="anilist-section-title" id="section-{{ section.id }}">{{ section.title }} <span class="section-count">{{ section.entries.size }}</span></h2>
-      <div class="anilist-list" data-media-list data-list-name="{{ section.title }}">
-        {% for entry in section.entries %}
-          {% include "anilist-item.liquid", media: entry.media, entry: entry, kind: section.kind %}
-        {% endfor %}
-      </div>
-    </section>
-  {% else %}
-    <p class="anilist-empty">AniList data is unavailable. You can still visit <a href="https://anilist.co/user/warps">my profile</a>.</p>
-  {% endfor %}
-  <p class="anilist-empty" data-filter-empty hidden>No titles in this category.</p>
+  <section class="tile library-section" data-kind="{{ section.kind }}" data-size="{% if section.entries.size == 1 %}single{% elsif section.entries.size < 4 %}few{% else %}many{% endif %}" aria-labelledby="section-{{ section.id }}">
+    <div class="tile-top"><h2 id="section-{{ section.id }}">{{ section.title | escape }} <span class="section-count">{{ section.entries.size }}</span></h2><span class="eyebrow">{{ section.kind | upcase }}</span></div>
+    <div class="media-grid">
+      {% for entry in section.entries %}{% include "anilist-item.liquid", media: entry.media, entry: entry, kind: section.kind %}{% endfor %}
+    </div>
+  </section>
+  {% else %}<p>AniList data is unavailable. You can still visit <a href="https://anilist.co/user/warps">my profile</a>.</p>{% endfor %}
 </div>
+<p class="empty-message" role="status" hidden>No titles found. Try another search or media type.</p>
+<p class="sync-note">From my AniList snapshot · Refreshed every six hours</p>
 <script src="/assets/pagination.js" defer></script>

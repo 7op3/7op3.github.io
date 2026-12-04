@@ -1,9 +1,11 @@
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import { library } from "./lib/anilist.js";
+import { nowSections } from "./lib/now.js";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addFilter("library", library);
+  eleventyConfig.addFilter("now_sections", nowSections);
 
   // Site data (replaces Jekyll's _config.yml globals)
   eleventyConfig.addGlobalData("site", {

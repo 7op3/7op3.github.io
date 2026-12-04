@@ -1,45 +1,56 @@
-(function () {
-  var PAGE_SIZE = 15;
-  document.querySelectorAll('[data-collection]').forEach(function (collection) {
-    var sections = Array.from(collection.querySelectorAll('[data-collection-section]'));
-    var filters = collection.querySelector('.anilist-filters');
-    if (!filters) return;
-    filters.hidden = false;
-    filters.addEventListener('click', function (event) {
-      var button = event.target.closest('[data-filter]');
-      if (!button) return;
-      filters.querySelectorAll('[data-filter]').forEach(function (item) {
-        var selected = item === button;
-        item.classList.toggle('active', selected);
-        item.setAttribute('aria-pressed', String(selected));
-      });
-      var visible = 0;
-      sections.forEach(function (section) {
-        section.hidden = button.dataset.filter !== 'all' && section.dataset.type !== button.dataset.filter;
-        if (!section.hidden) visible++;
-      });
-      var empty = collection.querySelector('[data-filter-empty]');
-      if (empty) empty.hidden = visible > 0 || sections.length === 0;
-    });
-  });
-  document.querySelectorAll('[data-media-list]').forEach(function (list) {
-    var items = Array.from(list.children).filter(function (item) { return item.classList.contains('anilist-item'); });
-    if (items.length <= PAGE_SIZE) return;
-    var shown = PAGE_SIZE;
-    var button = document.createElement('button');
-    button.className = 'filter-btn pagination-btn';
-    button.type = 'button';
-    function apply() {
-      items.forEach(function (item, index) { item.hidden = index >= shown; });
-      button.textContent = shown >= items.length ? 'Show less' : 'Show ' + Math.min(PAGE_SIZE, items.length - shown) + ' more';
-      button.setAttribute('aria-label', button.textContent + ' — ' + list.dataset.listName);
-      button.setAttribute('aria-expanded', String(shown >= items.length));
+// Progressive enhancement: all snapshot entries remain visible without JavaScript.
+document.querySelector('[data-library-controls]')?.removeAttribute('hidden');
+document.querySelector('[data-music-controls]')?.removeAttribute('hidden');
+const kindButtons = [...document.querySelectorAll('button[data-kind]')];
+const search = document.querySelector('input[type="search"]');
+let selectedKind = 'all';
+function filterLibrary() {
+  let total = 0;
+  const query = (search?.value || '').toLocaleLowerCase().trim();
+  for (const section of document.querySelectorAll('section[data-kind]')) {
+    let visible = 0;
+    for (const card of section.querySelectorAll('.media-card')) {
+      const titles = card.dataset.search || card.querySelector('h3').textContent;
+      card.hidden = !titles.toLocaleLowerCase().includes(query);
+      if (!card.hidden) visible++;
     }
-    button.addEventListener('click', function () {
-      shown = shown >= items.length ? PAGE_SIZE : Math.min(shown + PAGE_SIZE, items.length);
-      apply();
-    });
-    list.appendChild(button);
+    section.hidden = !visible || (selectedKind !== 'all' && section.dataset.kind !== selectedKind);
+    if (!section.hidden) total += visible;
+  }
+  const empty = document.querySelector('.empty-message');
+  if (empty) empty.hidden = total > 0;
+}
+for (const button of kindButtons) button.addEventListener('click', () => {
+  selectedKind = button.dataset.kind;
+  kindButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  filterLibrary();
+});
+search?.addEventListener('input', filterLibrary);
+const musicButtons = [...document.querySelectorAll('button[data-music]')];
+for (const button of musicButtons) button.addEventListener('click', () => {
+  musicButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  for (const section of document.querySelectorAll('section[data-music]')) {
+    section.hidden = button.dataset.music !== 'all' && button.dataset.music !== section.dataset.music;
+  }
+  document.querySelector('.listening-grid')?.classList.toggle('single-category', button.dataset.music !== 'all');
+});
+for (const list of document.querySelectorAll('.expandable')) {
+  const children = [...list.children];
+  const button = list.nextElementSibling;
+  const limit = Number(list.dataset.limit);
+  if (!button || children.length <= limit) continue;
+  button.hidden = false;
+  let expanded = false;
+  const originalLabel = button.innerHTML;
+  const apply = () => children.forEach((child, i) => { child.hidden = !expanded && i >= limit; });
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-label', button.textContent.trim());
+  button.addEventListener('click', () => {
+    expanded = !expanded;
+    button.setAttribute('aria-expanded', String(expanded));
+    button.innerHTML = expanded ? 'Show less <span aria-hidden="true">↑</span>' : originalLabel;
+    button.setAttribute('aria-label', expanded ? 'Show less — ' + list.parentElement.querySelector('h2').textContent : button.textContent.trim());
     apply();
   });
-})();
+  apply();
+}

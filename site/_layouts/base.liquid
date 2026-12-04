@@ -1,25 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-
+<html lang="en" data-theme="dark">
   <head>
     {%- include "head.liquid", title: title, page_url: page.url -%}
   </head>
-
-
   <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
+    <a href="#main-content" class="skip">Skip to content</a>
     {%- include "header.liquid" -%}
-
-
-    <main id="main-content" class="page-content" tabindex="-1">
-      <div class="wrapper">
-        {{ content }}
-      </div>
-    </main>
-
-    <a class="mobile-browse" href="#site-navigation">Browse pages <span aria-hidden="true">↓</span></a>
-
+    <main id="main-content" tabindex="-1">{{ content }}</main>
+    {%- include "footer.liquid" -%}
   </body>
-
 </html>

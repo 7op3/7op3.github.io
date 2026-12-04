@@ -31,3 +31,15 @@ test('missing data is an empty library, not a broken build', () => {
     assert.equal(library(input).completedCount, 0);
   }
 });
+test('home shelf combines current anime and manga with their correct destinations', () => {
+  const anime = entry(10, 'CURRENT');
+  const manga = entry(20, 'CURRENT');
+  const result = library({ data: {
+    anime: { lists: [{ entries: [anime, entry(30, 'PAUSED')] }] },
+    manga: { lists: [{ entries: [manga] }] },
+  } });
+  assert.deepEqual(result.current.map(e => [e.media.id, e.kind]), [[10, 'anime'], [20, 'manga']]);
+  assert.equal(anime.kind, undefined, 'must not mutate the feed entry');
+  assert.equal(manga.kind, undefined);
+  assert.deepEqual(library(null).current, []);
+});
