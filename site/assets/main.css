@@ -545,6 +545,13 @@ a.tile:hover {
   font-size:17px;
   font-weight:550;
   color:var(--accent);
+  flex-shrink:0;
+}
+.social-icon svg {
+  display:block;
+  width:18px;
+  height:18px;
+  fill:currentColor;
 }
 .recent-tile {
   grid-column:span 8;

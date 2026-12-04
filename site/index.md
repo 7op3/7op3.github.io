@@ -48,9 +48,8 @@ permalink: /
   <section class="tile elsewhere" aria-labelledby="elsewhere-heading">
     <div class="tile-top"><h2 id="elsewhere-heading">Elsewhere</h2><span class="little-star" aria-hidden="true">✳</span></div>
     {% assign social_names = "YouTube,Twitter / X,GitHub,AniList,Sonosphere" | split: "," %}
-    {% assign social_icons = "▶,𝕏,⌘,A,♫" | split: "," %}
     {% for name in social_names %}{% assign social = site.socials | first_where: "name", name %}
-    <a class="social-row" href="{{ social.url | escape }}"><span class="social-icon" aria-hidden="true">{{ social_icons[forloop.index0] }}</span><span>{{ social.name | escape }}<small>{{ social.handle | escape }}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="social-row" href="{{ social.url | escape }}"><span class="social-icon" aria-hidden="true">{% include "social-icon.liquid", service: social.name %}</span><span>{{ social.name | escape }}<small>{{ social.handle | escape }}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
     {% endfor %}
   </section>
   <section class="tile recent-tile" aria-labelledby="recent-heading">
