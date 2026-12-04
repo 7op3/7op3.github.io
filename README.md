@@ -44,7 +44,9 @@ separately from Pages. The redesign does not change or deploy it.
 `/api/sonosphere`. This makes the live widget work on Pages branch previews
 without widening the Worker’s CORS allowlist. It accepts GET only, forwards
 no user input or cookies, preserves errors/rate limits, and times out after
-eight seconds. `site/_routes.json` restricts Function invocations to this route.
+eight seconds. Successful responses share a 30-second Pages edge cache before
+contacting the Worker, because cross-zone subrequests share an upstream IP.
+`site/_routes.json` restricts Function invocations to this route.
 
 Local Eleventy development on ports 8080/4000 uses the Worker’s existing
 localhost CORS support. To exercise the Pages Function locally after a build:
