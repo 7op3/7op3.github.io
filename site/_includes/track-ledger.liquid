@@ -1,0 +1,10 @@
+{% assign ledger_limit = track_limit | default: tracks.size %}
+{% for track in tracks limit: ledger_limit %}
+<a class="track-row" href="{{ track.url | escape }}">
+  <span class="rank">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+  {% include "image.liquid", image_url: track.image, eager: false, image_fallback: '♪' %}
+  <span class="track-title">{{ track.name | escape }}<small>{{ track.artist | escape }}</small></span>
+  <span class="track-meta">{% if show_dates %}{% if track.nowPlaying %}Playing at last sync{% else %}{{ track.date | default: 'At last sync' | escape }}{% endif %}{% else %}{{ track.plays | default: 0 | number_format }} plays{% endif %}</span>
+  <span class="arrow" aria-hidden="true">↗</span>
+</a>
+{% endfor %}

@@ -1,0 +1,32 @@
+---
+layout: base.liquid
+---
+{% assign sections = content | now_sections %}
+{% assign track = sonosphere.recentTracks | first %}
+<header class="page-heading">
+  <div><p class="eyebrow">WHAT I’M UP TO</p><h1>Now<span>.</span></h1><p>A small update from my corner of the internet.</p></div>
+  <span class="subtle-button"><span class="status-dot" aria-hidden="true"></span>{{ updated | date: "%B %Y", "UTC" }}</span>
+</header>
+<div class="now-grid">
+  <aside class="tile month-tile" aria-label="Update date">
+    <p class="eyebrow">LAST UPDATED</p>
+    <div class="month-name">{{ updated | date: "%B", "UTC" }}</div><strong>{{ updated | date: "%d", "UTC" }}</strong>
+    <p class="year">{{ updated | date: "%Y", "UTC" }}</p>
+    <time datetime="{{ updated | escape }}">{{ updated | date: "%d %B %Y", "UTC" }}</time>
+    <div class="month-bottom"><span>{% for section in sections %}{% if section.title == "The site" %}Making a site.<br>{% elsif section.title == "NIKKE" %}Playing NIKKE.<br>{% elsif section.title != "" %}{{ section.title | escape }}.<br>{% endif %}{% endfor %}Listening to music.</span><span aria-hidden="true">✳</span></div>
+  </aside>
+  <div class="now-sections">
+    {% for section in sections %}
+    <section class="tile now-copy">
+      <p class="eyebrow">{{ section.category | upcase }}</p>
+      {% if section.title != "" %}<h2>{{ section.title | escape }}</h2>{% endif %}
+      {{ section.body }}
+    </section>
+    {% endfor %}
+    <a class="tile now-listening" href="/sonosphere/" data-listening>
+      {% include "image.liquid", image_url: track.image, eager: false, image_fallback: '♪' %}
+      <span class="track-details"><span class="eyebrow">AND IN THE BACKGROUND</span><strong data-track-name>{{ track.name | default: 'My listening history' | escape }}</strong><small data-track-artist>{{ track.artist | escape }}</small></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>

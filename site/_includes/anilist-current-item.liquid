@@ -1,12 +1,10 @@
 {% if media %}
-<div class="anilist-current-item">
-  <div class="cover-slot" aria-hidden="true">
-    <span class="cover-placeholder">{{ kind | capitalize }}</span>
-    {% if media.coverImage.large %}<img class="current-cover" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="160" height="224" loading="lazy">{% endif %}
+<a class="current-entry" href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">
+  {% include "image.liquid", image_url: media.coverImage.large, image_fallback: kind, eager: false %}
+  <div>
+    <span class="eyebrow">{% if kind == "anime" %}WATCHING{% else %}READING{% endif %}</span>
+    <h3>{{ media.title.english | default: media.title.romaji | default: 'Untitled' | escape }}</h3>
+    <p>{% include "progress.liquid", entry: entry, media: media, kind: kind %}</p>
   </div>
-  <div class="anilist-current-details">
-    <span class="anilist-current-title"><a href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">{{ media.title.romaji | default: media.title.english | default: 'Unknown title' | escape }}</a></span>
-    <span class="anilist-current-status">{{ entry.progress | default: 0 | escape }} / {% if kind == "anime" %}{{ media.episodes | default: '?' | escape }}{% else %}{{ media.chapters | default: '?' | escape }}{% endif %} {{ progress_type }}</span>
-  </div>
-</div>
+</a>
 {% endif %}

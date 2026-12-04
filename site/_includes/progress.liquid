@@ -1,0 +1,1 @@
+{{ entry.progress | default: 0 | escape }}{% if kind == "anime" %}{% if media.episodes %} / {{ media.episodes | escape }}{% endif %} episodes{% else %}{% if media.chapters %} / {{ media.chapters | escape }}{% endif %} chapters{% endif %}

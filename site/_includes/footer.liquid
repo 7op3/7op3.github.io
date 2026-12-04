@@ -1,0 +1,16 @@
+<footer>
+  <a class="wordmark" rel="author" href="/">amelia<span> / seven.oops.wtf</span></a>
+  <div class="footer-tools">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg>
+      <span id="theme-label">Theme</span>
+    </button>
+    <a href="https://www.marco.fyi/">Inspired by Marco Cornacchia <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+  <nav class="footer-pages" aria-label="More pages">
+    {% for item in navigation %}{% unless item.url == "/" or item.url == "/anilist/" or item.url == "/sonosphere/" or item.url == "/now/" %}
+    <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+    {% endunless %}{% endfor %}
+    <a href="/feed.xml">RSS</a>
+  </nav>
+</footer>

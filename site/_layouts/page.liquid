@@ -1,18 +1,11 @@
 ---
 layout: base.liquid
 ---
-
-<div class="layout-grid">
-  <article class="page-body">
-    <header class="page-header">
-      <h1 class="page-heading">{{ title | escape }}</h1>
-      {% if description %}<p class="page-description">{{ description | escape }}</p>{% endif %}
-    </header>
-
-    <div class="page-copy">
-      {{ content }}
-    </div>
-  </article>
-
-  {%- include "sidebar.liquid" -%}
-</div>
+<header class="page-heading">
+  <div>
+    {% if category %}<p class="eyebrow">{{ category | upcase | escape }}</p>{% endif %}
+    <h1>{{ title | escape }}<span>.</span></h1>
+    {% if description %}<p>{{ description | escape }}</p>{% endif %}
+  </div>
+</header>
+<article class="tile content-tile page-copy">{{ content }}</article>

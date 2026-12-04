@@ -1,13 +1,12 @@
 ---
-layout: page.liquid
+layout: now.liquid
 title: Now
 category: Monthly update
 description: "What I’m up to this month."
 permalink: /now/
 updated: "2026-12-01"
+summary: "The site & NIKKE."
 ---
-
-<p class="now-updated">Last updated <time datetime="{{ updated }}">{{ updated | date: "%d %B %Y", "UTC" }}</time></p>
 
 ## The site
 

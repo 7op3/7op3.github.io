@@ -36,8 +36,8 @@ npm run lint         # pre-commit hooks across all files
   - `index.md`, `socials.md`, `recs.md`, `projects.md`, `contact.md`,
     `anilist.md`, `sonosphere.md` — content pages
   - `404.md` — not-found page, `feed.liquid` — Atom feed at `/feed.xml`
-  - `_layouts/` — `base.liquid` (shell), `home.liquid`, `page.liquid`
-  - `_includes/` — head, header, sidebar, AniList/Sonosphere item partials
+  - `_layouts/` — `base.liquid` (shell), `home.liquid`, `page.liquid`, `now.liquid`
+  - `_includes/` — head, pill navigation, footer, media/track partials
   - `_data/anilist.json`, `_data/sonosphere.json` — external data
     (updated by GitHub Actions)
   - `assets/` — `main.css` (single hand-authored stylesheet), `sonosphere.js`,
@@ -68,16 +68,17 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
 
 - **Theme Toggle**: light/dark via CSS custom properties, persisted in
   `localStorage`, falls back to OS preference, no flash of wrong theme
-- **Mobile Navigation**: bottom shortcut to the same sidebar panel below 760px;
-  no top menu, separate rail, underlined nav links, or active vertical line
+- **Navigation**: Amelia's approved four-link floating pill at every width.
+  Secondary routes, RSS and the theme switch remain available in the footer.
 - **AniList Integration**: auto-updated data with client-side filtering
-- **Sonosphere Widget**: currently playing / last scrobbled track, with retry
+- **Sonosphere Widget**: live updates enhance the latest-scrobble tiles.
+  Static snapshots remain visible without JavaScript or if requests fail.
 - **Sonosphere page**: top artists/albums/tracks + recent plays, rendered
   statically from `_data/sonosphere.json` (no runtime API calls, so no
   rate-limit exposure)
-- **Visual system**: original Tokyo Night / Tokyo Night Light tokens,
-  sans-serif headings and open page layouts; cover shelves, media cards,
-  dense listening lists and consistent sidebar modules. No enclosing main panel.
+- **Visual system**: approved Rounded tiles bento layout, Tokyo Night and
+  Tokyo Night Light, locally hosted DM Sans, cover shelves and listening lists.
+  The monthly date and copy come from `site/now.md`, not hardcoded templates.
 - **Accessibility**: skip link, focus states, ARIA labels, reduced-motion support
 - **Security**: CSP meta tag whitelisting the worker and AniList CDNs
 
@@ -90,15 +91,15 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
   `eleventy.config.mjs` under `addGlobalData("site", ...)`, not a data file.
 - To add a nav page: create `site/<name>.md` with front matter
   (`layout: page.liquid`, `title`, `permalink`), then add the link in
-  `site/_data/navigation.json`. The sidebar at every screen size uses
-  `site/_includes/nav-links.liquid` to render those destinations.
+  `site/_data/navigation.json`. The four primary destinations live in
+  `site/_includes/header.liquid`; other destinations are linked in the footer.
 
 ## Verification Steps
 
 1. `npm run dev` and check all pages
 2. Theme toggle: light/dark switch, persistence, no flash
-3. Mobile: layout collapses; Browse pages jumps to navigation and Back to
-   content returns; navigation remains usable without JavaScript
+3. Mobile: tiles collapse without overflow; the pill and footer links remain
+   usable without JavaScript
 4. Sonosphere and AniList widgets load (check console for CSP errors)
 5. All nav links and in-page links work; `/404.html` renders for unknown paths
 6. `npm test` and `npm run lint` before committing

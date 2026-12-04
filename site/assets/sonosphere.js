@@ -1,104 +1,89 @@
 (function () {
-  var widget = document.getElementById('sonosphere-track');
-  if (!widget) return;
+  // Rendered snapshots are the baseline. Live scrobbles update the same fields
+  // without replacing the approved tile markup or clearing it on network errors.
+  var widgets = Array.from(document.querySelectorAll('[data-listening]'));
+  if (!widgets.length) return;
+  var timer;
+  var retries = 0;
+  var loading = false;
+  var localDev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^(4000|8080)$/.test(location.port);
+  var endpoint = localDev ? 'https://lastfm-proxy.unkwngly28.workers.dev/api/sonosphere' : '/api/sonosphere';
 
-  var intervalId = null;
-  var retryCount = 0;
-  var maxRetries = 3;
-
-  function textElement(tag, className, text) {
-    var element = document.createElement(tag);
-    element.className = className;
-    element.textContent = text;
-    return element;
+  function text(widget, field, value) {
+    widget.querySelectorAll('[data-track-' + field + ']').forEach(function (element) {
+      element.textContent = value || '';
+    });
   }
 
-  function showMessage(className, text, isRetryable) {
-    widget.replaceChildren(textElement('p', className, text));
-    if (isRetryable && retryCount < maxRetries) {
-      var retryBtn = document.createElement('button');
-      retryBtn.className = 'listening-retry';
-      retryBtn.textContent = 'Retry';
-      retryBtn.addEventListener('click', function () {
-        retryCount++;
-        fetchTrack();
-      });
-      widget.appendChild(retryBtn);
-    }
+  function https(value) {
+    try { var url = new URL(value); return url.protocol === 'https:' ? url.href : ''; }
+    catch (error) { return ''; }
   }
 
-  function showLoading() {
-    widget.replaceChildren(textElement('p', 'listening-loading', 'Loading latest track...'));
+  function render(track) {
+    widgets.forEach(function (widget) {
+      text(widget, 'status', track.nowPlaying ? 'NOW PLAYING' : 'LAST SCROBBLED');
+      text(widget, 'name', track.name);
+      text(widget, 'artist', track.artist);
+      text(widget, 'album', track.album);
+      var albumLine = widget.querySelector('[data-album-line]');
+      if (albumLine) albumLine.hidden = !track.album;
+      var date = track.timestamp ? new Date(Number(track.timestamp) * 1000) : null;
+      text(widget, 'date', track.nowPlaying ? 'Playing now' : date && !isNaN(date.getTime())
+        ? date.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).replace(',', '') + ' UTC'
+        : 'Latest scrobble');
+      var link = widget.querySelector('[data-track-url]');
+      if (link) link.href = https(track.url) || https(track.profileUrl) || 'https://sonosphere.fm/user/ame';
+      var art = widget.querySelector('img[data-optional-art]');
+      var fallback = widget.querySelector('[data-art-fallback]');
+      var imageUrl = https(track.image);
+      if (imageUrl) {
+        if (!art && fallback) {
+          art = document.createElement('img');
+          art.alt = '';
+          art.setAttribute('data-optional-art', '');
+          fallback.before(art);
+        }
+        if (art && art.src !== imageUrl) {
+          art.hidden = false;
+          if (fallback) fallback.hidden = true;
+          art.src = imageUrl;
+        }
+      } else {
+        if (art) art.hidden = true;
+        if (fallback) fallback.hidden = false;
+      }
+    });
   }
 
-  function renderTrack(track) {
-    var profile = widget.parentElement && widget.parentElement.querySelector('.listening-profile');
-    if (profile && track.profileUrl) profile.href = track.profileUrl;
-
-    var row = document.createElement('div');
-    row.className = 'listening-track';
-
-    if (track.image) {
-      var art = document.createElement('img');
-      art.className = 'listening-art';
-      art.src = track.image;
-      art.alt = 'Album artwork for ' + (track.album || track.name);
-      art.width = 64;
-      art.height = 64;
-      art.loading = 'lazy';
-      art.onerror = function () {
-        this.style.display = 'none';
-        var fallback = textElement('div', 'listening-art listening-art-empty', 'LP');
-        this.parentNode.insertBefore(fallback, this);
-      };
-      row.appendChild(art);
-    } else {
-      row.appendChild(textElement('div', 'listening-art listening-art-empty', 'LP'));
-    }
-
-    var details = document.createElement('div');
-    details.className = 'listening-details';
-    details.appendChild(textElement('p', 'listening-status', track.nowPlaying ? 'Now playing' : 'Last played'));
-
-    var name = document.createElement('a');
-    name.className = 'listening-name';
-    name.href = track.url || track.profileUrl || 'https://sonosphere.fm/user/ame';
-    name.textContent = track.name;
-    details.appendChild(name);
-    details.appendChild(textElement('p', 'listening-artist', track.artist));
-
-    if (track.album) details.appendChild(textElement('p', 'listening-album', track.album));
-    row.appendChild(details);
-    widget.replaceChildren(row);
+  function schedule(delay) {
+    clearTimeout(timer);
+    timer = setTimeout(fetchTrack, delay);
   }
 
   function fetchTrack() {
-    showLoading();
-
-    // Eleventy local dev uses the Worker's existing local CORS allowlist.
-    // Pages (including branch previews) uses its fixed same-origin relay.
-    var localDev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^(4000|8080)$/.test(location.port);
-    var endpoint = localDev ? 'https://lastfm-proxy.unkwngly28.workers.dev/api/sonosphere' : '/api/sonosphere';
+    if (loading || document.hidden) return;
+    loading = true;
     fetch(endpoint, { cache: 'no-store', credentials: 'omit' })
       .then(function (response) {
-        if (!response.ok) throw new Error('Listening data is unavailable.');
+        if (!response.ok) throw new Error('Listening data unavailable');
         return response.json();
       })
       .then(function (track) {
-        if (!track.available || !track.name || !track.artist) {
-          showMessage('listening-empty', 'No recent scrobbles to show right now.', false);
-          return;
-        }
-        retryCount = 0; // Reset retry count on success
-        renderTrack(track);
-        if (intervalId) clearInterval(intervalId);
-        intervalId = setInterval(fetchTrack, track.nowPlaying ? 30000 : 120000);
+        if (!track.available || !track.name || !track.artist) throw new Error('No recent scrobbles');
+        render(track);
+        retries = 0;
+        schedule(track.nowPlaying ? 30000 : 120000);
       })
-      .catch(function (error) {
-        console.error('Sonosphere fetch error:', error);
-        showMessage('listening-empty', 'Listening data is unavailable right now.', true);
-      });
+      .catch(function () {
+        widgets.forEach(function (widget) { text(widget, 'status', 'LAST SYNCED'); });
+        schedule(retries++ < 3 ? 15000 : 120000);
+      })
+      .finally(function () { loading = false; });
   }
-
+  document.addEventListener('visibilitychange', function () {
+    clearTimeout(timer);
+    if (!document.hidden) fetchTrack();
+  });
   fetchTrack();
 })();
