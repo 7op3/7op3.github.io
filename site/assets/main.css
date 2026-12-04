@@ -1067,7 +1067,7 @@ a.subtle-button:hover {
 .tracks-tile {
   grid-column:1/-1;
 }
-.single-category {
+.listening-grid.single-category {
   grid-template-columns:1fr;
 }
 .single-category .album-grid {
