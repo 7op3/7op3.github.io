@@ -46,10 +46,10 @@
           art.setAttribute('data-optional-art', '');
           fallback.before(art);
         }
-        if (art && art.src !== imageUrl) {
+        if (art && (art.src !== imageUrl || art.naturalWidth > 0)) {
           art.hidden = false;
           if (fallback) fallback.hidden = true;
-          art.src = imageUrl;
+          if (art.src !== imageUrl) art.src = imageUrl;
         }
       } else {
         if (art) art.hidden = true;

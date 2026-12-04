@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const script = await readFile(new URL('../site/assets/sonosphere.js', import.meta.url), 'utf8');
 const track = { available: true, name: 'New track', artist: 'New artist', album: 'New album', nowPlaying: false };
 
-async function listeningPage(fetch) {
+async function listeningPage(fetch, art = null, fallback = null) {
   const fields = Object.fromEntries(Object.entries({
     name: 'Snapshot track', artist: 'Snapshot artist', album: 'Snapshot album',
     status: 'LAST SCROBBLED', date: 'At last sync',
@@ -22,7 +22,11 @@ async function listeningPage(fetch) {
   const scheduled = [];
   const widget = {
     querySelectorAll(selector) { return [fields[selector.slice(12, -1)]]; },
-    querySelector() { return null; },
+    querySelector(selector) {
+      if (selector === 'img[data-optional-art]') return art;
+      if (selector === '[data-art-fallback]') return fallback;
+      return null;
+    },
   };
   vm.runInNewContext(script, {
     document: { hidden: false, querySelectorAll: () => [widget], addEventListener() {} },
@@ -59,4 +63,17 @@ test('a failed live request preserves the snapshot metadata and schedules a retr
   assert.equal(page.fields.album.textContent, 'Snapshot album');
   assert.equal(page.fields.status.textContent, 'LAST SYNCED');
   assert.equal(page.scheduled.at(-1).delay, 15000);
+});
+
+test('loaded artwork recovers when the API restores the same URL after missing art', async () => {
+  const image = { src: 'https://sonosphere.fm/cover.png', hidden: false, naturalWidth: 200 };
+  const fallback = { hidden: true };
+  let responseTrack = { ...track, image: '' };
+  const page = await listeningPage(async () => ({ ok: true, json: async () => responseTrack }), image, fallback);
+  assert.equal(image.hidden, true);
+  assert.equal(fallback.hidden, false);
+  responseTrack = { ...track, image: image.src };
+  await page.poll();
+  assert.equal(image.hidden, false);
+  assert.equal(fallback.hidden, true);
 });
