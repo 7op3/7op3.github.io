@@ -1,10 +1,9 @@
 {% if item and item.name %}
 <article class="anilist-item sonosphere-item">
-  {% if item.image and item.image != '' %}
-    <img class="anilist-item-art" data-optional-art src="{{ item.image | escape }}" alt="" width="48" height="48" loading="lazy">
-  {% else %}
-    <div class="anilist-item-art anilist-item-art-empty" aria-hidden="true">LP</div>
-  {% endif %}
+  <div class="cover-slot" aria-hidden="true">
+    <span class="cover-placeholder">LP</span>
+    {% if item.image and item.image != '' %}<img class="anilist-item-art" data-optional-art src="{{ item.image | escape }}" alt="" width="48" height="48" loading="lazy">{% endif %}
+  </div>
   <div class="anilist-item-details">
     <h3 class="anilist-item-title"><a href="{{ item.url | escape }}">{{ item.name | escape }}</a></h3>
     {% if meta %}<p class="anilist-item-meta">{{ meta | escape }}</p>{% endif %}

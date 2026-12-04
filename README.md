@@ -2,8 +2,8 @@
 
 Amelia’s personal site — [seven.oops.wtf](https://seven.oops.wtf).
 
-Built with Eleventy and one hand-authored stylesheet. Shared paper-and-ink
-light/dark themes, sidebar navigation, live Sonosphere listening, and
+Built with Eleventy and one hand-authored stylesheet. Tokyo Night and Tokyo
+Night Light themes, sidebar navigation, live Sonosphere listening, and
 automatically refreshed AniList and Sonosphere lists.
 
 ## Development

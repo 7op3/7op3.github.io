@@ -1,8 +1,9 @@
 {% if media %}
 <div class="anilist-current-item">
-  {% if media.coverImage.large %}
-    <img class="current-cover" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="44" height="62" loading="lazy">
-  {% endif %}
+  <div class="cover-slot" aria-hidden="true">
+    <span class="cover-placeholder">{{ kind | capitalize }}</span>
+    {% if media.coverImage.large %}<img class="current-cover" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="160" height="224" loading="lazy">{% endif %}
+  </div>
   <div class="anilist-current-details">
     <span class="anilist-current-title"><a href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">{{ media.title.romaji | default: media.title.english | default: 'Unknown title' | escape }}</a></span>
     <span class="anilist-current-status">{{ entry.progress | default: 0 | escape }} / {% if kind == "anime" %}{{ media.episodes | default: '?' | escape }}{% else %}{{ media.chapters | default: '?' | escape }}{% endif %} {{ progress_type }}</span>

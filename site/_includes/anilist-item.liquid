@@ -1,10 +1,9 @@
 {% if media %}
 <article class="anilist-item">
-  {% if media.coverImage.large %}
-    <img class="anilist-item-art" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="52" height="72" loading="lazy">
-  {% else %}
-    <div class="anilist-item-art anilist-item-art-empty" aria-hidden="true">—</div>
-  {% endif %}
+  <div class="cover-slot" aria-hidden="true">
+    <span class="cover-placeholder">{{ kind | capitalize }}</span>
+    {% if media.coverImage.large %}<img class="anilist-item-art" data-optional-art src="{{ media.coverImage.large | escape }}" alt="" width="80" height="112" loading="lazy">{% endif %}
+  </div>
   <div class="anilist-item-details">
     <h3 class="anilist-item-title"><a href="https://anilist.co/{{ kind }}/{{ media.id | escape }}">{{ media.title.romaji | default: media.title.english | default: 'Unknown title' | escape }}</a></h3>
     <p class="anilist-item-meta">{{ entry.progress | default: 0 | escape }} / {% if kind == "anime" %}{{ media.episodes | default: '?' | escape }} episodes{% else %}{{ media.chapters | default: '?' | escape }} chapters{% endif %}{% if entry.score > 0 %} · Score {{ entry.score | escape }}{% endif %}</p>

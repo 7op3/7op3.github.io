@@ -1,6 +1,6 @@
 # Personal Site Development Guide
 
-This is an Eleventy-based personal site with a hand-authored paper-and-ink
+This is an Eleventy-based personal site with a hand-authored Tokyo Night
 CSS theme. Node only — no Ruby, no build step for CSS.
 
 ## Development Setup
@@ -75,8 +75,9 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
 - **Sonosphere page**: top artists/albums/tracks + recent plays, rendered
   statically from `_data/sonosphere.json` (no runtime API calls, so no
   rate-limit exposure)
-- **Visual system**: serif headings, sans-serif text, monospace metadata;
-  shared palette, spacing, ruled rows, panels, and controls in both themes
+- **Visual system**: original Tokyo Night / Tokyo Night Light tokens,
+  sans-serif headings and open page layouts; cover shelves, media cards,
+  dense listening lists and consistent sidebar modules. No enclosing main panel.
 - **Accessibility**: skip link, focus states, ARIA labels, reduced-motion support
 - **Security**: CSP meta tag whitelisting the worker and AniList CDNs
 

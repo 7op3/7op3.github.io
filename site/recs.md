@@ -7,16 +7,13 @@ description: "Things I’d like to pass along, plus what I’m watching and read
 permalink: /recs/
 ---
 
-<section class="recommendations" aria-labelledby="picks-heading">
-  <h2 id="picks-heading">My picks</h2>
-  <p class="recommendations-empty">I haven’t added any recommendations yet.</p>
-</section>
+<p class="recommendations-empty">I haven’t added any recommendations yet.</p>
 
 {% assign library = anilist | library %}
 <section class="current-shelf" aria-labelledby="current-heading">
   <h2 id="current-heading">On my list</h2>
   <p>My current anime and manga from <a href="/anilist/">AniList</a>.</p>
-  <h3>Watching</h3>
+  <h3 class="shelf-heading">Watching</h3>
   <div class="anilist-current-list">
     {% for entry in library.watching %}
       {% include "anilist-current-item.liquid", media: entry.media, entry: entry, kind: "anime", progress_type: "episodes" %}
@@ -24,7 +21,7 @@ permalink: /recs/
       <p class="anilist-empty">Nothing on the watch list right now.</p>
     {% endfor %}
   </div>
-  <h3>Reading</h3>
+  <h3 class="shelf-heading">Reading</h3>
   <div class="anilist-current-list">
     {% for entry in library.reading %}
       {% include "anilist-current-item.liquid", media: entry.media, entry: entry, kind: "manga", progress_type: "chapters" %}
