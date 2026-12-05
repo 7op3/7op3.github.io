@@ -57,9 +57,13 @@ permalink: /
     {% include "track-ledger.liquid", tracks: sonosphere.recentTracks, track_limit: 5, show_dates: true %}
     {% unless sonosphere.recentTracks.size > 0 %}<p>No recent scrobbles in the latest snapshot.</p>{% endunless %}
   </section>
-  <a class="tile number-tile" href="/sonosphere/">
-    <div class="tile-top"><span class="eyebrow">LISTENING, IN NUMBERS</span><span class="arrow" aria-hidden="true">↗</span></div>
+  <section class="tile number-tile" aria-labelledby="listening-count-heading">
+    <a class="listening-summary" href="/sonosphere/">
+    <div class="tile-top"><span class="eyebrow" id="listening-count-heading">LISTENING, IN NUMBERS</span><span class="arrow" aria-hidden="true">↗</span></div>
     <strong>{{ sonosphere.stats.playcount | default: 0 | number_format }}</strong><p>scrobbles & counting.</p>
     <div class="artist-chips">{% for artist in sonosphere.topArtists limit: 4 %}<span>{% include "image.liquid", image_url: artist.image, eager: false, image_fallback: '♪' %}{{ artist.name | escape }}</span>{% endfor %}</div>
-  </a>
+    </a>
+    {% include "discord-presence.liquid" %}
+  </section>
 </div>
+<script type="module" src="/assets/discord.js"></script>
