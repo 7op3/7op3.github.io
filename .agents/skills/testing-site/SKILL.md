@@ -1,55 +1,66 @@
 ---
 name: testing-site
-description: Build, serve, and test the Jekyll personal site end-to-end. Use when verifying page rendering, nav, or link changes on 7op3.github.io (seven.is-a.dev).
+description: Build, serve, and test the Eleventy personal site end-to-end. Use when verifying page rendering, nav, or link changes on seven.oops.wtf.
 ---
 
-# Testing the personal site (Jekyll, custom layout)
+# Testing the personal site (Eleventy + Cloudflare Pages)
 
-Static site built with Jekyll with a custom hand-rolled layout (brushed metal
-+ glass skeuomorphic theme) — no theme gem. Content lives as Markdown at the
-repo root (`index.md`, `socials.md`, `recs.md`); nav order is set by
-`header_pages` in `_config.yml`.
+Static site built with Eleventy and Liquid. Content lives in `site/`; shared
+chrome lives in `site/_layouts/` and `site/_includes/`; snapshots live in
+`site/_data/`; global site values live in `eleventy.config.mjs`.
 
 ## Setup / local run
 
-Ruby may not be preinstalled. If `ruby`/`bundle` are missing:
+From the repo root:
 
 ```bash
-sudo apt-get update -qq && sudo apt-get install -y ruby-full build-essential zlib1g-dev
-sudo gem install bundler
+npm install
+npm run dev        # Eleventy build + dev server with watch, usually http://localhost:8080
+npm run build      # production static output in _site/
+npm test           # helper and Pages relay regression tests
 ```
 
-Then from the repo root:
+For a production-like Pages Function test after `npm run build`:
 
 ```bash
-bundle config set --local path 'vendor/bundle'
-bundle install
-bundle exec jekyll build            # sanity check the build
-bundle exec jekyll serve --host 0.0.0.0 --port 4000
+npx wrangler pages dev _site --port 8788 --compatibility-date 2026-11-26
 ```
 
-Open http://localhost:4000. The local build closely matches GitHub Pages
-because the `Gemfile` pins the `github-pages` gem. A Cloudflare Pages preview
-also builds per-PR (shows up as a CI check).
+Cloudflare Pages also creates branch previews for non-`main` pushes.
 
-Note: backgrounding `jekyll serve` inside a one-shot shell can kill it when the
-shell exits. Launch it in a detached subshell, e.g.
-`(bundle exec jekyll serve ... > /tmp/jekyll.log 2>&1 &)`, then `curl` the port
-to confirm it's up.
+## What to verify
 
-## What to verify (golden path)
+- **Home `/`**: Tokyo Night tile layout is styled, not bare HTML. Tab title is
+  `Home · Amelia`.
+- **Primary nav**: the top pill has Home, AniList, Sonosphere, and Now. The
+  footer has the remaining pages from `site/_data/navigation.json`, plus RSS
+  and the theme toggle.
+- **Theme**: the footer toggle switches `data-theme`, persists to
+  `localStorage`, and falls back to the OS preference before a choice is made.
+- **Content pages**: `/anilist/`, `/sonosphere/`, `/now/`, `/socials/`,
+  `/recs/`, `/projects/`, `/contact/`, and `/404.html` render their headings.
+- **Media lists**: AniList and Sonosphere lists come from `site/_data/*.json`
+  snapshots. Without JavaScript, the complete lists remain visible; with
+  JavaScript, `pagination.js` adds filtering and show-more controls.
+- **Live listening widget**: `sonosphere.js` updates the latest-scrobble tiles
+  through `/api/sonosphere` on Pages, or directly against the Worker on local
+  ports 4000/8080. Snapshot content should remain if the request fails.
+- **External links**: check hrefs in the DOM, not just text. Socials include
+  YouTube `https://youtube.com/@7op3` and Twitter/X
+  `https://twitter.com/shockhorrors`.
+- **Images**: cover art comes from AniList/Sonosphere URLs; optional artwork
+  falls back gracefully if a CDN fails.
 
-- **Home `/`**: skeuomorphic styling applied (brushed metal header bar, glass
-  panels, sidebar with About/Elsewhere/Subscribe widgets), not bare unstyled
-  HTML. Tab title `Home | Seven`.
-  not bare unstyled HTML. Tab title `Home | Seven`.
-- **Nav + pages**: `/socials/` and `/recs/` load with their headings.
-- **External links** on `/socials/`: check hrefs in the DOM, not just text —
-  YouTube `https://youtube.com/@7op3`, Twitter `https://twitter.com/shockhorrors`.
-- **Images**: `/recs/` embeds `imgs/whoag.png`; confirm it renders (not a broken
-  icon).
-- Use the annotated DOM from the browser tool to read `href`/`src` attributes
-  precisely rather than eyeballing the screenshot.
+## Checks before committing
+
+```bash
+npm test
+npm run build
+npm run lint
+```
+
+`npm run lint` uses pre-commit; install it first if needed with
+`pip install pre-commit && pre-commit install`.
 
 ## Devin Secrets Needed
 
