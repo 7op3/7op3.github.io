@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
       "Amelia’s personal site: projects, anime, manga, music, and monthly updates.",
     author: "Amelia",
     url: "https://seven.oops.wtf",
+    discordId: "882124409945587773",
     socials: [
       { name: "YouTube", handle: "@7op3", url: "https://youtube.com/@7op3" },
       { name: "Twitter / X", handle: "@shockhorrors", url: "https://twitter.com/shockhorrors" },
