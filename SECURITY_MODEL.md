@@ -16,8 +16,10 @@ server-side state, no forms. Trust boundaries:
    URLs, image URLs, AniList titles/descriptions/cover URLs) is controlled by
    Sonosphere/AniList and partly by anyone who can edit their metadata (e.g.
    scrobbled track names, AniList entries).
-2. **Browser ↔ Sonosphere proxy Worker**: `lastfm-proxy.unkwngly28.workers.dev`
-   (`src/index.js`) is public and uses Sonosphere's public reads (no API key).
+2. **Browser ↔ Pages Function ↔ Sonosphere proxy Worker**:
+   `functions/api/sonosphere.js` relays same-origin `/api/sonosphere` requests
+   to `lastfm-proxy.unkwngly28.workers.dev` (`src/index.js`), which is public
+   and uses Sonosphere's public reads (no API key).
 3. **GitHub repo/Actions**: workflows run with `contents: write` and push to
    `main` (= production).
 
@@ -25,9 +27,10 @@ server-side state, no forms. Trust boundaries:
 
 - **Site templates**: `site/*.md`, `site/feed.liquid`, `site/_layouts/`,
   `site/_includes/`, `eleventy.config.mjs`
-- **Client scripts**: `site/assets/sonosphere.js`, `site/assets/pagination.js`,
-  inline `<script>` blocks in `site/anilist.md`, `site/sonosphere.md`,
+- **Client scripts**: `site/assets/site.js`, `site/assets/sonosphere.js`,
+  `site/assets/pagination.js`, inline theme bootstrap in
   `site/_includes/head.liquid`
+- **Sonosphere relay**: `functions/api/sonosphere.js`, `site/_routes.json`
 - **Sonosphere proxy Worker**: `src/index.js`, `wrangler.toml`
 - **Data workflows**: `.github/workflows/update-anilist.yml`,
   `.github/workflows/update-sonosphere.yml`
@@ -38,11 +41,12 @@ server-side state, no forms. Trust boundaries:
 
 - Every page on `seven.oops.wtf` (and Pages preview deployments) — anyone on the
   internet.
+- Pages Function `GET /api/sonosphere` — anyone; fixed upstream, GET only.
 - Worker `GET /api/sonosphere` (any path) — anyone; CORS reflects an allow-list
   including localhost origins, default `https://seven.oops.wtf`.
-- Third-party metadata flowing through the data workflows into rendered HTML and
-  inline JS (`{{ anilist | jsonify }}`, `{{ sonosphere | jsonify }}` inside
-  `<script>`; `item.url`/`item.image` into `href`/`src`).
+- Third-party metadata flowing through the data workflows into rendered HTML:
+  titles, names, URLs, and image URLs are escaped into `href`, `src`, and text
+  by Liquid templates; no AniList/Sonosphere JSON is embedded in inline scripts.
 - GitHub: `workflow_dispatch` (repo writers only), scheduled runs.
 
 ## Assets and data sensitivity
@@ -71,8 +75,11 @@ server-side state, no forms. Trust boundaries:
   `'unsafe-inline'`, so it does not stop inline-script injection.
 - Liquid `escape` on most text outputs; `sonosphere.js` uses `textContent`/DOM APIs,
   not `innerHTML`.
-- Worker: GET/OPTIONS only, fixed upstream URL/user, generic error responses.
-- AniList `strip_html` + `truncate` on descriptions.
+- Pages Function: fixed upstream URL, GET only, and does not forward query
+  strings, cookies, or visitor headers; successful responses share a 30-second
+  edge cache.
+- Worker: GET/OPTIONS only, fixed upstream URL/user, generic error responses,
+  per-IP rate limit, and a 30-second edge cache.
 
 ## Out of scope / accepted risk
 
