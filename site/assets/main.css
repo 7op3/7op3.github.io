@@ -612,10 +612,10 @@ a.tile:hover {
   display:flex;
   flex-direction:column;
 }
-.listening-summary {
+.home-listening-summary {
   display:block;
 }
-.listening-summary>strong {
+.home-listening-summary>strong {
   display:block;
   font-size:53px;
   letter-spacing:-.06em;
@@ -624,7 +624,7 @@ a.tile:hover {
   line-height:1.3;
   margin-top:22px;
 }
-.listening-summary>p {
+.home-listening-summary>p {
   font-size:14px;
 }
 .artist-chips {
@@ -758,7 +758,7 @@ a.tile:hover {
   color:var(--dim);
   font-size:17px;
 }
-.discord-presence:hover .discord-copy strong,.listening-summary:hover .tile-top>.arrow {
+.discord-presence:hover .discord-copy strong,.home-listening-summary:hover .tile-top>.arrow {
   color:var(--cyan);
 }
 footer {
@@ -1375,7 +1375,7 @@ a.subtle-button:hover {
   .track-meta {
     font-size:9px;
   }
-  .listening-summary>strong {
+  .home-listening-summary>strong {
     font-size:46px;
   }
   .media-grid {
@@ -1588,7 +1588,7 @@ a.subtle-button:hover {
     grid-column:span 5;
     padding:25px 23px;
   }
-  .listening-summary>strong {
+  .home-listening-summary>strong {
     font-size:46px;
   }
   .artist-chips {
@@ -1925,7 +1925,7 @@ a.subtle-button:hover {
   .track-row {
     gap:11px;
   }
-  .listening-summary>strong {
+  .home-listening-summary>strong {
     font-size:58px;
     margin-top:25px;
   }
@@ -1935,7 +1935,7 @@ a.subtle-button:hover {
   .number-tile {
     padding-bottom:30px;
   }
-  .listening-summary>p {
+  .home-listening-summary>p {
     font-size:13px;
   }
   .page-heading {

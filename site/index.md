@@ -58,7 +58,7 @@ permalink: /
     {% unless sonosphere.recentTracks.size > 0 %}<p>No recent scrobbles in the latest snapshot.</p>{% endunless %}
   </section>
   <section class="tile number-tile" aria-labelledby="listening-count-heading">
-    <a class="listening-summary" href="/sonosphere/">
+    <a class="home-listening-summary" href="/sonosphere/">
     <div class="tile-top"><span class="eyebrow" id="listening-count-heading">LISTENING, IN NUMBERS</span><span class="arrow" aria-hidden="true">↗</span></div>
     <strong>{{ sonosphere.stats.playcount | default: 0 | number_format }}</strong><p>scrobbles & counting.</p>
     <div class="artist-chips">{% for artist in sonosphere.topArtists limit: 4 %}<span>{% include "image.liquid", image_url: artist.image, eager: false, image_fallback: '♪' %}{{ artist.name | escape }}</span>{% endfor %}</div>
