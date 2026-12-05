@@ -80,7 +80,7 @@ GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deplo
   Tokyo Night Light, locally hosted DM Sans, cover shelves and listening lists.
   The monthly date and copy come from `site/now.md`, not hardcoded templates.
 - **Accessibility**: skip link, focus states, ARIA labels, reduced-motion support
-- **Security**: CSP meta tag whitelisting the worker and AniList CDNs
+- **Security**: CSP meta tag controls the Worker, AniList, and Lanyard browser-callable origins
 
 ## Templates notes (Eleventy + Liquid)
 

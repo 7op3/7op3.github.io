@@ -4,7 +4,7 @@ This guide explains what `7op3/7op3.github.io` does and how its pieces fit toget
 
 ## What the site is
 
-Amelia's personal site at <https://seven.oops.wtf>. Eleventy turns the files in `site/` into a static website, and Cloudflare Pages serves the result. GitHub Actions refresh two JSON snapshots every six hours, and a small Cloudflare Worker powers the live "latest scrobble" lookup used by the listening widgets.
+Amelia's personal site at <https://seven.oops.wtf>. Eleventy turns the files in `site/` into a static website, and Cloudflare Pages serves the result. GitHub Actions refresh two JSON snapshots every six hours, a small Cloudflare Worker powers the live "latest scrobble" lookup used by the listening widgets, and the Home page can show live Discord presence through Lanyard.
 
 ## System map
 
@@ -18,6 +18,8 @@ flowchart LR
   worker["Cloudflare Worker<br/>lastfm-proxy"]
   anilist["AniList API"]
   sonosphere["Sonosphere API"]
+  lanyard["Lanyard API<br/>public Discord presence"]
+  discordcdn["Discord CDN<br/>avatar images"]
 
   anilist -->|"GraphQL snapshot"| actions
   sonosphere -->|"API snapshot"| actions
@@ -25,6 +27,10 @@ flowchart LR
   repo -->|"push triggers build"| pages
   browser -->|"static pages"| pages
   browser -->|"latest-scrobble widget"| relay
+  browser -->|"Discord presence poll"| lanyard
+  lanyard -->|"presence JSON"| browser
+  browser -->|"avatar image request"| discordcdn
+  discordcdn -->|"avatar image"| browser
   relay -->|"fixed upstream request"| worker
   worker -->|"latest track"| sonosphere
 ```
@@ -73,7 +79,7 @@ flowchart LR
 
 ## Runtime listening path
 
-The AniList and Sonosphere pages are rendered from the snapshots at build time. The only live browser request is the small "latest scrobble" widget.
+The AniList and Sonosphere pages are rendered from the snapshots at build time. The latest scrobble widget is the live request described here; the Home Discord presence card is covered in the next section.
 
 ```mermaid
 sequenceDiagram
@@ -95,7 +101,7 @@ sequenceDiagram
     W-->>F: Normalized track JSON
   end
   F-->>B: Track JSON
-  B->>B: Update listening tiles; keep snapshot on failure
+  B->>B: Update listening tiles and keep snapshot on failure
 ```
 
 On the published site, `site/assets/sonosphere.js` calls same-origin `/api/sonosphere`. On local Eleventy ports 4000/8080, it calls the Worker directly because Pages Functions are not running.
@@ -104,11 +110,33 @@ On the published site, `site/assets/sonosphere.js` calls same-origin `/api/sonos
 
 `src/index.js` is the separate `lastfm-proxy` Worker. It allows only GET/OPTIONS, applies a per-IP rate limit, checks its own 30-second edge cache, calls Sonosphere's `user.getrecenttracks` with `limit=1`, and returns a normalized track object. `site/assets/sonosphere.js` polls every 30 seconds while a track is marked as playing and every 120 seconds otherwise; failures keep the snapshot visible and retry after 15 seconds up to three times.
 
+## Discord presence path
+
+The Home page includes `site/_includes/discord-presence.liquid` inside the "Listening, in numbers" tile and loads `site/assets/discord.js` as a module. The markup is also the no-JavaScript fallback: it links to the Discord profile and starts as "Status unavailable".
+
+`discord.js` reads the rendered `data-discord-id` attribute, which comes from `site.discordId` in `eleventy.config.mjs`, and calls Lanyard's `https://api.lanyard.rest/v1/users/` endpoint for that ID directly from the browser. Lanyard is a public, opt-in presence API, so no token or Discord login is involved. The request sends no credentials or cookies, uses `cache: 'no-store'`, and has an 8-second timeout.
+
+The script polls on load, every 30 seconds, when the tab becomes visible again, and on `pageshow`; it skips polls while the tab is hidden or another request is running. A valid response must belong to the configured user and carry a known Discord status (`online`, `idle`, `dnd`, or `offline`). The card prefers a recognized game/app activity, then a custom status, and suppresses activities when Discord reports offline. Names, handles, statuses, and activities are written with `textContent`; avatar images load only when the response has a valid Discord avatar hash, and the image URL is rebuilt from the configured user ID rather than copied from the response.
+
+Any failed or malformed poll renders the fallback state instead of leaving an old status visible, so Lanyard or Discord CDN problems degrade to "Status unavailable" while the profile link keeps working.
+
+```mermaid
+flowchart LR
+  config["site.discordId<br/>eleventy.config.mjs"] --> script["site/assets/discord.js<br/>browser module"]
+  markup["site/_includes/discord-presence.liquid<br/>card + fallback"] --> script
+  script -->|"GET presence every 30s while visible<br/>8s timeout, no credentials"| lanyard["Lanyard API<br/>api.lanyard.rest"]
+  lanyard -->|"presence JSON"| script
+  script -->|"validate user + status<br/>render text-only update"| card["Discord card<br/>status, activity, avatar"]
+  script -->|"valid avatar hash only"| cdn["Discord CDN<br/>cdn.discordapp.com"]
+  cdn -->|"avatar image"| card
+  script -->|"failure or malformed response"| fallback["Status unavailable<br/>profile link remains"]
+```
+
 ## Page and rendering map
 
 | Path | What it does |
 | --- | --- |
-| `site/index.md` | Home bento grid: intro, latest scrobble, current media, Now update, socials, and listening totals. |
+| `site/index.md` | Home bento grid: intro, latest scrobble, current media, Now update, socials, listening totals, and Discord presence. |
 | `site/anilist.md` | Anime/manga collection grouped by status, with search/filter and show-more enhancements. |
 | `site/sonosphere.md` | Listening page: totals, latest scrobble, top artists/albums/tracks, and recent scrobbles. |
 | `site/now.md` | Monthly update; `lib/now.js` splits the rendered headings into tiles. |
@@ -118,8 +146,10 @@ On the published site, `site/assets/sonosphere.js` calls same-origin `/api/sonos
 | `site/_layouts/base.liquid` | HTML shell: head, skip link, header, main, footer. |
 | `site/_includes/header.liquid` | Primary pill navigation with four hardcoded links. |
 | `site/_includes/footer.liquid` | Footer with theme toggle, secondary links from `navigation.json`, and RSS. |
+| `site/_includes/discord-presence.liquid` | Home Discord card markup and no-JavaScript fallback. |
 | `site/assets/main.css` | Tokyo Night/Tokyo Night Light theme and all layout styling. |
 | `site/assets/site.js` | Theme toggle, system-theme fallback, and optional artwork fallback. |
+| `site/assets/discord.js` | Browser module that polls Lanyard and updates the Discord card. |
 | `site/assets/sonosphere.js` | Live latest-scrobble polling and DOM updates. |
 | `site/assets/pagination.js` | Search/filter buttons, category buttons, and show-more controls. |
 | `lib/anilist.js` | Build-time filter that groups, deduplicates, and counts AniList entries. |
@@ -131,7 +161,7 @@ The primary pill navigation is hardcoded in `site/_includes/header.liquid`: Home
 
 To add a normal page, create `site/<name>.md` with front matter and add it to `site/_data/navigation.json`. To make it one of the four primary destinations, also add it to `site/_includes/header.liquid`.
 
-Site-wide title, description, socials, and URL live in `eleventy.config.mjs`. The Now page's date and summary come from `site/now.md` front matter; its body is ordinary Markdown.
+Site-wide title, description, Discord ID, socials, and URL live in `eleventy.config.mjs`. The Now page's date and summary come from `site/now.md` front matter; its body is ordinary Markdown.
 
 ## Deployment
 
@@ -152,7 +182,7 @@ The Pages Function is deployed with the site because it lives in `functions/`. T
 npm install
 npm run dev       # Eleventy dev server with watch
 npm run build     # write _site/
-npm test          # helper and Pages relay tests
+npm test          # helper, Discord presence, and Pages relay tests
 npm run lint      # pre-commit hooks
 npm run worker:dev # optional local Worker
 ```
