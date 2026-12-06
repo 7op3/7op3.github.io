@@ -1,115 +1,138 @@
-# Security model — seven.oops.wtf (7op3/7op3.github.io)
+# Security model for seven.oops.wtf (7op3/7op3.github.io)
 
-_Threat model used by Devin security scans. Facts marked **(user)** come from
-the site owner._
+_Devin security scans use this threat model. Lines marked **(user)** are facts
+from Amelia, the site owner._
 
 ## System overview and trust boundaries
 
-Personal static site built with Eleventy + Liquid, deployed by **Cloudflare
-Pages** (project `sevens`) on every push to `main`. No user accounts, no
-server-side state, no forms. Trust boundaries:
+This is a personal static site. Eleventy builds it from Markdown and Liquid
+templates, and Cloudflare Pages project `sevens` deploys it on every push to
+`main`. The site has no user accounts, no forms and no data stored on a server.
 
-1. **Third-party data → build**: GitHub Actions fetch Sonosphere (`user.*` APIs for
-   `ame`) and AniList (GraphQL, user `warps`) every 6 h, commit
-   `site/_data/sonosphere.json` / `anilist.json` to `main`, which triggers a
-   production deploy. The content of those fields (track/artist/album names,
-   URLs, image URLs, AniList titles/descriptions/cover URLs) is controlled by
-   Sonosphere/AniList and partly by anyone who can edit their metadata (e.g.
-   scrobbled track names, AniList entries).
-2. **Browser ↔ Pages Function ↔ Sonosphere proxy Worker**:
-   `functions/api/sonosphere.js` relays same-origin `/api/sonosphere` requests
-   to `lastfm-proxy.unkwngly28.workers.dev` (`src/index.js`), which is public
-   and uses Sonosphere's public reads (no API key).
-3. **Browser ↔ Lanyard/Discord CDN**: the Home page's
-   `site/assets/discord.js` calls Lanyard's public API for the configured
-   `site.discordId` and may load an avatar from Discord's CDN. Presence fields
-   are controlled by Discord/Lanyard and are rendered as text; failures show an
-   unavailable state.
-4. **GitHub repo/Actions**: workflows run with `contents: write` and push to
-   `main` (= production).
+A trust boundary is a place where data from someone else enters the system.
+The site has four:
+
+1. **Third-party data entering the build.** Every six hours, GitHub Actions
+   downloads Sonosphere data for user `ame` through Sonosphere's `user.*` API
+   calls, and AniList data for user `warps` through AniList's GraphQL API. The
+   jobs commit `site/_data/sonosphere.json` and `site/_data/anilist.json` to
+   `main`, and that push deploys the live site. Sonosphere and AniList control
+   the text in those files: track, artist and album names, links, image links,
+   and AniList titles, descriptions and cover links. Anyone who can edit that
+   metadata also controls part of it, for example by scrobbling a track with
+   a crafted name or editing an AniList entry.
+2. **Browser, Pages function and Sonosphere proxy Worker.** The visitor's
+   browser calls `/api/sonosphere` on the site. `functions/api/sonosphere.js`
+   passes that request on to the Worker at
+   `lastfm-proxy.unkwngly28.workers.dev`, whose code is `src/index.js`. Anyone
+   can call the Worker. It reads public Sonosphere data and needs no API key.
+3. **Browser, Lanyard and the Discord image server.** On the Home page,
+   `site/assets/discord.js` asks Lanyard's public API for the status of the
+   Discord user set in `site.discordId`. It may then load an avatar from
+   Discord's image server. Discord and Lanyard control the status data. The
+   script writes it into the page as plain text, and it shows "Status
+   unavailable" when a request fails.
+4. **GitHub repo and Actions.** The workflows have `contents: write`
+   permission and push to `main`. A push to `main` is a production deploy.
 
 ## Components
 
-- **Site templates**: `site/*.md`, `site/feed.liquid`, `site/_layouts/`,
+- **Site templates:** `site/*.md`, `site/feed.liquid`, `site/_layouts/`,
   `site/_includes/`, `eleventy.config.mjs`
-- **Client scripts**: `site/assets/discord.js`, `site/assets/pagination.js`,
-  `site/assets/site.js`, `site/assets/sonosphere.js`, inline theme bootstrap in
-  `site/_includes/head.liquid`
-- **Sonosphere relay**: `functions/api/sonosphere.js`, `site/_routes.json`
-- **Sonosphere proxy Worker**: `src/index.js`, `wrangler.toml`
-- **Data workflows**: `.github/workflows/update-anilist.yml`,
+- **Browser scripts:** `site/assets/discord.js`, `site/assets/pagination.js`,
+  `site/assets/site.js`, `site/assets/sonosphere.js`, and the inline script in
+  `site/_includes/head.liquid` that applies the saved theme before the page
+  draws
+- **Sonosphere relay:** `functions/api/sonosphere.js`, `site/_routes.json`
+- **Sonosphere proxy Worker:** `src/index.js`, `wrangler.toml`
+- **Data workflows:** `.github/workflows/update-anilist.yml`,
   `.github/workflows/update-sonosphere.yml`
-- **Dev tooling**: `.opencode/`, `.entire/`, `.agents/`,
+- **Developer tooling:** `.opencode/`, `.entire/`, `.agents/`,
   `.pre-commit-config.yaml`, `package.json`
 
 ## Entry points and who can reach them
 
-- Every page on `seven.oops.wtf` (and Pages preview deployments) — anyone on the
-  internet.
-- Pages Function `GET /api/sonosphere` — anyone; fixed upstream, GET only.
-- Worker `GET /api/sonosphere` (any path) — anyone; CORS reflects an allow-list
-  including localhost origins, default `https://seven.oops.wtf`.
-- Home page browser requests to Lanyard's user-presence endpoint — anyone
-  viewing Home; the Discord ID is build-time config, not visitor input, and the
-  fetch sends no cookies or credentials. Discord CDN avatar requests may follow
-  when Lanyard returns a valid avatar hash.
-- Third-party metadata flowing through the data workflows into rendered HTML:
-  titles, names, URLs, and image URLs are escaped into `href`, `src`, and text
-  by Liquid templates; no AniList/Sonosphere JSON is embedded in inline scripts.
-- Discord presence fields from Lanyard are written with `textContent`, and the
-  avatar URL is rebuilt from a validated Discord ID/avatar hash rather than
-  using a URL from the response.
-- GitHub: `workflow_dispatch` (repo writers only), scheduled runs.
+- Every page on `seven.oops.wtf` and on Pages preview deployments. Anyone on
+  the internet can reach them.
+- The Pages function at `GET /api/sonosphere`. Anyone can call it. It accepts
+  only GET and always calls the same upstream address.
+- The Worker at `GET /api/sonosphere`, which answers on any path. Anyone can
+  call it. Its CORS header names the caller's origin when that origin is on an
+  allow-list that includes localhost addresses. Otherwise it names
+  `https://seven.oops.wtf`.
+- Browser requests from the Home page to Lanyard's user status endpoint.
+  Anyone who views Home makes them. The Discord ID is set at build time, so a
+  visitor can't change it, and the request sends no cookies or login details.
+  When Lanyard returns a valid avatar ID, the browser may also request the
+  avatar from Discord's image server.
+- Third-party metadata that the data workflows save and the templates render.
+  Liquid templates escape titles, names, links and image links before writing
+  them into `href`, `src` and page text. No AniList or Sonosphere JSON goes
+  into an inline script.
+- Discord status fields from Lanyard. `discord.js` writes them with
+  `textContent`. It builds the avatar address from a checked Discord ID and
+  avatar ID and never uses an address from Lanyard's answer.
+- GitHub: `workflow_dispatch`, which only people with write access to the repo
+  can trigger, and the scheduled runs.
 
 ## Assets and data sensitivity
 
-- Integrity of the published site (no injected script / defacement).
-- `SONOSPHERE_USERNAME` (optional Worker/Actions variable) — low-value config,
-  quota abuse via the public Worker remains rate-limited per IP.
-- GitHub repo write access / `GITHUB_TOKEN` with `contents: write` (push to
-  `main` = deploy).
-- No personal data beyond what is already public on Sonosphere/AniList and
-  Amelia's opt-in Discord presence.
+- The integrity of the published site: nobody should be able to inject a
+  script into it or change what it shows.
+- `SONOSPHERE_USERNAME`, an optional Worker and Actions variable. It is
+  low-value configuration. Someone could try to use up the Sonosphere quota
+  through the public Worker, but the Worker limits requests per IP address.
+- Write access to the GitHub repo, and the `GITHUB_TOKEN` with
+  `contents: write`. A push to `main` deploys the site.
+- No personal data beyond what is already public on Sonosphere and AniList,
+  and the Discord status Amelia chose to share through Lanyard.
 - **(user)** All of the above matter equally: site integrity, the
-  `SONOSPHERE_USERNAME` variable, and GitHub repo/Actions write access.
+  `SONOSPHERE_USERNAME` variable, and write access to the GitHub repo and
+  Actions.
 
 ## Attacker profiles
 
-- **(user)** Every attacker below matters; none is ruled out.
-- Anonymous internet visitor (no login exists anywhere — settled by the code).
-- Party controlling third-party metadata returned by Sonosphere/AniList or
-  Discord presence data returned by Lanyard.
-- Abuser of the public Worker (quota exhaustion, using it as a proxy).
-- Supply chain: npm devDependencies, GitHub Actions (`actions/checkout@v7.0.1`,
-  `actions/github-script@v9`, by tag), pre-commit hooks.
+- **(user)** Every attacker below matters. None is ruled out.
+- An anonymous visitor. The code has no login anywhere, so every visitor is
+  anonymous.
+- Someone who controls metadata that Sonosphere or AniList returns, or status
+  data that Lanyard returns.
+- Someone who abuses the public Worker to use up its quota or to use it as a
+  proxy.
+- The supply chain: npm dev dependencies, GitHub Actions pinned by tag
+  (`actions/checkout@v7.0.1`, `actions/github-script@v9`), and pre-commit
+  hooks.
 
 ## Existing controls
 
-- CSP meta tag in `site/_includes/head.liquid`: `connect-src` allows same-origin
-  Pages Functions, the Worker, AniList GraphQL, and `https://api.lanyard.rest`;
-  `img-src` allows `https:` images, including cover and avatar art.
-  `script-src` still allows `'unsafe-inline'`, so it does not stop
-  inline-script injection.
-- Liquid `escape` on most text outputs; `sonosphere.js` and `discord.js` use
-  `textContent`/DOM APIs, not `innerHTML`.
-- `discord.js` uses a fixed Lanyard endpoint built from the numeric
-  `site.discordId`, sends no credentials, caches nothing, times out after eight
-  seconds, validates the response user/status, polls every 30 seconds only while
-  the tab is visible, and resets the card to "Status unavailable" on failure so
-  stale presence is not shown.
-- Pages Function: fixed upstream URL, GET only, and does not forward query
-  strings, cookies, or visitor headers; successful responses share a 30-second
-  edge cache.
-- Worker: GET/OPTIONS only, fixed upstream URL/user, generic error responses,
-  per-IP rate limit, and a 30-second edge cache.
+- A content security policy in a meta tag in `site/_includes/head.liquid`.
+  `connect-src` allows the site's own Pages functions, the Worker, the AniList
+  GraphQL API and `https://api.lanyard.rest`. `img-src` allows any `https:`
+  image, which covers cover art and avatars. `script-src` still allows
+  `'unsafe-inline'`, so the policy doesn't block an injected inline script.
+- Liquid `escape` on most text output. `sonosphere.js` and `discord.js` write
+  to the page with `textContent` and other DOM calls, never `innerHTML`.
+- `discord.js` calls one fixed Lanyard address built from the numeric
+  `site.discordId`. It sends no login details, caches nothing and gives up
+  after eight seconds. It checks that the answer is about the right user and
+  has a known status. It asks every 30 seconds, and only while the tab is
+  visible. On any failure it resets the card to "Status unavailable" so it
+  never shows an old status.
+- The Pages function calls one fixed upstream address and accepts only GET.
+  It doesn't forward query strings, cookies or visitor headers. Cloudflare
+  keeps each successful answer for 30 seconds and serves it to every visitor
+  in that window.
+- The Worker accepts only GET and OPTIONS, always asks for the same user,
+  returns generic error messages, limits requests per IP address and keeps
+  each answer for 30 seconds.
 
 ## Out of scope / accepted risk
 
-- **(user)** Nothing is out of scope or accepted risk (Worker quota abuse,
-  localhost CORS origins and dev tooling included).
+- **(user)** Nothing is out of scope or accepted as a risk. That includes
+  Worker quota abuse, the localhost CORS origins and developer tooling.
 
 ## Open questions
 
-- **(user)** No infrastructure repository exists; Cloudflare Pages/Worker
-  settings live in the Cloudflare dashboard and are not modelled (custom
-  headers, WAF/rate-limit rules unknown).
+- **(user)** No infrastructure repository exists. Cloudflare Pages and Worker
+  settings live in the Cloudflare dashboard and aren't described here, so
+  custom headers and firewall or rate-limit rules are unknown.

@@ -1,123 +1,106 @@
 # 7op3.github.io
 
-Amelia’s personal site — [seven.oops.wtf](https://seven.oops.wtf).
+This repo is the source for Amelia's personal site, [seven.oops.wtf](https://seven.oops.wtf).
 
-Eleventy generates the static pages, Cloudflare Pages hosts them, and GitHub
-Actions refresh the AniList and Sonosphere snapshots every six hours. A small
-Cloudflare Worker powers the live “latest scrobble” widget, and the Home page
-can show live Discord presence through Lanyard.
+Four services keep it running:
+
+- Eleventy turns the files in `site/` into plain HTML pages.
+- Cloudflare Pages hosts those pages and rebuilds them on every push to `main`.
+- GitHub Actions download fresh AniList and Sonosphere data every six hours.
+- A small Cloudflare Worker fetches the latest track for the live "latest scrobble" tile.
+
+The Home page also shows Amelia's Discord status. The visitor's browser asks Lanyard, a public Discord status service, for it directly.
 
 ## Development
 
 ```sh
 npm install
-npm run dev        # Eleventy dev server, usually http://localhost:8080
-npm run build      # static output in _site/
-npm test           # Node tests for helpers, Discord presence, and the Pages relay
-npm run lint       # pre-commit hooks
-npm run worker:dev # optional local Worker for src/index.js
+npm run dev        # build the site and serve it, usually at http://localhost:8080
+npm run build      # write the finished site to _site/
+npm test           # run the Node tests for the helpers, the Discord card and the Pages relay
+npm run lint       # run the pre-commit checks
+npm run worker:dev # optional: run the Worker in src/index.js locally
 ```
 
-If Node is installed through nvm but missing from the shell’s PATH, source
-`~/.nvm/nvm.sh` before running these commands.
+If Node was installed with nvm and the shell can't find it, run `source ~/.nvm/nvm.sh` first.
 
 ## How it fits together
 
-See [docs/architecture.md](docs/architecture.md) for the plain-English map,
-including Mermaid diagrams for the build, data refreshes, live browser paths,
-and deployment.
+[docs/architecture.md](docs/architecture.md) explains the whole repo in plain English. It has diagrams for the build, the data refreshes, the requests a visitor's browser makes, and deployment.
 
 The short version:
 
-- `site/` contains the Markdown/Liquid pages, layouts, includes, assets, and
-  JSON snapshots.
-- `eleventy.config.mjs` adds global site data, Liquid filters, and copies
-  static assets into `_site/`.
-- `.github/workflows/` refreshes `site/_data/anilist.json` and
-  `site/_data/sonosphere.json` every six hours.
-- `functions/api/sonosphere.js` is the Pages Function behind
-  `/api/sonosphere`; `src/index.js` is the separate Worker it calls.
-- `site/_includes/discord-presence.liquid` and `site/assets/discord.js` add the
-  Home Discord card; the browser calls Lanyard directly, with no Worker or API
-  key.
-- Cloudflare Pages builds `_site/` and serves the site plus the Function.
+- `site/` holds the pages, the templates, the CSS and JavaScript, and the saved AniList and Sonosphere data.
+- `eleventy.config.mjs` sets site-wide values such as the title and social links, adds template helpers, and copies static files into `_site/`.
+- `.github/workflows/` holds the two scheduled jobs that rewrite `site/_data/anilist.json` and `site/_data/sonosphere.json` every six hours.
+- `functions/api/sonosphere.js` answers requests to `/api/sonosphere` on the live site. It passes each request on to the Worker in `src/index.js`.
+- `site/_includes/discord-presence.liquid` and `site/assets/discord.js` build the Discord card on the Home page. The browser calls Lanyard itself, so no Worker or API key is involved.
+- Cloudflare Pages builds `_site/` and serves it together with the function above.
 
 ## Content and navigation
 
-- `site/*.md`: page content, including the monthly `now.md` update and `404.md`.
-- `site/feed.liquid`: Atom feed at `/feed.xml` (currently no posts).
-- `site/_layouts/`, `site/_includes/`: shared page shell and components.
-- `site/_data/navigation.json`: footer “More pages” list. The four primary
-  destinations are hardcoded in `site/_includes/header.liquid`.
-- `site/assets/main.css`: Tokyo Night/Tokyo Night Light theme and layout.
-- `site/assets/site.js`: theme toggle and optional-art fallback.
-- `site/_includes/discord-presence.liquid`: Home Discord card markup and
-  no-JavaScript fallback.
-- `site/assets/discord.js`: polls Lanyard and updates the Discord card.
-- `site/assets/sonosphere.js`: live latest-scrobble updates.
-- `site/assets/pagination.js`: search/filter and show-more enhancements.
-- `lib/anilist.js`: groups and dedupes AniList entries for templates.
-- `lib/now.js`: splits the rendered Now page into sections.
-- `site/_data/anilist.json` and `site/_data/sonosphere.json`: snapshots
-  refreshed by the corresponding GitHub Actions every six hours.
+| File or folder | What it holds |
+| --- | --- |
+| `site/*.md` | The text of each page, including the monthly `now.md` update and the `404.md` not-found page. |
+| `site/feed.liquid` | The Atom feed at `/feed.xml`. It has no posts yet. |
+| `site/_layouts/`, `site/_includes/` | The page frame and the pieces shared between pages. |
+| `site/_data/navigation.json` | The "More pages" list in the footer. |
+| `site/_includes/header.liquid` | The four main links at the top of every page. They are written into this file by hand. |
+| `site/assets/main.css` | All styling, including the Tokyo Night dark and light color themes. |
+| `site/assets/site.js` | The light/dark switch, and a fallback for cover images that fail to load. |
+| `site/_includes/discord-presence.liquid` | The Discord card, and what it shows when JavaScript is off. |
+| `site/assets/discord.js` | Asks Lanyard for Amelia's Discord status and updates the card. |
+| `site/assets/sonosphere.js` | Updates the "latest scrobble" tiles while the page is open. |
+| `site/assets/pagination.js` | Adds search, filter buttons and "show more" buttons to long lists. |
+| `lib/anilist.js` | Groups the AniList entries by status and removes duplicates. |
+| `lib/now.js` | Splits the Now page into one tile per heading. |
+| `site/_data/anilist.json`, `site/_data/sonosphere.json` | Saved copies of the AniList and Sonosphere data. The scheduled jobs rewrite them every six hours. |
 
-The top pill navigation has Home, AniList, Sonosphere, and Now at every width.
-The footer links the remaining pages, RSS, and the theme toggle. All pages and
-complete media lists remain available without JavaScript; the scripts add
-filtering, show-more controls, live listening updates, and Discord presence.
+The links bar at the top of every page has Home, AniList, Sonosphere and Now, on phones and desktops alike. The footer links the other pages, the RSS feed and the light/dark switch.
 
-## Listening integration
+Every page and every full media list works without JavaScript. The scripts only add filtering, "show more" buttons, live listening updates and the Discord status.
 
-`src/index.js` is the `lastfm-proxy` Cloudflare Worker. It is deployed
-separately from Pages with `npm run worker:deploy`; Pages builds do not deploy
-it.
+## Listening data
 
-On the published site, `site/assets/sonosphere.js` calls same-origin
-`/api/sonosphere`. `functions/api/sonosphere.js` relays one fixed Worker URL,
-accepts GET only, forwards no visitor input or cookies, preserves upstream
-errors/rate limits, times out after eight seconds, and shares a 30-second Pages
-edge cache for successful responses. `site/_routes.json` restricts Function
-invocations to this route.
+`src/index.js` is a Cloudflare Worker called `lastfm-proxy`. Pages builds don't deploy it. Run `npm run worker:deploy` to deploy it by hand.
 
-Local Eleventy development on ports 4000/8080 uses the Worker’s existing
-localhost CORS support and calls it directly. To exercise the Pages Function
-locally after a build:
+On the live site, `site/assets/sonosphere.js` asks the site's own `/api/sonosphere` address for the latest track. `functions/api/sonosphere.js` handles that address. It follows these rules:
+
+- It always calls the same Worker address.
+- It accepts only GET requests.
+- It passes on nothing from the visitor, not even cookies.
+- It passes the Worker's errors and rate-limit replies back to the browser unchanged.
+- It gives up after eight seconds.
+- Cloudflare keeps each good answer for 30 seconds and gives it to every visitor in that window.
+
+`site/_routes.json` makes Cloudflare run the function for `/api/sonosphere` only.
+
+When you run the site locally with `npm run dev`, the function isn't running. On ports 4000 and 8080 the script calls the Worker directly instead, and the Worker accepts requests from localhost. To test the function locally, build the site and run:
 
 ```sh
 npx wrangler pages dev _site --port 8788 --compatibility-date 2026-11-26
 ```
 
-The Sonosphere history page is rendered from its snapshot, independent of the
-live latest-scrobble request. AniList is also fully build-time data.
+The Sonosphere page itself doesn't use the live request. Eleventy builds it from the saved data. The AniList page is built from saved data too.
 
-## Discord presence
+## Discord status
 
-The Home page’s “Listening, in numbers” tile includes a Discord card. The
-static markup in `site/_includes/discord-presence.liquid` links to the Discord
-profile and starts as “Status unavailable”; `site/assets/discord.js` enhances
-it in the browser.
+The "Listening, in numbers" tile on the Home page has a Discord card. `site/_includes/discord-presence.liquid` writes the card into the page as a link to Amelia's Discord profile that says "Status unavailable". `site/assets/discord.js` then fills in the real status.
 
-On page load and then every 30 seconds while the tab is visible, the script
-calls Lanyard’s public, opt-in presence API for the configured `site.discordId`
-from `eleventy.config.mjs`. The request sends no credentials or cookies and is
-not cached by the browser. An 8-second timeout and response checks guard the
-update; any failure returns the card to “Status unavailable” rather than
-showing stale presence. When Discord returns a valid avatar hash, the browser
-loads the image from Discord’s CDN, which is already covered by the CSP’s
-broad `https:` image policy.
+The script asks Lanyard for the status when the page loads and every 30 seconds after that while the tab is visible. It asks for the Discord user set as `site.discordId` in `eleventy.config.mjs`. Lanyard only tracks people who joined it, and anyone can read their status.
 
-This path has no Pages Function or Worker hop: the browser talks to Lanyard
-directly, and `https://api.lanyard.rest` in `connect-src` is the only CSP
-addition needed for the API call. `test/discord.test.js` covers response
-validation, activity fallbacks, safe text rendering, and failure recovery.
+The request carries no cookies or login details, and the browser doesn't cache it. The script gives up after eight seconds and checks that the answer looks right. If anything fails, the card goes back to "Status unavailable" so it never shows an old status. When Discord sends a valid avatar, the browser loads the image from Discord's image server. The site's content security policy already allows images from any `https:` address.
+
+No Pages function or Worker sits in the middle. The only change the security policy needed was to allow `https://api.lanyard.rest` in `connect-src`. `test/discord.test.js` tests how the script checks answers, picks which activity to show, writes text safely and recovers from failures.
 
 ## Deployment and previews
 
-Cloudflare Pages project `sevens` builds `npx @11ty/eleventy`, output `_site`.
-Pushes to `main` publish to `seven.oops.wtf`; other branches get preview
-deployments. The scheduled data refreshes commit to `main`, which also triggers
-a production redeploy. GitHub Actions is used for data refreshes, not site
-deploys.
+Cloudflare Pages project `sevens` runs `npx @11ty/eleventy` and publishes the `_site` folder.
 
-Worker deployment is separate: run `npm run worker:deploy` only when
-`src/index.js` or `wrangler.toml` changes.
+- A push to `main` updates `seven.oops.wtf`.
+- A push to any other branch gets its own preview address.
+- The scheduled data jobs push to `main`, so each refresh also updates the live site.
+
+GitHub Actions only refreshes data. It doesn't deploy the site.
+
+The Worker is deployed separately. Run `npm run worker:deploy` only when `src/index.js` or `wrangler.toml` changes.

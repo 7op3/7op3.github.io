@@ -1,52 +1,60 @@
-# Architecture in plain English
+# How the site works
 
-This guide explains what `7op3/7op3.github.io` does and how its pieces fit together. It is for someone who wants to understand the repo without reading every source file first.
+This guide explains what `7op3/7op3.github.io` does and how its parts connect. You don't need to read the source code to follow it.
 
 ## What the site is
 
-Amelia's personal site at <https://seven.oops.wtf>. Eleventy turns the files in `site/` into a static website, and Cloudflare Pages serves the result. GitHub Actions refresh two JSON snapshots every six hours, a small Cloudflare Worker powers the live "latest scrobble" lookup used by the listening widgets, and the Home page can show live Discord presence through Lanyard.
+This repo builds Amelia's personal site at <https://seven.oops.wtf>.
+
+- Eleventy turns the files in `site/` into plain HTML pages.
+- Cloudflare Pages hosts those pages.
+- Every six hours, GitHub Actions downloads Amelia's AniList and Sonosphere data and saves it as two JSON files in the repo.
+- A small Cloudflare Worker fetches the track Amelia played most recently, for the "latest scrobble" tiles.
+- The Home page shows Amelia's Discord status, which the browser gets from Lanyard, a public Discord status service.
 
 ## System map
 
+Each box is one part of the system. Each arrow is a request or a piece of data moving between two parts.
+
 ```mermaid
 flowchart LR
-  repo["GitHub repo<br/>content, templates, snapshots"]
-  actions["GitHub Actions<br/>AniList + Sonosphere refreshes"]
-  pages["Cloudflare Pages<br/>static site + Function"]
-  relay["Pages Function<br/>/api/sonosphere"]
-  browser["Visitor browser"]
+  repo["GitHub repo<br/>pages, templates, saved data"]
+  actions["GitHub Actions<br/>AniList and Sonosphere refreshes"]
+  pages["Cloudflare Pages<br/>the site and its function"]
+  relay["Pages function<br/>/api/sonosphere"]
+  browser["Visitor's browser"]
   worker["Cloudflare Worker<br/>lastfm-proxy"]
   anilist["AniList API"]
   sonosphere["Sonosphere API"]
-  lanyard["Lanyard API<br/>public Discord presence"]
-  discordcdn["Discord CDN<br/>avatar images"]
+  lanyard["Lanyard API<br/>public Discord status"]
+  discordcdn["Discord image server<br/>avatar images"]
 
-  anilist -->|"GraphQL snapshot"| actions
-  sonosphere -->|"API snapshot"| actions
+  anilist -->|"anime and manga lists"| actions
+  sonosphere -->|"listening history"| actions
   actions -->|"commit JSON to main"| repo
-  repo -->|"push triggers build"| pages
-  browser -->|"static pages"| pages
-  browser -->|"latest-scrobble widget"| relay
-  browser -->|"Discord presence poll"| lanyard
-  lanyard -->|"presence JSON"| browser
-  browser -->|"avatar image request"| discordcdn
+  repo -->|"each push starts a build"| pages
+  browser -->|"asks for pages"| pages
+  browser -->|"asks for the latest track"| relay
+  browser -->|"asks for Discord status every 30 seconds"| lanyard
+  lanyard -->|"status"| browser
+  browser -->|"asks for the avatar"| discordcdn
   discordcdn -->|"avatar image"| browser
-  relay -->|"fixed upstream request"| worker
-  worker -->|"latest track"| sonosphere
+  relay -->|"always the same request"| worker
+  worker -->|"asks for the latest track"| sonosphere
 ```
 
-## Build path
+## Building the site
 
-`npm run build` and the Cloudflare Pages build both run Eleventy. The input is `site/`; the output is `_site/`.
+`npm run build` on your machine and the build on Cloudflare Pages both run Eleventy. Eleventy reads `site/` and writes the finished site to `_site/`.
 
 ```mermaid
 flowchart TD
-  content["site/*.md<br/>copy and page content"]
-  data["site/_data/*.json<br/>AniList + Sonosphere snapshots"]
-  templates["site/_layouts + _includes<br/>shared page chrome"]
-  config["eleventy.config.mjs<br/>globals + Liquid filters"]
-  assets["site/assets<br/>CSS, fonts, browser JS"]
-  output["_site output<br/>HTML, CSS, JS, feed.xml"]
+  content["site/*.md<br/>page text"]
+  data["site/_data/*.json<br/>saved AniList and Sonosphere data"]
+  templates["site/_layouts and site/_includes<br/>shared page frame"]
+  config["eleventy.config.mjs<br/>site-wide values and template helpers"]
+  assets["site/assets<br/>CSS, fonts, browser JavaScript"]
+  output["_site/<br/>HTML, CSS, JavaScript, feed.xml"]
   eleventy["Eleventy build"]
 
   content --> eleventy
@@ -57,144 +65,178 @@ flowchart TD
   eleventy --> output
 ```
 
-`eleventy.config.mjs` defines the global `site` data, build timestamp, empty posts collection, Liquid filters, and passthrough copies for `site/assets`, `_redirects`, and `site/_routes.json`. Pages Functions are separate: `functions/` stays at the repo root, and Cloudflare Pages runs it. `_routes.json` tells Pages to invoke the Function only for `/api/sonosphere`.
+`eleventy.config.mjs` does five jobs:
 
-## Data refresh path
+- It sets the site-wide `site` values, such as the title and social links.
+- It records the time of the build.
+- It sets up an empty list of blog posts for the feed.
+- It adds the helpers the templates use.
+- It copies `site/assets`, `_redirects` and `site/_routes.json` into `_site/` unchanged.
 
-The media lists are snapshots, not live browser API calls. Two GitHub Actions keep them fresh.
+The Pages function in `functions/` isn't part of the Eleventy build. It stays at the top of the repo, and Cloudflare Pages runs it next to the built site. `_routes.json` tells Cloudflare to run the function for `/api/sonosphere` only.
+
+## Refreshing the data
+
+The AniList and Sonosphere lists on the site come from saved JSON files, not from live requests in the browser. Two scheduled GitHub Actions jobs keep those files up to date.
 
 ```mermaid
 flowchart LR
-  schedule["GitHub Actions schedule<br/>every 6 hours"] --> fetch["Fetch AniList or Sonosphere"]
-  fetch --> write["Write site/_data JSON"]
+  schedule["GitHub Actions schedule<br/>every 6 hours"] --> fetch["Download AniList or Sonosphere data"]
+  fetch --> write["Write the JSON file in site/_data"]
   write --> commit["Commit and push to main"]
-  commit --> rebuild["Cloudflare Pages rebuilds site"]
+  commit --> rebuild["Cloudflare Pages rebuilds the site"]
 ```
 
-- `.github/workflows/update-anilist.yml` queries the AniList GraphQL API for user `warps` and writes the response shape to `site/_data/anilist.json`.
-- `.github/workflows/update-sonosphere.yml` calls Sonosphere's public JSON API for user `ame` by default, normalizes the result, and writes `site/_data/sonosphere.json`.
-- `lib/anilist.js` groups and deduplicates the AniList snapshot during the Eleventy build.
-- The Sonosphere workflow tolerates partial API failures; if every request fails, it keeps the existing JSON.
-- Both workflows commit to `main`, and that push triggers a production Pages deploy.
+- `.github/workflows/update-anilist.yml` asks the AniList API for the lists of user `warps` and saves the answer to `site/_data/anilist.json`.
+- `.github/workflows/update-sonosphere.yml` asks Sonosphere's public API for the listening history of user `ame`, tidies it into one shape, and saves it to `site/_data/sonosphere.json`. The `SONOSPHERE_USERNAME` setting changes the user.
+- If some Sonosphere requests fail, the job saves what it got. If every request fails, it keeps the old file.
+- During the build, `lib/anilist.js` groups the AniList entries by status and removes duplicates.
+- Both jobs push to `main`, so each refresh also updates the live site.
 
-## Runtime listening path
+## The live "latest scrobble" tiles
 
-The AniList and Sonosphere pages are rendered from the snapshots at build time. The latest scrobble widget is the live request described here; the Home Discord presence card is covered in the next section.
+Eleventy builds the AniList and Sonosphere pages from the saved data. The "latest scrobble" tiles are the one part that the browser updates with a live request. This diagram shows that request from start to finish.
 
 ```mermaid
 sequenceDiagram
   participant B as Browser
   participant P as Cloudflare Pages
-  participant F as Pages Function
+  participant F as Pages function
   participant W as lastfm-proxy Worker
   participant S as Sonosphere API
 
-  B->>P: GET static page and assets
-  P-->>B: HTML with snapshot data, CSS, JS
-  B->>F: GET /api/sonosphere
-  F->>F: Check shared 30-second edge cache
-  alt Cache miss
-    F->>W: Fixed GET, no cookies/input, 8s timeout
-    W->>W: Rate limit by IP and check 30s cache
-    W->>S: user.getrecenttracks limit 1
-    S-->>W: Latest track JSON
-    W-->>F: Normalized track JSON
+  B->>P: Ask for a page
+  P-->>B: Page with saved data, CSS and JavaScript
+  B->>F: Ask /api/sonosphere for the latest track
+  F->>F: Reuse an answer from the last 30 seconds if there is one
+  alt No recent answer
+    F->>W: Send the same fixed request, with nothing from the visitor, and wait up to 8 seconds
+    W->>W: Check this visitor's request limit and reuse an answer from the last 30 seconds if there is one
+    W->>S: Ask for the single most recent track
+    S-->>W: Latest track
+    W-->>F: Latest track in the site's format
   end
-  F-->>B: Track JSON
-  B->>B: Update listening tiles and keep snapshot on failure
+  F-->>B: Latest track
+  B->>B: Update the tiles, or keep the saved data if the request failed
 ```
 
-On the published site, `site/assets/sonosphere.js` calls same-origin `/api/sonosphere`. On local Eleventy ports 4000/8080, it calls the Worker directly because Pages Functions are not running.
+On the live site, `site/assets/sonosphere.js` asks the site's own `/api/sonosphere` address. When you run the site locally on port 4000 or 8080, the Pages function isn't running, so the script calls the Worker directly.
 
-`functions/api/sonosphere.js` accepts GET only, uses one fixed upstream URL, forwards no query input or cookies, preserves upstream status and `Retry-After`, returns a retryable 503 on failure, and caches successful responses for 30 seconds.
+`functions/api/sonosphere.js` handles `/api/sonosphere`:
 
-`src/index.js` is the separate `lastfm-proxy` Worker. It allows only GET/OPTIONS, applies a per-IP rate limit, checks its own 30-second edge cache, calls Sonosphere's `user.getrecenttracks` with `limit=1`, and returns a normalized track object. `site/assets/sonosphere.js` polls every 30 seconds while a track is marked as playing and every 120 seconds otherwise; failures keep the snapshot visible and retry after 15 seconds up to three times.
+- It accepts only GET requests.
+- It always sends the same request to the same Worker address.
+- It passes on nothing from the visitor, not even the query string or cookies.
+- It passes the Worker's status code and `Retry-After` header back to the browser unchanged.
+- If the Worker can't be reached, it answers with status 503, which tells the browser to try again later.
+- Cloudflare keeps each good answer for 30 seconds.
 
-## Discord presence path
+`src/index.js` is the `lastfm-proxy` Worker, deployed separately from the site:
 
-The Home page includes `site/_includes/discord-presence.liquid` inside the "Listening, in numbers" tile and loads `site/assets/discord.js` as a module. The markup is also the no-JavaScript fallback: it links to the Discord profile and starts as "Status unavailable".
+- It accepts only GET and OPTIONS requests.
+- It limits how often each IP address can call it.
+- It keeps its own copy of each answer for 30 seconds.
+- It asks Sonosphere's `user.getrecenttracks` for one track and returns it in the site's own format.
 
-`discord.js` reads the rendered `data-discord-id` attribute, which comes from `site.discordId` in `eleventy.config.mjs`, and calls Lanyard's `https://api.lanyard.rest/v1/users/` endpoint for that ID directly from the browser. Lanyard is a public, opt-in presence API, so no token or Discord login is involved. The request sends no credentials or cookies, uses `cache: 'no-store'`, and has an 8-second timeout.
+`site/assets/sonosphere.js` asks again every 30 seconds while a track is playing and every 120 seconds when nothing is playing. If a request fails, the tiles keep showing the saved data, and the script tries again after 15 seconds, up to three times.
 
-The script polls on load, every 30 seconds, when the tab becomes visible again, and on `pageshow`; it skips polls while the tab is hidden or another request is running. A valid response must belong to the configured user and carry a known Discord status (`online`, `idle`, `dnd`, or `offline`). The card prefers a recognized game/app activity, then a custom status, and suppresses activities when Discord reports offline. Names, handles, statuses, and activities are written with `textContent`; avatar images load only when the response has a valid Discord avatar hash, and the image URL is rebuilt from the configured user ID rather than copied from the response.
+## The Discord status card
 
-Any failed or malformed poll renders the fallback state instead of leaving an old status visible, so Lanyard or Discord CDN problems degrade to "Status unavailable" while the profile link keeps working.
+The "Listening, in numbers" tile on the Home page includes `site/_includes/discord-presence.liquid` and loads `site/assets/discord.js`. The card starts as a link to Amelia's Discord profile that says "Status unavailable". Visitors without JavaScript keep seeing that.
+
+`site.discordId` in `eleventy.config.mjs` sets which Discord user the card shows. The template writes that ID into the page, and `discord.js` reads it from there. The script then asks Lanyard's `https://api.lanyard.rest/v1/users/` address for that user, straight from the browser.
+
+Lanyard only tracks people who joined it, and anyone can read their status, so the site needs no token or Discord login. The request carries no cookies or login details, the browser doesn't cache it, and the script gives up after eight seconds.
+
+The script asks for the status at these times:
+
+- when the page loads
+- every 30 seconds
+- when the tab becomes visible again
+- when the browser shows the page again from its back/forward history
+
+It skips a check while the tab is hidden or while the previous request is still running.
+
+The script only accepts an answer that is about the configured user and has one of Discord's four statuses: `online`, `idle`, `dnd` (do not disturb) or `offline`. The card shows a game or app the user is running if it recognizes one. If not, it shows the user's custom status. When the user is offline, it shows no activity.
+
+The script writes every name and status as plain text, so nothing in Lanyard's answer can run as code on the page. It loads an avatar only when the answer has a valid Discord avatar ID, and it builds the image address itself from the configured user ID.
+
+If any check fails or the answer is malformed, the card goes back to "Status unavailable" instead of showing an old status. The profile link keeps working when Lanyard or the Discord image server is down.
 
 ```mermaid
 flowchart LR
-  config["site.discordId<br/>eleventy.config.mjs"] --> script["site/assets/discord.js<br/>browser module"]
-  markup["site/_includes/discord-presence.liquid<br/>card + fallback"] --> script
-  script -->|"GET presence every 30s while visible<br/>8s timeout, no credentials"| lanyard["Lanyard API<br/>api.lanyard.rest"]
-  lanyard -->|"presence JSON"| script
-  script -->|"validate user + status<br/>render text-only update"| card["Discord card<br/>status, activity, avatar"]
-  script -->|"valid avatar hash only"| cdn["Discord CDN<br/>cdn.discordapp.com"]
+  config["site.discordId<br/>eleventy.config.mjs"] --> script["site/assets/discord.js<br/>runs in the browser"]
+  markup["site/_includes/discord-presence.liquid<br/>card and its starting state"] --> script
+  script -->|"ask for status every 30 seconds while visible<br/>give up after 8 seconds, no cookies"| lanyard["Lanyard API<br/>api.lanyard.rest"]
+  lanyard -->|"status"| script
+  script -->|"check the user and status<br/>write them as plain text"| card["Discord card<br/>status, activity, avatar"]
+  script -->|"only with a valid avatar ID"| cdn["Discord image server<br/>cdn.discordapp.com"]
   cdn -->|"avatar image"| card
-  script -->|"failure or malformed response"| fallback["Status unavailable<br/>profile link remains"]
+  script -->|"failed or malformed answer"| fallback["Status unavailable<br/>profile link still works"]
 ```
 
-## Page and rendering map
+## Where each page and script lives
 
 | Path | What it does |
 | --- | --- |
-| `site/index.md` | Home bento grid: intro, latest scrobble, current media, Now update, socials, listening totals, and Discord presence. |
-| `site/anilist.md` | Anime/manga collection grouped by status, with search/filter and show-more enhancements. |
-| `site/sonosphere.md` | Listening page: totals, latest scrobble, top artists/albums/tracks, and recent scrobbles. |
-| `site/now.md` | Monthly update; `lib/now.js` splits the rendered headings into tiles. |
-| `site/projects.md`, `site/recs.md`, `site/socials.md`, `site/contact.md` | Secondary content pages. |
-| `site/404.md` | Not-found page at `/404.html`. |
-| `site/feed.liquid` | Atom feed at `/feed.xml`; the posts collection is currently empty. |
-| `site/_layouts/base.liquid` | HTML shell: head, skip link, header, main, footer. |
-| `site/_includes/header.liquid` | Primary pill navigation with four hardcoded links. |
-| `site/_includes/footer.liquid` | Footer with theme toggle, secondary links from `navigation.json`, and RSS. |
-| `site/_includes/discord-presence.liquid` | Home Discord card markup and no-JavaScript fallback. |
-| `site/assets/main.css` | Tokyo Night/Tokyo Night Light theme and all layout styling. |
-| `site/assets/site.js` | Theme toggle, system-theme fallback, and optional artwork fallback. |
-| `site/assets/discord.js` | Browser module that polls Lanyard and updates the Discord card. |
-| `site/assets/sonosphere.js` | Live latest-scrobble polling and DOM updates. |
-| `site/assets/pagination.js` | Search/filter buttons, category buttons, and show-more controls. |
-| `lib/anilist.js` | Build-time filter that groups, deduplicates, and counts AniList entries. |
-| `lib/now.js` | Build-time filter that turns rendered Now headings into sections. |
+| `site/index.md` | The Home page: a grid of tiles with an intro, the latest scrobble, current anime and manga, the Now update, socials, listening totals and the Discord card. |
+| `site/anilist.md` | Amelia's anime and manga, grouped by status, with search, filters and "show more" buttons. |
+| `site/sonosphere.md` | The listening page: totals, the latest scrobble, top artists, albums and tracks, and recent plays. |
+| `site/now.md` | The monthly update. `lib/now.js` turns each heading into its own tile. |
+| `site/projects.md`, `site/recs.md`, `site/socials.md`, `site/contact.md` | The other content pages. |
+| `site/404.md` | The not-found page at `/404.html`. |
+| `site/feed.liquid` | The Atom feed at `/feed.xml`. It has no posts yet. |
+| `site/_layouts/base.liquid` | The frame around every page: the head, the skip link, the header, the main content and the footer. |
+| `site/_includes/header.liquid` | The links bar at the top, with four links written in by hand. |
+| `site/_includes/footer.liquid` | The footer, with the light/dark switch, the links from `navigation.json` and the RSS link. |
+| `site/_includes/discord-presence.liquid` | The Discord card and what it shows without JavaScript. |
+| `site/assets/main.css` | All styling, including the Tokyo Night dark and light color themes. |
+| `site/assets/site.js` | The light/dark switch, the switch to the system theme when no choice is saved, and a fallback for cover images that fail to load. |
+| `site/assets/discord.js` | Asks Lanyard for Amelia's Discord status and updates the card. |
+| `site/assets/sonosphere.js` | Asks for the latest track and updates the tiles. |
+| `site/assets/pagination.js` | The search box, filter buttons, category buttons and "show more" buttons. |
+| `lib/anilist.js` | Groups, deduplicates and counts the AniList entries during the build. |
+| `lib/now.js` | Splits the Now page into sections during the build. |
 
-## Navigation and content editing
+## Navigation and editing content
 
-The primary pill navigation is hardcoded in `site/_includes/header.liquid`: Home, AniList, Sonosphere, and Now. The footer's "More pages" list comes from `site/_data/navigation.json` and excludes those four primary destinations automatically.
+The links bar at the top of every page has four links written into `site/_includes/header.liquid`: Home, AniList, Sonosphere and Now. The footer's "More pages" list comes from `site/_data/navigation.json`. The footer leaves out those four pages by itself.
 
-To add a normal page, create `site/<name>.md` with front matter and add it to `site/_data/navigation.json`. To make it one of the four primary destinations, also add it to `site/_includes/header.liquid`.
+To add a page, create `site/<name>.md` with front matter, the settings block at the top of the file. Then add the page to `site/_data/navigation.json`. To put it in the top links bar too, also add it to `site/_includes/header.liquid`.
 
-Site-wide title, description, Discord ID, socials, and URL live in `eleventy.config.mjs`. The Now page's date and summary come from `site/now.md` front matter; its body is ordinary Markdown.
+`eleventy.config.mjs` holds the site title, description, Discord ID, social links and address. The Now page's date and summary come from the front matter of `site/now.md`. The rest of that file is ordinary Markdown.
 
 ## Deployment
 
 ```mermaid
 flowchart LR
-  feature["Push to feature branch"] --> preview["Cloudflare Pages preview"]
-  commit["Push to main"] --> prod["Cloudflare Pages production<br/>seven.oops.wtf"]
+  feature["Push to another branch"] --> preview["Cloudflare Pages preview"]
+  commit["Push to main"] --> prod["Cloudflare Pages live site<br/>seven.oops.wtf"]
   data["Scheduled data refresh"] -->|"commit to main"| commit
 ```
 
-Cloudflare Pages project `sevens` builds with `npx @11ty/eleventy` and publishes `_site/`. Pushes to `main` go to the custom domain; other branches get previews. Scheduled data commits to `main` therefore trigger production deploys too.
+Cloudflare Pages project `sevens` runs `npx @11ty/eleventy` and publishes `_site/`. A push to `main` updates `seven.oops.wtf`. A push to any other branch gets its own preview address. The scheduled data jobs push to `main`, so they update the live site too.
 
-The Pages Function is deployed with the site because it lives in `functions/`. The Worker in `src/index.js` is deployed separately with `npm run worker:deploy` / `wrangler deploy`; Pages builds do not deploy it.
+The Pages function goes live with the site because it lives in `functions/`. The Worker in `src/index.js` doesn't. Deploy it by hand with `npm run worker:deploy`, which runs `wrangler deploy`.
 
-## Local development and verification
+## Running and checking it locally
 
 ```sh
 npm install
-npm run dev       # Eleventy dev server with watch
-npm run build     # write _site/
-npm test          # helper, Discord presence, and Pages relay tests
-npm run lint      # pre-commit hooks
-npm run worker:dev # optional local Worker
+npm run dev        # build the site and serve it, rebuilding when files change
+npm run build      # write the finished site to _site/
+npm test           # run the tests for the helpers, the Discord card and the Pages function
+npm run lint       # run the pre-commit checks
+npm run worker:dev # optional: run the Worker locally
 ```
 
-To test the Pages Function path locally after a build:
+To test the Pages function locally, build the site and run:
 
 ```sh
 npx wrangler pages dev _site --port 8788 --compatibility-date 2026-11-26
 ```
 
-## Where to look first
+## Other docs
 
-- Threat boundaries and security controls: `SECURITY_MODEL.md`
-- Contributor commands and template notes: `AGENTS.md`
-- This file: plain-English architecture and data flow
+- `SECURITY_MODEL.md` lists what could go wrong and what protects the site.
+- `AGENTS.md` lists commands and template rules for anyone changing the code.
