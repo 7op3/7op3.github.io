@@ -1,117 +1,155 @@
-# Personal Site Development Guide
+# Personal site development guide
 
-This is an Eleventy-based personal site with a hand-authored Tokyo Night
-CSS theme. Node only — no Ruby, no build step for CSS.
+This is Amelia's personal site. Eleventy builds it, and one hand-written CSS
+file styles it with the Tokyo Night color theme. Everything runs on Node. There
+is no Ruby and no CSS build step.
 
-## Development Setup
+## Development setup
 
 ### Prerequisites
 
-- Node.js (for Eleventy and the Cloudflare Worker)
-- Pre-commit (optional, for code quality checks)
+- Node.js, for Eleventy and the Cloudflare Worker
+- pre-commit, optional, for the lint checks
 
 ### Installation
 
 ```bash
 npm install
 
-# Install pre-commit hooks (optional)
+# Optional: install the pre-commit hooks
 pip install pre-commit
 pre-commit install
 ```
 
-## Development Commands
+## Development commands
 
 ```bash
-npm run dev          # build + dev server (watch mode)
-npm run build        # build to _site/
-npm test             # normalization and Pages relay regression tests
-npm run clean        # remove _site/
-npm run lint         # pre-commit hooks across all files
+npm run dev          # build the site and serve it, rebuilding when files change
+npm run build        # write the finished site to _site/
+npm test             # run the tests in test/
+npm run clean        # delete _site/
+npm run lint         # run the pre-commit hooks on every file
+npm run worker:dev   # run the Worker in src/index.js locally
+npm run worker:deploy # deploy the Worker; Pages builds don't deploy it
 ```
 
-## Project Structure
+## Project structure
 
-- `site/` — the website input directory
+- `site/` holds everything Eleventy builds.
   - `index.md`, `socials.md`, `recs.md`, `projects.md`, `contact.md`,
-    `anilist.md`, `sonosphere.md` — content pages
-  - `404.md` — not-found page, `feed.liquid` — Atom feed at `/feed.xml`
-  - `_layouts/` — `base.liquid` (shell), `home.liquid`, `page.liquid`, `now.liquid`
-  - `_includes/` — head, pill navigation, footer, media/track partials
-  - `_data/anilist.json`, `_data/sonosphere.json` — external data
-    (updated by GitHub Actions)
-  - `assets/` — `main.css` (single hand-authored stylesheet), `sonosphere.js`,
-    `pagination.js` (show-more pagination for `/sonosphere/` + `/anilist/` lists),
-    favicons
-- `eleventy.config.mjs` — config, global site data, Liquid filter shims
-  (`relativeUrl`, `first_where` replaces Jekyll's `where_exp`, `jsonify`)
-- `src/index.js` — existing Cloudflare Worker for the Sonosphere API proxy
-- `functions/api/sonosphere.js` — fixed same-origin listening relay for Pages
-- `lib/anilist.js` — deduplicated media/status sections for templates
-- `.github/workflows/update-anilist.yml` — refreshes AniList data every 6 hours
-- `.github/workflows/update-sonosphere.yml` — refreshes Sonosphere data every 6 hours
+    `anilist.md`, `sonosphere.md` and `now.md` are the content pages.
+  - `404.md` is the not-found page. `feed.liquid` is the Atom feed at
+    `/feed.xml`.
+  - `_layouts/` holds the page frames: `base.liquid` wraps every page, and
+    `home.liquid`, `page.liquid` and `now.liquid` sit inside it.
+  - `_includes/` holds shared pieces: the head, the top links bar, the footer,
+    the Discord card, and the media and track lists.
+  - `_data/anilist.json` and `_data/sonosphere.json` are saved copies of the
+    AniList and Sonosphere data. GitHub Actions rewrites them.
+  - `_data/navigation.json` is the footer's "More pages" list.
+  - `assets/` holds `main.css`, the only stylesheet, and the browser scripts:
+    `site.js` for the light/dark switch, `sonosphere.js` for the live latest
+    track, `discord.js` for the Discord card, and `pagination.js` for search
+    and "show more" on the `/sonosphere/` and `/anilist/` lists. It also holds
+    the fonts and favicons.
+- `eleventy.config.mjs` sets the site-wide values and adds the template
+  helpers. `relativeUrl` and `jsonify` fill in for Jekyll filters, and
+  `first_where` replaces Jekyll's `where_exp`.
+- `src/index.js` is the Cloudflare Worker that fetches the latest track from
+  Sonosphere.
+- `functions/api/sonosphere.js` is the Pages function behind
+  `/api/sonosphere`. It always calls the same Worker address.
+- `lib/anilist.js` groups the AniList entries by status and removes
+  duplicates for the templates.
+- `lib/now.js` splits the rendered Now page into one section per heading.
+- `.github/workflows/update-anilist.yml` refreshes the AniList data every six
+  hours.
+- `.github/workflows/update-sonosphere.yml` refreshes the Sonosphere data every
+  six hours.
 
 ## Deploy
 
-The site is deployed with **Cloudflare Pages** (project `sevens`):
+Cloudflare Pages project `sevens` deploys the site.
 
-- Pushes to `main` build and deploy automatically (build command
-  `npx @11ty/eleventy`, output `_site`)
-- Other branches get preview deployments; PR comments are enabled
-- The custom domain `seven.oops.wtf` is attached to the Pages project
-- The data bots (AniList, Sonosphere) push to `main` every 6 hours, which also
-  triggers a production redeploy
+- A push to `main` builds and deploys the site. The build command is
+  `npx @11ty/eleventy` and the output folder is `_site`.
+- A push to any other branch gets a preview deployment, and Cloudflare comments
+  on the pull request with its address.
+- The custom domain `seven.oops.wtf` points at the Pages project.
+- The AniList and Sonosphere jobs push to `main` every six hours, so each push
+  also deploys the live site.
 
-GitHub Actions is only used for the AniList/Sonosphere data refreshes, not deploys.
+GitHub Actions only runs the AniList and Sonosphere data refreshes. It doesn't
+deploy the site.
 
-## Key Features
+## Key features
 
-- **Theme Toggle**: light/dark via CSS custom properties, persisted in
-  `localStorage`, falls back to OS preference, no flash of wrong theme
-- **Navigation**: Amelia's approved four-link floating pill at every width.
-  Secondary routes, RSS and the theme switch remain available in the footer.
-- **AniList Integration**: auto-updated data with client-side filtering
-- **Sonosphere Widget**: live updates enhance the latest-scrobble tiles.
-  Static snapshots remain visible without JavaScript or if requests fail.
-- **Sonosphere page**: top artists/albums/tracks + recent plays, rendered
-  statically from `_data/sonosphere.json` (no runtime API calls, so no
-  rate-limit exposure)
-- **Visual system**: approved Rounded tiles bento layout, Tokyo Night and
-  Tokyo Night Light, locally hosted DM Sans, cover shelves and listening lists.
-  The monthly date and copy come from `site/now.md`, not hardcoded templates.
-- **Accessibility**: skip link, focus states, ARIA labels, reduced-motion support
-- **Security**: CSP meta tag controls the Worker, AniList, and Lanyard browser-callable origins
+- **Light/dark switch.** CSS custom properties hold both themes. The choice is
+  saved in `localStorage`. With no saved choice the site follows the operating
+  system setting. An inline script applies the theme before the page draws, so
+  the wrong theme never flashes.
+- **Navigation.** A floating bar at the top of every page has four links, at
+  every screen width. Amelia approved this layout. The footer links the other
+  pages, the RSS feed and the light/dark switch.
+- **AniList page.** It is built from the saved data, and the browser adds
+  search and filters.
+- **Latest scrobble tiles.** The page shows the saved latest track. While the
+  page is open, `sonosphere.js` replaces it with the live one. If JavaScript is
+  off or the request fails, the saved track stays.
+- **Sonosphere page.** Top artists, albums and tracks and recent plays come
+  from `_data/sonosphere.json` at build time. The page makes no API calls, so
+  it can't hit a rate limit.
+- **Discord card.** `discord.js` asks Lanyard for Amelia's Discord status
+  every 30 seconds while the tab is visible. It shows "Status unavailable"
+  when a request fails.
+- **Visual design.** Amelia approved the rounded-tile grid layout, the Tokyo
+  Night and Tokyo Night Light themes, the self-hosted DM Sans font, the rows of
+  cover art and the listening lists. The Now page's date and text come from
+  `site/now.md`, not from the templates.
+- **Accessibility.** The site has a skip link, visible focus outlines, ARIA
+  labels and support for the reduced-motion setting.
+- **Security.** A content security policy meta tag lists the outside addresses
+  the browser may call: the Worker, AniList and Lanyard.
 
-## Templates notes (Eleventy + Liquid)
+## Template notes (Eleventy and Liquid)
 
-- Includes use `{% include "file.liquid", var: value %}` — LiquidJS includes
-  share the parent scope, so `site.*` / `build.*` globals are visible inside
-  them. `{% render %}` does NOT share scope; prefer `include`.
-- Site-wide values (title, description, socials, url) live in
-  `eleventy.config.mjs` under `addGlobalData("site", ...)`, not a data file.
-- To add a nav page: create `site/<name>.md` with front matter
-  (`layout: page.liquid`, `title`, `permalink`), then add the link in
-  `site/_data/navigation.json`. The four primary destinations live in
-  `site/_includes/header.liquid`; other destinations are linked in the footer.
+- Include a partial with `{% include "file.liquid", var: value %}`. LiquidJS
+  includes see the parent template's variables, so `site.*` and `build.*` work
+  inside them. `{% render %}` doesn't share variables, so use `include`.
+- Site-wide values such as the title, description, social links and address
+  live in `eleventy.config.mjs` under `addGlobalData("site", ...)`, not in a
+  data file.
+- To add a page, create `site/<name>.md` with `layout: page.liquid`, `title`
+  and `permalink` in its front matter. Then add it to
+  `site/_data/navigation.json` so it shows in the footer. The four top links
+  are written into `site/_includes/header.liquid`. Edit that file only to
+  change those four.
 
-## Verification Steps
+## Verification steps
 
-1. `npm run dev` and check all pages
-2. Theme toggle: light/dark switch, persistence, no flash
-3. Mobile: tiles collapse without overflow; the pill and footer links remain
-   usable without JavaScript
-4. Sonosphere and AniList widgets load (check console for CSP errors)
-5. All nav links and in-page links work; `/404.html` renders for unknown paths
-6. `npm test` and `npm run lint` before committing
+1. Run `npm run dev` and open every page.
+2. Check the light/dark switch: it changes the theme, remembers the choice, and
+   never flashes the wrong theme on load.
+3. On a phone-sized window, check that the tiles stack without spilling off the
+   screen, and that the top links and footer links work without JavaScript.
+4. Check that the latest scrobble tiles and the AniList lists load, and that the
+   browser console shows no content security policy errors.
+5. Click every link in the top bar, the footer and the page text. Check that an
+   unknown address shows `/404.html`.
+6. Run `npm test` and `npm run lint` before you commit.
 
 ## Troubleshooting
 
-- **Build fails with "duplicated else"** — an unclosed `{% if %}` in a Liquid
-  template; check nesting of if/else/endif.
-- **Assets 404 locally** — `site/assets` is copied via
-  `addPassthroughCopy({ "site/assets": "assets" })`; don't remove it.
-- **Sonosphere widget not loading** — verify the worker is deployed and
-  test the worker endpoint directly. Public Sonosphere reads need no API key.
-- **AniList/Sonosphere data stale** — check the `update-anilist.yml` /
-  `update-sonosphere.yml` workflows run; they write to `site/_data/*.json`.
-  The Sonosphere workflow uses `SONOSPHERE_USERNAME` (default `ame`).
+- **The build fails with "duplicated else".** A Liquid template has an
+  `{% if %}` without its `{% endif %}`. Check how the if, else and endif tags
+  nest.
+- **CSS, scripts or images return 404 locally.** `eleventy.config.mjs` copies
+  `site/assets` with `addPassthroughCopy({ "site/assets": "assets" })`. Don't
+  remove that line.
+- **The latest scrobble tiles don't update.** Check that the Worker is
+  deployed, then call the Worker's address directly. Reading public Sonosphere
+  data needs no API key.
+- **The AniList or Sonosphere data is out of date.** Check that the
+  `update-anilist.yml` and `update-sonosphere.yml` workflows are running. They
+  write to `site/_data/*.json`. The Sonosphere workflow reads the
+  `SONOSPHERE_USERNAME` variable and uses `ame` when it isn't set.
