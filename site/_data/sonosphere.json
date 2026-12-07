@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-06T20:48:58.917Z",
+  "fetchedAt": "2026-12-07T08:45:31.040Z",
   "user": "ame",
   "profileUrl": "https://sonosphere.fm/user/ame",
   "stats": {
-    "playcount": 86889
+    "playcount": 86895
   },
   "topArtists": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "name": "xaviersobased",
-      "plays": 5653,
+      "plays": 5654,
       "url": "https://sonosphere.fm/music/xaviersobased",
       "image": "https://sonosphere.fm/api/image/6bb55d85e30b3041e3d05838bb368e33"
     },
@@ -32,13 +32,13 @@
     },
     {
       "name": "Yuke",
-      "plays": 2906,
+      "plays": 2907,
       "url": "https://sonosphere.fm/music/Yuke",
       "image": "https://sonosphere.fm/api/image/0945022cd342293bf013ce26ebeaf8d5"
     },
     {
       "name": "Lucy Bedroque",
-      "plays": 2586,
+      "plays": 2587,
       "url": "https://sonosphere.fm/music/Lucy+Bedroque",
       "image": "https://sonosphere.fm/api/image/f2fb5be35accc2027d5ce5f91a615ded"
     },
@@ -56,7 +56,7 @@
     },
     {
       "name": "Che",
-      "plays": 2468,
+      "plays": 2469,
       "url": "https://sonosphere.fm/music/Che",
       "image": "https://sonosphere.fm/api/image/a4d5fb7dd59478800345c7a4e11f8282"
     },
@@ -92,13 +92,13 @@
     },
     {
       "name": "blxty",
-      "plays": 1420,
+      "plays": 1422,
       "url": "https://sonosphere.fm/music/blxty",
       "image": "https://sonosphere.fm/api/image/8871bd8aac1893999b7d3a3b67e09db3"
     },
     {
       "name": "prettifun",
-      "plays": 1344,
+      "plays": 1345,
       "url": "https://sonosphere.fm/music/prettifun",
       "image": "https://sonosphere.fm/api/image/e7eac1ab97659f01c357bcbc4e9a774f"
     },
@@ -109,16 +109,16 @@
       "image": "https://sonosphere.fm/api/image/e761faa0d2c70dadd65fce888d2b1f63"
     },
     {
+      "name": "Bladee",
+      "plays": 1208,
+      "url": "https://sonosphere.fm/music/Bladee",
+      "image": "https://sonosphere.fm/api/image/f6bd0cb74a6bc5d2ebb6c7d15f6c85c0"
+    },
+    {
       "name": "Harto Falión",
       "plays": 1206,
       "url": "https://sonosphere.fm/music/Harto+Fali%C3%B3n",
       "image": "https://sonosphere.fm/api/image/ab6269d032d6600d847f3be6d18ce214"
-    },
-    {
-      "name": "Bladee",
-      "plays": 1204,
-      "url": "https://sonosphere.fm/music/Bladee",
-      "image": "https://sonosphere.fm/api/image/f6bd0cb74a6bc5d2ebb6c7d15f6c85c0"
     },
     {
       "name": "KAY NIVE$",
@@ -332,21 +332,21 @@
     {
       "name": "Sayso Says",
       "artist": "Che",
-      "plays": 1241,
+      "plays": 1242,
       "url": "https://sonosphere.fm/music/Che/Sayso+Says",
       "image": "https://sonosphere.fm/api/image/fb17ff3a0e3b3209ac78a28feb2dd130"
     },
     {
       "name": "FunHouse",
       "artist": "prettifun",
-      "plays": 1162,
+      "plays": 1163,
       "url": "https://sonosphere.fm/music/prettifun/FunHouse",
       "image": "https://sonosphere.fm/api/image/9f0ce71d4105f4b71378a875688cbd39"
     },
     {
       "name": "restored",
       "artist": "blxty",
-      "plays": 1114,
+      "plays": 1115,
       "url": "https://sonosphere.fm/music/blxty/restored",
       "image": "https://sonosphere.fm/api/image/085ff5915f528672b4bd33c623153337"
     },
@@ -605,7 +605,7 @@
     {
       "name": "rly hoping life goes well rn",
       "artist": "xaviersobased",
-      "plays": 344,
+      "plays": 345,
       "url": "https://sonosphere.fm/music/xaviersobased/rly+hoping+life+goes+well+rn",
       "image": "https://sonosphere.fm/api/image/7885d937d024e5b4394742dc48325f31"
     },
@@ -815,18 +815,18 @@
       "image": "https://sonosphere.fm/api/image/5c233f800dc51765030241e114a03e4e"
     },
     {
+      "name": "how i feel 2",
+      "artist": "xaviersobased",
+      "plays": 140,
+      "url": "https://sonosphere.fm/music/xaviersobased/_/how+i+feel+2",
+      "image": "https://sonosphere.fm/api/image/7885d937d024e5b4394742dc48325f31"
+    },
+    {
       "name": "lettering",
       "artist": "xaviersobased",
       "plays": 139,
       "url": "https://sonosphere.fm/music/xaviersobased/_/lettering",
       "image": "https://sonosphere.fm/api/image/0e61cccd6cc7bd63c1d561792a9b7b79"
-    },
-    {
-      "name": "how i feel 2",
-      "artist": "xaviersobased",
-      "plays": 139,
-      "url": "https://sonosphere.fm/music/xaviersobased/_/how+i+feel+2",
-      "image": "https://sonosphere.fm/api/image/7885d937d024e5b4394742dc48325f31"
     },
     {
       "name": "sidia",
@@ -1012,6 +1012,60 @@
     }
   ],
   "recentTracks": [
+    {
+      "name": "dumb",
+      "artist": "blxty",
+      "album": "bb",
+      "url": "https://sonosphere.fm/music/blxty/_/dumb",
+      "image": "https://sonosphere.fm/api/image/d5b99098a0a68090729b312e6b7285f9",
+      "date": "07 Dec 2026 01:17",
+      "uts": 1796606255
+    },
+    {
+      "name": "Rolled1",
+      "artist": "prettifun",
+      "album": "FunHouse",
+      "url": "https://sonosphere.fm/music/prettifun/_/Rolled1",
+      "image": "https://sonosphere.fm/api/image/9f0ce71d4105f4b71378a875688cbd39",
+      "date": "07 Dec 2026 01:14",
+      "uts": 1796606087
+    },
+    {
+      "name": "I Rot, I Rot.",
+      "artist": "Che",
+      "album": "Sayso Says",
+      "url": "https://sonosphere.fm/music/Che/_/I+Rot%2C+I+Rot.",
+      "image": "https://sonosphere.fm/api/image/fb17ff3a0e3b3209ac78a28feb2dd130",
+      "date": "07 Dec 2026 01:12",
+      "uts": 1796605967
+    },
+    {
+      "name": "rihanna",
+      "artist": "Yuke",
+      "album": "rihanna",
+      "url": "https://sonosphere.fm/music/Yuke/_/rihanna",
+      "image": "https://sonosphere.fm/api/image/04eb5ef477651d1950b6a51fdf942fdb",
+      "date": "07 Dec 2026 01:11",
+      "uts": 1796605910
+    },
+    {
+      "name": "olive",
+      "artist": "blxty",
+      "album": "restored",
+      "url": "https://sonosphere.fm/music/blxty/_/olive",
+      "image": "https://sonosphere.fm/api/image/085ff5915f528672b4bd33c623153337",
+      "date": "07 Dec 2026 01:10",
+      "uts": 1796605802
+    },
+    {
+      "name": "how i feel 2",
+      "artist": "xaviersobased",
+      "album": "rly hoping life goes well rn",
+      "url": "https://sonosphere.fm/music/xaviersobased/_/how+i+feel+2",
+      "image": "https://sonosphere.fm/api/image/7885d937d024e5b4394742dc48325f31",
+      "date": "07 Dec 2026 01:08",
+      "uts": 1796605700
+    },
     {
       "name": "Going",
       "artist": "Harto Falión",
@@ -1407,60 +1461,6 @@
       "image": "https://sonosphere.fm/api/image/a80ce364662bf618dede5403738d1f8b",
       "date": "06 Dec 2026 04:42",
       "uts": 1796532157
-    },
-    {
-      "name": "round of applause",
-      "artist": "OsamaSon",
-      "album": "Jump Out",
-      "url": "https://sonosphere.fm/music/OsamaSon/_/round+of+applause",
-      "image": "https://sonosphere.fm/api/image/d638392e4f4770ebc80415770b5f8866",
-      "date": "06 Dec 2026 04:40",
-      "uts": 1796532038
-    },
-    {
-      "name": "CAR STOPPER",
-      "artist": "kasper gem",
-      "album": "YOU ONLY LIVE ONE",
-      "url": "https://sonosphere.fm/music/kasper+gem/_/CAR+STOPPER",
-      "image": "https://sonosphere.fm/api/image/d4a1350d72ca8dc637ae63c606e87cd9",
-      "date": "06 Dec 2026 04:38",
-      "uts": 1796531896
-    },
-    {
-      "name": "Feel Right",
-      "artist": "1oneam",
-      "album": "One Life",
-      "url": "https://sonosphere.fm/music/1oneam/_/Feel+Right",
-      "image": "https://sonosphere.fm/api/image/430328c24f24487eb1254ff812a43d78",
-      "date": "06 Dec 2026 04:35",
-      "uts": 1796531757
-    },
-    {
-      "name": "Bless Up",
-      "artist": "1oneam",
-      "album": "One Life",
-      "url": "https://sonosphere.fm/music/1oneam/_/Bless+Up",
-      "image": "https://sonosphere.fm/api/image/430328c24f24487eb1254ff812a43d78",
-      "date": "06 Dec 2026 04:34",
-      "uts": 1796531660
-    },
-    {
-      "name": "ik",
-      "artist": "zootzie",
-      "album": "ik",
-      "url": "https://sonosphere.fm/music/zootzie/_/ik",
-      "image": "https://sonosphere.fm/api/image/590c3335a0f0313f72e3f23b4a365a40",
-      "date": "06 Dec 2026 04:32",
-      "uts": 1796531554
-    },
-    {
-      "name": "Bbyangl",
-      "artist": "prettifun",
-      "album": "FunHouse",
-      "url": "https://sonosphere.fm/music/prettifun/_/Bbyangl",
-      "image": "https://sonosphere.fm/api/image/9f0ce71d4105f4b71378a875688cbd39",
-      "date": "06 Dec 2026 04:29",
-      "uts": 1796531396
     }
   ]
 }
