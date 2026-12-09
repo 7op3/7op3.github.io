@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-08T18:55:43.863Z",
+  "fetchedAt": "2026-12-09T11:50:36.327Z",
   "user": "ame",
   "profileUrl": "https://sonosphere.fm/user/ame",
   "stats": {
-    "playcount": 86895
+    "playcount": 86896
   },
   "topArtists": [
     {
@@ -158,7 +158,7 @@
     },
     {
       "name": "Zephrxd",
-      "plays": 889,
+      "plays": 890,
       "url": "https://sonosphere.fm/music/Zephrxd",
       "image": "https://sonosphere.fm/api/image/4bb2fa6030b1cad8ec7655a9ae0b9269"
     },
@@ -1013,6 +1013,15 @@
   ],
   "recentTracks": [
     {
+      "name": "SWAGRELLA",
+      "artist": "Zephrxd",
+      "album": "760",
+      "url": "https://sonosphere.fm/music/Zephrxd/_/SWAGRELLA",
+      "image": "https://sonosphere.fm/api/image/a602b68b6b699cb0cc770af46409e894",
+      "date": "09 Dec 2026 03:15",
+      "uts": 1796786137
+    },
+    {
       "name": "dumb",
       "artist": "blxty",
       "album": "bb",
@@ -1452,15 +1461,6 @@
       "image": "https://sonosphere.fm/api/image/eb1884a6ecd34e0c3a7fa9b2d58a1938",
       "date": "06 Dec 2026 04:44",
       "uts": 1796532278
-    },
-    {
-      "name": "gone bad",
-      "artist": "Yuke",
-      "album": "Cheetah World",
-      "url": "https://sonosphere.fm/music/Yuke/_/gone+bad",
-      "image": "https://sonosphere.fm/api/image/a80ce364662bf618dede5403738d1f8b",
-      "date": "06 Dec 2026 04:42",
-      "uts": 1796532157
     }
   ]
 }
