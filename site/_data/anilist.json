@@ -38,7 +38,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 80,
-                "trending": 4
+                "trending": 5
               }
             },
             {
@@ -111,7 +111,7 @@
                   "Fantasy"
                 ],
                 "averageScore": 90,
-                "trending": 20
+                "trending": 12
               }
             },
             {
@@ -186,7 +186,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 80,
-                "trending": 12
+                "trending": 2
               }
             },
             {
@@ -264,7 +264,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 87,
-                "trending": 13
+                "trending": 5
               }
             }
           ]
@@ -388,7 +388,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 84,
-                "trending": 1
+                "trending": 3
               }
             },
             {
@@ -466,7 +466,7 @@
                   "Slice of Life"
                 ],
                 "averageScore": 82,
-                "trending": 2
+                "trending": 0
               }
             },
             {
@@ -502,8 +502,8 @@
                   "Music",
                   "Slice of Life"
                 ],
-                "averageScore": 78,
-                "trending": 1
+                "averageScore": 79,
+                "trending": 0
               }
             }
           ]
