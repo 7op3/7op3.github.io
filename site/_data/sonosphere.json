@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T09:52:11.691Z",
+  "fetchedAt": "2026-12-13T04:47:42.952Z",
   "user": "ame",
   "profileUrl": "https://sonosphere.fm/user/ame",
   "stats": {
@@ -20,7 +20,7 @@
     },
     {
       "name": "kuru",
-      "plays": 3055,
+      "plays": 3058,
       "url": "https://sonosphere.fm/music/kuru",
       "image": "https://sonosphere.fm/api/image/ad3bbca3049f6c10b217d52b9d34b14f"
     },
@@ -260,7 +260,7 @@
     },
     {
       "name": "Nettspend",
-      "plays": 474,
+      "plays": 476,
       "url": "https://sonosphere.fm/music/Nettspend",
       "image": "https://sonosphere.fm/api/image/661ee3d6cfd0373e146db62ae33725e7"
     },
@@ -1242,7 +1242,7 @@
       "artist": "Che",
       "album": "REST IN BASS: ENCORE",
       "url": "https://sonosphere.fm/music/Che/_/HOLY+MOLY",
-      "image": "https://sonosphere.fm/api/image/a763369846ef3d04a757da2f0803d8d4",
+      "image": "https://sonosphere.fm/api/image/9504018f4ed8b8415cf7a3c422532a34",
       "date": "06 Dec 2026 11:17",
       "uts": 1796555856
     },
