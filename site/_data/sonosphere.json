@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-18T22:17:43.167Z",
+  "fetchedAt": "2026-12-19T05:35:34.962Z",
   "user": "ame",
   "profileUrl": "https://sonosphere.fm/user/ame",
   "stats": {
-    "playcount": 87143
+    "playcount": 87147
   },
   "topArtists": [
     {
@@ -32,13 +32,13 @@
     },
     {
       "name": "Yuke",
-      "plays": 2922,
+      "plays": 2923,
       "url": "https://sonosphere.fm/music/Yuke",
       "image": "https://sonosphere.fm/api/image/0945022cd342293bf013ce26ebeaf8d5"
     },
     {
       "name": "Lucy Bedroque",
-      "plays": 2598,
+      "plays": 2599,
       "url": "https://sonosphere.fm/music/Lucy+Bedroque",
       "image": "https://sonosphere.fm/api/image/f2fb5be35accc2027d5ce5f91a615ded"
     },
@@ -62,7 +62,7 @@
     },
     {
       "name": "heartstopmiami",
-      "plays": 2473,
+      "plays": 2474,
       "url": "https://sonosphere.fm/music/heartstopmiami",
       "image": "https://sonosphere.fm/api/image/e6a671dfe3c3a9ca545b2f0e594ddb04"
     },
@@ -212,7 +212,7 @@
     },
     {
       "name": "Gunk",
-      "plays": 686,
+      "plays": 687,
       "url": "https://sonosphere.fm/music/Gunk",
       "image": "https://sonosphere.fm/api/image/e54e0780b4cae091e40a2cac00e7fd20"
     },
@@ -226,7 +226,7 @@
       "name": "underscores",
       "plays": 587,
       "url": "https://sonosphere.fm/music/underscores",
-      "image": "https://sonosphere.fm/api/image/49cab45bbf8763a6da78bc26d4359c32"
+      "image": "https://sonosphere.fm/api/image/d228e131aabd82fff1504cce0c72266d"
     },
     {
       "name": "Sprinks",
@@ -381,7 +381,7 @@
     {
       "name": "SISTERHOOD",
       "artist": "Lucy Bedroque",
-      "plays": 997,
+      "plays": 998,
       "url": "https://sonosphere.fm/music/Lucy+Bedroque/SISTERHOOD",
       "image": "https://sonosphere.fm/api/image/e33a0fed0677082041b78c75afde8efc"
     },
@@ -633,7 +633,7 @@
     {
       "name": "C0NSTANT CALAMITÀ",
       "artist": "heartstopmiami",
-      "plays": 321,
+      "plays": 322,
       "url": "https://sonosphere.fm/music/heartstopmiami/C0NSTANT+CALAMIT%C3%80",
       "image": "https://sonosphere.fm/api/image/428c7f11105605efcf1c338ed51f2414"
     },
@@ -1012,6 +1012,42 @@
     }
   ],
   "recentTracks": [
+    {
+      "name": "anything could happen (yours truly)",
+      "artist": "Gunk",
+      "album": "anything could happen (yours truly)",
+      "url": "https://sonosphere.fm/music/Gunk/_/anything+could+happen+(yours+truly)",
+      "image": "https://sonosphere.fm/api/image/e54e0780b4cae091e40a2cac00e7fd20",
+      "date": "19 Dec 2026 01:48",
+      "uts": 1797644901
+    },
+    {
+      "name": "INFINITUDE // UROBOROS",
+      "artist": "Lucy Bedroque",
+      "album": "SISTERHOOD",
+      "url": "https://sonosphere.fm/music/Lucy+Bedroque/_/INFINITUDE+%2F%2F+UROBOROS",
+      "image": "https://sonosphere.fm/api/image/e33a0fed0677082041b78c75afde8efc",
+      "date": "19 Dec 2026 01:42",
+      "uts": 1797644556
+    },
+    {
+      "name": "loose screws",
+      "artist": "Yuke",
+      "album": "Cheetah World 3",
+      "url": "https://sonosphere.fm/music/Yuke/_/loose+screws",
+      "image": "https://sonosphere.fm/api/image/6fd26ea58541070a1d76bd7996430a62",
+      "date": "19 Dec 2026 01:38",
+      "uts": 1797644282
+    },
+    {
+      "name": "TINTIN",
+      "artist": "heartstopmiami",
+      "album": "C0NSTANT CALAMITÀ",
+      "url": "https://sonosphere.fm/music/heartstopmiami/_/TINTIN",
+      "image": "https://sonosphere.fm/api/image/428c7f11105605efcf1c338ed51f2414",
+      "date": "19 Dec 2026 01:37",
+      "uts": 1797644274
+    },
     {
       "name": "BLACK ANGST",
       "artist": "Zephrxd",
@@ -1425,42 +1461,6 @@
       "image": "https://sonosphere.fm/api/image/decc04465077ee5fa3e323532a5137b3",
       "date": "17 Dec 2026 21:35",
       "uts": 1797543301
-    },
-    {
-      "name": "Wokeup Fried",
-      "artist": "KAY NIVE$",
-      "album": "DeadEndParty",
-      "url": "https://sonosphere.fm/music/KAY+NIVE%24/_/Wokeup+Fried",
-      "image": "https://sonosphere.fm/api/image/bb96fd7de2c5f5cccabb5710cbff3172",
-      "date": "17 Dec 2026 21:32",
-      "uts": 1797543145
-    },
-    {
-      "name": "superstar",
-      "artist": "Yuke",
-      "album": "Miss Misery",
-      "url": "https://sonosphere.fm/music/Yuke/_/superstar",
-      "image": "https://sonosphere.fm/api/image/b6a86a876ae58667c04f35b75d953ce9",
-      "date": "17 Dec 2026 21:30",
-      "uts": 1797543039
-    },
-    {
-      "name": "circa",
-      "artist": "Xang",
-      "album": "GroakdontCroak vol. 1",
-      "url": "https://sonosphere.fm/music/Xang/_/circa",
-      "image": "https://sonosphere.fm/api/image/c463e9d6770645a45e19d51e1c4517bf",
-      "date": "17 Dec 2026 21:28",
-      "uts": 1797542901
-    },
-    {
-      "name": "beheaded",
-      "artist": "froe",
-      "album": "die with an Audience",
-      "url": "https://sonosphere.fm/music/froe/_/beheaded",
-      "image": "https://sonosphere.fm/api/image/78fcdca755094095b7a00e41680c4099",
-      "date": "17 Dec 2026 21:25",
-      "uts": 1797542752
     }
   ]
 }
