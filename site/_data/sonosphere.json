@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-20T12:44:36.095Z",
+  "fetchedAt": "2026-12-20T21:50:59.368Z",
   "user": "ame",
   "profileUrl": "https://sonosphere.fm/user/ame",
   "stats": {
-    "playcount": 87147
+    "playcount": 87159
   },
   "topArtists": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "name": "xaviersobased",
-      "plays": 5677,
+      "plays": 5678,
       "url": "https://sonosphere.fm/music/xaviersobased",
       "image": "https://sonosphere.fm/api/image/6bb55d85e30b3041e3d05838bb368e33"
     },
@@ -26,19 +26,19 @@
     },
     {
       "name": "tropes",
-      "plays": 3010,
+      "plays": 3011,
       "url": "https://sonosphere.fm/music/tropes",
       "image": "https://sonosphere.fm/api/image/5c233f800dc51765030241e114a03e4e"
     },
     {
       "name": "Yuke",
-      "plays": 2923,
+      "plays": 2928,
       "url": "https://sonosphere.fm/music/Yuke",
       "image": "https://sonosphere.fm/api/image/0945022cd342293bf013ce26ebeaf8d5"
     },
     {
       "name": "Lucy Bedroque",
-      "plays": 2599,
+      "plays": 2600,
       "url": "https://sonosphere.fm/music/Lucy+Bedroque",
       "image": "https://sonosphere.fm/api/image/f2fb5be35accc2027d5ce5f91a615ded"
     },
@@ -62,7 +62,7 @@
     },
     {
       "name": "heartstopmiami",
-      "plays": 2474,
+      "plays": 2475,
       "url": "https://sonosphere.fm/music/heartstopmiami",
       "image": "https://sonosphere.fm/api/image/e6a671dfe3c3a9ca545b2f0e594ddb04"
     },
@@ -92,7 +92,7 @@
     },
     {
       "name": "blxty",
-      "plays": 1426,
+      "plays": 1427,
       "url": "https://sonosphere.fm/music/blxty",
       "image": "https://sonosphere.fm/api/image/8871bd8aac1893999b7d3a3b67e09db3"
     },
@@ -104,7 +104,7 @@
     },
     {
       "name": "Yamamaya",
-      "plays": 1267,
+      "plays": 1268,
       "url": "https://sonosphere.fm/music/Yamamaya",
       "image": "https://sonosphere.fm/api/image/e761faa0d2c70dadd65fce888d2b1f63"
     },
@@ -206,7 +206,7 @@
     },
     {
       "name": "Doxia",
-      "plays": 697,
+      "plays": 698,
       "url": "https://sonosphere.fm/music/Doxia",
       "image": "https://sonosphere.fm/api/image/f5cf6afa7bbcb9aadcd755d42133603d"
     },
@@ -346,7 +346,7 @@
     {
       "name": "restored",
       "artist": "blxty",
-      "plays": 1116,
+      "plays": 1117,
       "url": "https://sonosphere.fm/music/blxty/restored",
       "image": "https://sonosphere.fm/api/image/085ff5915f528672b4bd33c623153337"
     },
@@ -430,7 +430,7 @@
     {
       "name": "Cheetah World 2",
       "artist": "Yuke",
-      "plays": 781,
+      "plays": 782,
       "url": "https://sonosphere.fm/music/Yuke/Cheetah+World+2",
       "image": "https://sonosphere.fm/api/image/8dcdaea30d69ca0690ce2af70a6b4d62"
     },
@@ -465,7 +465,7 @@
     {
       "name": "Miss Misery",
       "artist": "Yuke",
-      "plays": 744,
+      "plays": 746,
       "url": "https://sonosphere.fm/music/Yuke/Miss+Misery",
       "image": "https://sonosphere.fm/api/image/b6a86a876ae58667c04f35b75d953ce9"
     },
@@ -521,7 +521,7 @@
     {
       "name": "and when",
       "artist": "xaviersobased",
-      "plays": 574,
+      "plays": 575,
       "url": "https://sonosphere.fm/music/xaviersobased/and+when",
       "image": "https://sonosphere.fm/api/image/0e61cccd6cc7bd63c1d561792a9b7b79"
     },
@@ -647,7 +647,7 @@
     {
       "name": "smilesoundbytes",
       "artist": "Doxia",
-      "plays": 312,
+      "plays": 313,
       "url": "https://sonosphere.fm/music/Doxia/smilesoundbytes",
       "image": "https://sonosphere.fm/api/image/f5cf6afa7bbcb9aadcd755d42133603d"
     },
@@ -782,7 +782,7 @@
     {
       "name": "DITTO ฅ(≚ᄌ≚)",
       "artist": "Yamamaya",
-      "plays": 145,
+      "plays": 146,
       "url": "https://sonosphere.fm/music/Yamamaya/_/DITTO+%E0%B8%85(%E2%89%9A%E1%84%8C%E2%89%9A)",
       "image": "https://sonosphere.fm/api/image/e761faa0d2c70dadd65fce888d2b1f63"
     },
@@ -815,6 +815,13 @@
       "image": "https://sonosphere.fm/api/image/5c233f800dc51765030241e114a03e4e"
     },
     {
+      "name": "lettering",
+      "artist": "xaviersobased",
+      "plays": 140,
+      "url": "https://sonosphere.fm/music/xaviersobased/_/lettering",
+      "image": "https://sonosphere.fm/api/image/0e61cccd6cc7bd63c1d561792a9b7b79"
+    },
+    {
       "name": "how i feel 2",
       "artist": "xaviersobased",
       "plays": 140,
@@ -827,13 +834,6 @@
       "plays": 140,
       "url": "https://sonosphere.fm/music/xaviersobased/_/ion+een+kno+uu",
       "image": "https://sonosphere.fm/api/image/7885d937d024e5b4394742dc48325f31"
-    },
-    {
-      "name": "lettering",
-      "artist": "xaviersobased",
-      "plays": 139,
-      "url": "https://sonosphere.fm/music/xaviersobased/_/lettering",
-      "image": "https://sonosphere.fm/api/image/0e61cccd6cc7bd63c1d561792a9b7b79"
     },
     {
       "name": "sidia",
@@ -1012,6 +1012,114 @@
     }
   ],
   "recentTracks": [
+    {
+      "name": "vámonos",
+      "artist": "Yuke",
+      "album": "Cheetah World 3",
+      "url": "https://sonosphere.fm/music/Yuke/_/v%C3%A1monos",
+      "image": "https://sonosphere.fm/api/image/6fd26ea58541070a1d76bd7996430a62",
+      "date": "20 Dec 2026 20:07",
+      "uts": 1797797261
+    },
+    {
+      "name": "kill",
+      "artist": "Yuke",
+      "album": "Cheetah World 2",
+      "url": "https://sonosphere.fm/music/Yuke/_/kill",
+      "image": "https://sonosphere.fm/api/image/8dcdaea30d69ca0690ce2af70a6b4d62",
+      "date": "20 Dec 2026 20:05",
+      "uts": 1797797129
+    },
+    {
+      "name": "THE 9TH CIRCLE",
+      "artist": "Lucy Bedroque",
+      "album": "c",
+      "url": "https://sonosphere.fm/music/Lucy+Bedroque/_/THE+9TH+CIRCLE",
+      "image": "https://sonosphere.fm/api/image/bcbff3425054e30ae7b5419d0f88db8d",
+      "date": "20 Dec 2026 20:03",
+      "uts": 1797797004
+    },
+    {
+      "name": "Prezedenshal",
+      "artist": "Doxia",
+      "album": "smilesoundbytes",
+      "url": "https://sonosphere.fm/music/Doxia/_/Prezedenshal",
+      "image": "https://sonosphere.fm/api/image/f5cf6afa7bbcb9aadcd755d42133603d",
+      "date": "20 Dec 2026 20:01",
+      "uts": 1797796900
+    },
+    {
+      "name": "olive",
+      "artist": "blxty",
+      "album": "restored",
+      "url": "https://sonosphere.fm/music/blxty/_/olive",
+      "image": "https://sonosphere.fm/api/image/085ff5915f528672b4bd33c623153337",
+      "date": "20 Dec 2026 19:59",
+      "uts": 1797796792
+    },
+    {
+      "name": "DITTO ฅ(≚ᄌ≚)",
+      "artist": "Yamamaya",
+      "album": "DITTO ฅ(≚ᄌ≚)",
+      "url": "https://sonosphere.fm/music/Yamamaya/_/DITTO+%E0%B8%85(%E2%89%9A%E1%84%8C%E2%89%9A)",
+      "image": "https://sonosphere.fm/api/image/e761faa0d2c70dadd65fce888d2b1f63",
+      "date": "20 Dec 2026 19:57",
+      "uts": 1797796654
+    },
+    {
+      "name": "take a test",
+      "artist": "Yuke",
+      "album": "Cheetah World 3",
+      "url": "https://sonosphere.fm/music/Yuke/_/take+a+test",
+      "image": "https://sonosphere.fm/api/image/6fd26ea58541070a1d76bd7996430a62",
+      "date": "20 Dec 2026 19:54",
+      "uts": 1797796492
+    },
+    {
+      "name": "Triple Youuu",
+      "artist": "tropes",
+      "album": "Whatevermind",
+      "url": "https://sonosphere.fm/music/tropes/_/Triple+Youuu",
+      "image": "https://sonosphere.fm/api/image/622df7552ea4ca0dd8ffe625b3de1e54",
+      "date": "20 Dec 2026 19:52",
+      "uts": 1797796378
+    },
+    {
+      "name": "take his loot",
+      "artist": "Yuke",
+      "album": "Miss Misery",
+      "url": "https://sonosphere.fm/music/Yuke/_/take+his+loot",
+      "image": "https://sonosphere.fm/api/image/b6a86a876ae58667c04f35b75d953ce9",
+      "date": "20 Dec 2026 19:51",
+      "uts": 1797796301
+    },
+    {
+      "name": "lucky",
+      "artist": "Yuke",
+      "album": "Miss Misery",
+      "url": "https://sonosphere.fm/music/Yuke/_/lucky",
+      "image": "https://sonosphere.fm/api/image/b6a86a876ae58667c04f35b75d953ce9",
+      "date": "20 Dec 2026 19:49",
+      "uts": 1797796198
+    },
+    {
+      "name": "And Yk",
+      "artist": "heartstopmiami",
+      "album": "WAiT FOR THE 808",
+      "url": "https://sonosphere.fm/music/heartstopmiami/_/And+Yk",
+      "image": "https://sonosphere.fm/api/image/8a1db33253b8b2a5cb1b8d63c28a758c",
+      "date": "20 Dec 2026 19:47",
+      "uts": 1797796057
+    },
+    {
+      "name": "lettering",
+      "artist": "xaviersobased",
+      "album": "and when",
+      "url": "https://sonosphere.fm/music/xaviersobased/_/lettering",
+      "image": "https://sonosphere.fm/api/image/0e61cccd6cc7bd63c1d561792a9b7b79",
+      "date": "20 Dec 2026 19:45",
+      "uts": 1797795956
+    },
     {
       "name": "anything could happen (yours truly)",
       "artist": "Gunk",
@@ -1353,114 +1461,6 @@
       "image": "https://sonosphere.fm/api/image/8a1db33253b8b2a5cb1b8d63c28a758c",
       "date": "17 Dec 2026 22:12",
       "uts": 1797545548
-    },
-    {
-      "name": "racket",
-      "artist": "Pitfall",
-      "album": "racket",
-      "url": "https://sonosphere.fm/music/Pitfall/_/racket",
-      "image": "https://sonosphere.fm/api/image/2dba357b9c44601d3a5f7480ee708790",
-      "date": "17 Dec 2026 22:10",
-      "uts": 1797545435
-    },
-    {
-      "name": "toothache",
-      "artist": "inci0",
-      "album": "toothache",
-      "url": "https://sonosphere.fm/music/inci0/_/toothache",
-      "image": "https://sonosphere.fm/api/image/c72cbad1959194c5c10e4850602b6ccd",
-      "date": "17 Dec 2026 22:08",
-      "uts": 1797545318
-    },
-    {
-      "name": "Ruthless Fun",
-      "artist": "Yuke",
-      "album": "Cheetah World 3",
-      "url": "https://sonosphere.fm/music/Yuke/_/Ruthless+Fun",
-      "image": "https://sonosphere.fm/api/image/6fd26ea58541070a1d76bd7996430a62",
-      "date": "17 Dec 2026 22:05",
-      "uts": 1797545153
-    },
-    {
-      "name": "CDOT ZEPHO",
-      "artist": "Zephrxd",
-      "album": "CDOT ZEPHO",
-      "url": "https://sonosphere.fm/music/Zephrxd/_/CDOT+ZEPHO",
-      "image": "https://sonosphere.fm/api/image/103ecab549ddca08482d77914fca61bd",
-      "date": "17 Dec 2026 22:04",
-      "uts": 1797545046
-    },
-    {
-      "name": "Miami Guetta",
-      "artist": "heartstopmiami",
-      "album": "S.M.H.",
-      "url": "https://sonosphere.fm/music/heartstopmiami/_/Miami+Guetta",
-      "image": "https://sonosphere.fm/api/image/8b072b609d5be48546fb7300601ca5ff",
-      "date": "17 Dec 2026 22:02",
-      "uts": 1797544940
-    },
-    {
-      "name": "no time no mercy",
-      "artist": "osquinn",
-      "album": "of the world",
-      "url": "https://sonosphere.fm/music/osquinn/_/no+time+no+mercy",
-      "image": "https://sonosphere.fm/api/image/c71adf43697ceb7fcfbe6432c26a0358",
-      "date": "17 Dec 2026 21:59",
-      "uts": 1797544792
-    },
-    {
-      "name": "Three worlds apart",
-      "artist": "kuru",
-      "album": "Backstage hologram",
-      "url": "https://sonosphere.fm/music/kuru/_/Three+worlds+apart",
-      "image": "https://sonosphere.fm/api/image/fe14b301c4b4b4165cf7a1c1b66b118e",
-      "date": "17 Dec 2026 21:49",
-      "uts": 1797544149
-    },
-    {
-      "name": "Guap Magic — Outro",
-      "artist": "tropes",
-      "album": "Whatevermind",
-      "url": "https://sonosphere.fm/music/tropes/_/Guap+Magic+%E2%80%94+Outro",
-      "image": "https://sonosphere.fm/api/image/622df7552ea4ca0dd8ffe625b3de1e54",
-      "date": "17 Dec 2026 21:46",
-      "uts": 1797543998
-    },
-    {
-      "name": "dissociation of sisters // wipe your tears",
-      "artist": "Lucy Bedroque",
-      "album": "dissociation of sisters // wipe your tears",
-      "url": "https://sonosphere.fm/music/Lucy+Bedroque/_/dissociation+of+sisters+%2F%2F+wipe+your+tears",
-      "image": "https://sonosphere.fm/api/image/2b2ac3133c468d105e61ae1baf946866",
-      "date": "17 Dec 2026 21:42",
-      "uts": 1797543779
-    },
-    {
-      "name": "This could be really embarassing",
-      "artist": "d0llywood1",
-      "album": "This is just a Dream (and soon I will awake)",
-      "url": "https://sonosphere.fm/music/d0llywood1/_/This+could+be+really+embarassing",
-      "image": "https://sonosphere.fm/api/image/2e5b0ea3d09cf087dffe20acd78afbe0",
-      "date": "17 Dec 2026 21:40",
-      "uts": 1797543631
-    },
-    {
-      "name": "Ridin solo",
-      "artist": "tropes",
-      "album": "Ridin solo",
-      "url": "https://sonosphere.fm/music/tropes/_/Ridin+solo",
-      "image": "https://sonosphere.fm/api/image/38d4f0532b9b7861bf439fdce18344c1",
-      "date": "17 Dec 2026 21:36",
-      "uts": 1797543415
-    },
-    {
-      "name": "Yes, You May",
-      "artist": "Lucy Bedroque",
-      "album": "Unmusique",
-      "url": "https://sonosphere.fm/music/Lucy+Bedroque/_/Yes%2C+You+May",
-      "image": "https://sonosphere.fm/api/image/decc04465077ee5fa3e323532a5137b3",
-      "date": "17 Dec 2026 21:35",
-      "uts": 1797543301
     }
   ]
 }
