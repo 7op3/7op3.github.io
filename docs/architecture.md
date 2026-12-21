@@ -225,7 +225,7 @@ flowchart LR
 
 Cloudflare Pages project `sevens` runs `npx @11ty/eleventy` and publishes `_site/`. A push to `main` updates `seven.oops.wtf`. A push to any other branch gets its own preview address. The scheduled data jobs push to `main`, so they update the live site too.
 
-The Pages function goes live with the site because it lives in `functions/`. The Worker in `src/index.js` doesn't. Deploy it by hand with `npm run worker:deploy`, which runs `wrangler deploy`.
+The Pages function goes live with the site because it lives in `functions/`. The Worker in `src/index.js` doesn't. `.github/workflows/deploy-worker.yml` runs the tests and deploys it when a push to `main` changes `src/`, `wrangler.toml`, `package.json`, `package-lock.json` or `.nvmrc`. You can also deploy it by hand with `npm run worker:deploy`, which runs `wrangler deploy`, or from the Actions tab. The workflow needs the `CLOUDFLARE_API_TOKEN` repository secret, a Cloudflare API token with Workers Scripts:Edit permission.
 
 ## Running and checking it locally
 

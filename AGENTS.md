@@ -30,7 +30,7 @@ npm test             # run the tests in test/
 npm run clean        # delete _site/
 npm run lint         # run the pre-commit hooks on every file
 npm run worker:dev   # run the Worker in src/index.js locally
-npm run worker:deploy # deploy the Worker; Pages builds don't deploy it
+npm run worker:deploy # deploy the Worker by hand; Pages builds don't deploy it
 ```
 
 ## Project structure
@@ -76,6 +76,9 @@ npm run worker:deploy # deploy the Worker; Pages builds don't deploy it
   six hours.
 - `.github/workflows/ci.yml` runs tests, the build and pre-commit on pull
   requests and pushes to `main`.
+- `.github/workflows/deploy-worker.yml` runs the tests and deploys the Worker
+  when a push to `main` changes Worker files or dependencies. It reads the
+  `CLOUDFLARE_API_TOKEN` Actions secret.
 
 ## Deploy
 
@@ -88,9 +91,14 @@ Cloudflare Pages project `sevens` deploys the site.
 - The custom domain `seven.oops.wtf` points at the Pages project.
 - The AniList and Sonosphere jobs push to `main` every six hours, so each push
   also deploys the live site.
+- A push to `main` that changes `src/`, `wrangler.toml`, `package.json`,
+  `package-lock.json` or `.nvmrc` deploys the Worker through
+  `.github/workflows/deploy-worker.yml`. It needs the `CLOUDFLARE_API_TOKEN`
+  repository secret, a Cloudflare API token with Workers Scripts:Edit
+  permission. The workflow can also be run by hand from the Actions tab.
 
-GitHub Actions runs the AniList and Sonosphere data refreshes and the CI
-checks. It doesn't deploy the site.
+GitHub Actions runs the AniList and Sonosphere data refreshes, the CI checks
+and the Worker deploy. It doesn't deploy the site.
 
 ## Key features
 

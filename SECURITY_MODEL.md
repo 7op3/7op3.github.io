@@ -32,8 +32,10 @@ The site has four:
    Discord's image server. Discord and Lanyard control the status data. The
    script writes it into the page as plain text, and it shows "Status
    unavailable" when a request fails.
-4. **GitHub repo and Actions.** The workflows have `contents: write`
-   permission and push to `main`. A push to `main` is a production deploy.
+4. **GitHub repo and Actions.** The data workflows have `contents: write`
+   permission and push to `main`. A push to `main` is a production deploy. The
+   Worker deploy workflow has `contents: read` and uses the
+   `CLOUDFLARE_API_TOKEN` secret to deploy `src/index.js`.
 
 ## Components
 
@@ -86,6 +88,9 @@ The site has four:
   through the public Worker, but the Worker limits requests per IP address.
 - Write access to the GitHub repo, and the `GITHUB_TOKEN` with
   `contents: write`. A push to `main` deploys the site.
+- `CLOUDFLARE_API_TOKEN`, the GitHub Actions secret used to deploy the Worker.
+  It can edit Workers scripts, so a leak would let someone change the public
+  Worker or other Workers in the account.
 - No personal data beyond what is already public on Sonosphere and AniList,
   and the Discord status Amelia chose to share through Lanyard.
 - **(user)** All of the above matter equally: site integrity, the
