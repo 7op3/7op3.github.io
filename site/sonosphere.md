@@ -83,5 +83,6 @@ permalink: /sonosphere/
   <p>Listening history is unavailable. You can still visit <a href="https://sonosphere.fm/user/ame">my Sonosphere profile</a>.</p>
   {% endunless %}
 </div>
-{% if sonosphere.fetchedAt %}<p class="sync-note">Last synced <time datetime="{{ sonosphere.fetchedAt | escape }}">{{ sonosphere.fetchedAt | date: "%Y-%m-%d %H:%M", "UTC" }} UTC</time> · Lists are snapshots, refreshed every six hours</p>{% endif %}
+{% if sonosphere.fetchedAt %}<p class="sync-note">Last updated <time datetime="{{ sonosphere.fetchedAt | escape }}">{{ sonosphere.fetchedAt | date: "%Y-%m-%d %H:%M", "UTC" }} UTC</time> · Lists are snapshots, checked every six hours</p>{% endif %}
+<script src="/assets/sonosphere.js" defer></script>
 <script src="/assets/pagination.js" defer></script>

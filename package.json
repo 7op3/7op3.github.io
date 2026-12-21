@@ -7,10 +7,13 @@
     "dev": "npx @11ty/eleventy --serve",
     "build": "npx @11ty/eleventy",
     "test": "node --test",
-    "clean": "rm -rf _site",
+    "clean": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\"",
     "lint": "pre-commit run --all-files",
     "worker:dev": "npx wrangler dev",
     "worker:deploy": "npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

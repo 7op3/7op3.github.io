@@ -12,11 +12,18 @@ test('includes every status for both media and keeps filtered sections separate'
   assert.equal(result.sections.length, 12);
   assert.equal(result.animeCount, 6);
   assert.equal(result.mangaCount, 6);
+  assert.equal(result.shelfAnimeCount, 5);
+  assert.equal(result.shelfMangaCount, 5);
   assert.equal(result.completedCount, 2);
   assert.equal(result.watching.length, 1);
   assert.equal(result.reading.length, 1);
   assert.equal(new Set(result.sections.map(section => section.id)).size, 12);
   assert.ok(result.sections.every(section => ['anime', 'manga'].includes(section.kind)));
+  assert.deepEqual(
+    result.sections.slice(-2).map(section => [section.kind, section.status, section.planned]),
+    [['anime', 'PLANNING', true], ['manga', 'PLANNING', true]],
+  );
+  assert.ok(result.sections.slice(0, -2).every(section => section.planned === false));
 });
 test('custom lists do not duplicate an entry or inflate stats', () => {
   const current = entry(10, 'CURRENT');
@@ -27,8 +34,11 @@ test('custom lists do not duplicate an entry or inflate stats', () => {
 });
 test('missing data is an empty library, not a broken build', () => {
   for (const input of [null, {}, { data: {} }]) {
-    assert.equal(library(input).sections.length, 0);
-    assert.equal(library(input).completedCount, 0);
+    const result = library(input);
+    assert.equal(result.sections.length, 0);
+    assert.equal(result.completedCount, 0);
+    assert.equal(result.shelfAnimeCount, 0);
+    assert.equal(result.shelfMangaCount, 0);
   }
 });
 test('home shelf combines current anime and manga with their correct destinations', () => {

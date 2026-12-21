@@ -17,13 +17,15 @@
 
   var button = document.getElementById('theme-toggle');
   var label = document.getElementById('theme-label');
+  var themeColor = document.querySelector('meta[name="theme-color"]');
   var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   var explicitChoice = false;
   try { explicitChoice = /^(light|dark)$/.test(localStorage.getItem('theme')); } catch (error) {}
 
   function render() {
     var dark = document.documentElement.dataset.theme === 'dark';
-    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    if (themeColor) themeColor.setAttribute('content', dark ? '#1a1b26' : '#e1e2e7');
     label.textContent = dark ? 'Light' : 'Dark';
     document.querySelectorAll('link[data-theme-icon]').forEach(function (icon) {
       icon.media = icon.dataset.themeIcon === (dark ? 'dark' : 'light') ? 'all' : 'not all';

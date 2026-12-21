@@ -75,7 +75,7 @@ button,a,input {
 button {
   cursor:pointer;
 }
-button:focus-visible,a:focus-visible,input:focus-visible {
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible {
   outline:2px solid var(--cyan);
   outline-offset:5px;
 }
@@ -932,6 +932,33 @@ a.subtle-button:hover {
 }
 .library-section>.tile-top {
   margin-bottom:25px;
+}
+.library-section>summary.tile-top {
+  cursor:pointer;
+  list-style:none;
+  margin-bottom:0;
+}
+.library-section>summary.tile-top::-webkit-details-marker {
+  display:none;
+}
+.library-section[open]>summary.tile-top {
+  margin-bottom:25px;
+}
+.library-section>summary.tile-top:hover h2,.library-section>summary.tile-top:hover .planned-hint {
+  color:var(--cyan);
+}
+.library-section>summary.tile-top:focus-visible {
+  outline-offset:-6px;
+  border-radius:14px;
+}
+.planned-hint .when-open {
+  display:none;
+}
+.library-section[open] .planned-hint .when-open {
+  display:inline;
+}
+.library-section[open] .planned-hint .when-closed {
+  display:none;
 }
 .section-count {
   font:11px var(--mono);

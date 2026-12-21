@@ -31,7 +31,7 @@ async function listeningPage(fetch, art = null, fallback = null) {
   vm.runInNewContext(script, {
     document: { hidden: false, querySelectorAll: () => [widget], addEventListener() {} },
     location: { hostname: 'preview.pages.dev', port: '' },
-    URL, fetch, clearTimeout() {},
+    URL, AbortController, fetch, clearTimeout() {},
     setTimeout(callback, delay) { scheduled.push({ callback, delay }); },
   });
   await setImmediate();
@@ -63,6 +63,18 @@ test('a failed live request preserves the snapshot metadata and schedules a retr
   assert.equal(page.fields.album.textContent, 'Snapshot album');
   assert.equal(page.fields.status.textContent, 'LAST SYNCED');
   assert.equal(page.scheduled.at(-1).delay, 15000);
+});
+
+test('a hanging live request is aborted after eight seconds', async () => {
+  let aborted = false;
+  const page = await listeningPage((url, options) => {
+    options.signal.addEventListener('abort', () => { aborted = true; });
+    return new Promise(() => {});
+  });
+  const timer = page.scheduled.find(item => item.delay === 8000);
+  assert.ok(timer, 'expected an eight second abort timer');
+  timer.callback();
+  assert.equal(aborted, true);
 });
 
 test('loaded artwork recovers when the API restores the same URL after missing art', async () => {

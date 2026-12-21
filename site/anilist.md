@@ -26,12 +26,24 @@ permalink: /anilist/
 </div>
 <div class="library">
   {% for section in library.sections %}
+  {% if section.planned %}
+  <details class="tile library-section planned-section" data-kind="{{ section.kind }}" data-size="{% if section.entries.size == 1 %}single{% elsif section.entries.size < 4 %}few{% else %}many{% endif %}">
+    <summary class="tile-top planned-toggle">
+      <h2 id="section-{{ section.id }}">{{ section.title | escape }} <span class="section-count">{{ section.entries.size }}</span></h2>
+      <span class="eyebrow planned-hint"><span class="when-closed">SHOW</span><span class="when-open">HIDE</span></span>
+    </summary>
+    <div class="media-grid">
+      {% for entry in section.entries %}{% include "anilist-item.liquid", media: entry.media, entry: entry, kind: section.kind %}{% endfor %}
+    </div>
+  </details>
+  {% else %}
   <section class="tile library-section" data-kind="{{ section.kind }}" data-size="{% if section.entries.size == 1 %}single{% elsif section.entries.size < 4 %}few{% else %}many{% endif %}" aria-labelledby="section-{{ section.id }}">
     <div class="tile-top"><h2 id="section-{{ section.id }}">{{ section.title | escape }} <span class="section-count">{{ section.entries.size }}</span></h2><span class="eyebrow">{{ section.kind | upcase }}</span></div>
     <div class="media-grid">
       {% for entry in section.entries %}{% include "anilist-item.liquid", media: entry.media, entry: entry, kind: section.kind %}{% endfor %}
     </div>
   </section>
+  {% endif %}
   {% else %}<p>AniList data is unavailable. You can still visit <a href="https://anilist.co/user/warps">my profile</a>.</p>{% endfor %}
 </div>
 <p class="empty-message" role="status" hidden>No titles found. Try another search or media type.</p>

@@ -66,7 +66,9 @@
   function fetchTrack() {
     if (loading || document.hidden) return;
     loading = true;
-    fetch(endpoint, { cache: 'no-store', credentials: 'omit' })
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 8000);
+    fetch(endpoint, { cache: 'no-store', credentials: 'omit', signal: controller.signal })
       .then(function (response) {
         if (!response.ok) throw new Error('Listening data unavailable');
         return response.json();
@@ -81,7 +83,7 @@
         widgets.forEach(function (widget) { text(widget, 'status', 'LAST SYNCED'); });
         schedule(retries++ < 3 ? 15000 : 120000);
       })
-      .finally(function () { loading = false; });
+      .finally(function () { clearTimeout(timeout); loading = false; });
   }
   document.addEventListener('visibilitychange', function () {
     clearTimeout(timer);

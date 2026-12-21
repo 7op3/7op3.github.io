@@ -18,7 +18,7 @@ The site has four:
    jobs commit `site/_data/sonosphere.json` and `site/_data/anilist.json` to
    `main`, and that push deploys the live site. Sonosphere and AniList control
    the text in those files: track, artist and album names, links, image links,
-   and AniList titles, descriptions and cover links. Anyone who can edit that
+   and AniList titles and cover links. Anyone who can edit that
    metadata also controls part of it, for example by scrobbling a track with
    a crafted name or editing an AniList entry.
 2. **Browser, Pages function and Sonosphere proxy Worker.** The visitor's
@@ -40,9 +40,11 @@ The site has four:
 - **Site templates:** `site/*.md`, `site/feed.liquid`, `site/_layouts/`,
   `site/_includes/`, `eleventy.config.mjs`
 - **Browser scripts:** `site/assets/discord.js`, `site/assets/pagination.js`,
-  `site/assets/site.js`, `site/assets/sonosphere.js`, and the inline script in
-  `site/_includes/head.liquid` that applies the saved theme before the page
+  `site/assets/site.js`, `site/assets/sonosphere.js`, and
+  `site/assets/theme-init.js`, which applies the saved theme before the page
   draws
+- **Response headers:** `site/_headers`, copied to `_site/_headers` for
+  Cloudflare Pages
 - **Sonosphere relay:** `functions/api/sonosphere.js`, `site/_routes.json`
 - **Sonosphere proxy Worker:** `src/index.js`, `wrangler.toml`
 - **Data workflows:** `.github/workflows/update-anilist.yml`,
@@ -99,17 +101,22 @@ The site has four:
   data that Lanyard returns.
 - Someone who abuses the public Worker to use up its quota or to use it as a
   proxy.
-- The supply chain: npm dev dependencies, GitHub Actions pinned by tag
-  (`actions/checkout@v7.0.1`, `actions/github-script@v9`), and pre-commit
-  hooks.
+- The supply chain: npm dev dependencies, GitHub Actions pinned by full commit
+  SHA (`actions/checkout`, `actions/github-script`, `actions/setup-node`,
+  `actions/setup-python`), and pre-commit hooks.
 
 ## Existing controls
 
-- A content security policy in a meta tag in `site/_includes/head.liquid`.
-  `connect-src` allows the site's own Pages functions, the Worker, the AniList
-  GraphQL API and `https://api.lanyard.rest`. `img-src` allows any `https:`
-  image, which covers cover art and avatars. `script-src` still allows
-  `'unsafe-inline'`, so the policy doesn't block an injected inline script.
+- A content security policy sent as a real response header from
+  `site/_headers` on Cloudflare Pages, so it also covers the stylesheet and
+  scripts in `<head>`. `script-src 'self'` allows no inline scripts (the theme
+  bootstrap is an external file); `connect-src` allows the site's own Pages
+  functions, the Worker and `https://api.lanyard.rest`; `img-src` lists only
+  the hosts cover art and avatars come from (`sonosphere.fm`, `s4.anilist.co`,
+  `cdn.discordapp.com`) plus `data:`. `style-src` still allows inline style
+  attributes, which the play-bar bars use. The same file sends HSTS,
+  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and
+  `X-Frame-Options`.
 - Liquid `escape` on most text output. `sonosphere.js` and `discord.js` write
   to the page with `textContent` and other DOM calls, never `innerHTML`.
 - `discord.js` calls one fixed Lanyard address built from the numeric
@@ -121,10 +128,16 @@ The site has four:
 - The Pages function calls one fixed upstream address and accepts only GET.
   It doesn't forward query strings, cookies or visitor headers. Cloudflare
   keeps each successful answer for 30 seconds and serves it to every visitor
-  in that window.
+  in that window; failures are not kept.
+- The data workflows merge new Sonosphere answers with the previous snapshot
+  per section, so one failed request keeps the old section instead of wiping
+  it. They only commit when the content actually changed, keeping the build
+  history tied to real data changes.
 - The Worker accepts only GET and OPTIONS, always asks for the same user,
-  returns generic error messages, limits requests per IP address and keeps
-  each answer for 30 seconds.
+  returns generic error messages and gives up on upstream requests after
+  eight seconds. It limits requests per IP address and keeps each good answer
+  for 30 seconds. A failed upstream request is a `503` with `no-store`, so an
+  outage is never cached or mistaken for an empty answer.
 
 ## Out of scope / accepted risk
 

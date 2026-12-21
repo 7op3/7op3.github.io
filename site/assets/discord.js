@@ -60,9 +60,8 @@ export function renderPresence(card, presence) {
     if (node.textContent !== value) node.textContent = value;
     if (field === 'detail') node.hidden = !value;
   }
-  if (!presence) return;
   const avatar = card.querySelector('[data-discord-avatar]');
-  if (!presence.avatar) {
+  if (!presence || !presence.avatar) {
     avatar.hidden = true;
     avatar.removeAttribute('src');
   } else if (avatar.getAttribute('src') !== presence.avatar) {
@@ -94,7 +93,7 @@ function startPresence(card) {
   refresh();
   setInterval(refresh, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  window.addEventListener('pageshow', refresh);
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
 }
 
 if (typeof document !== 'undefined') {

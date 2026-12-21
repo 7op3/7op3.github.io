@@ -2,13 +2,16 @@ const CACHE_TTL = 30;
 const USERNAME = 'ame';
 const httpsUrl = (value) => (value || '').replace(/^http:\/\/sonosphere\.fm/, 'https://sonosphere.fm');
 
-const respond = (data, jsonHeaders, ctx, cache, cacheKey) => {
+const respond = (data, jsonHeaders, ctx, cache, cacheKey, { status = 200, cacheable = true } = {}) => {
   const body = JSON.stringify(data);
-  ctx.waitUntil(cache.put(cacheKey, new Response(body, {
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${CACHE_TTL}` }
-  })));
+  if (cacheable) {
+    ctx.waitUntil(cache.put(cacheKey, new Response(body, {
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${CACHE_TTL}` }
+    })));
+  }
   return new Response(body, {
-    headers: { ...jsonHeaders, 'Cache-Control': `public, max-age=${CACHE_TTL}` }
+    status,
+    headers: { ...jsonHeaders, 'Cache-Control': cacheable ? `public, max-age=${CACHE_TTL}` : 'no-store' }
   });
 };
 
@@ -78,7 +81,8 @@ export default {
       const response = await fetch(`https://sonosphere.fm/2.0/?${params}`, {
         headers: {
           'User-Agent': '7op3-personal-site/1.0'
-        }
+        },
+        signal: AbortSignal.timeout(8000)
       });
 
       if (!response.ok) throw new Error(`Sonosphere returned ${response.status}`);
@@ -116,7 +120,12 @@ export default {
       return respond(data, jsonHeaders, ctx, cache, cacheKey);
     } catch (error) {
       console.error('Sonosphere proxy error:', error);
-      return respond({ available: false }, jsonHeaders, ctx, cache, cacheKey);
+      // Upstream failures are transient: report them as such and never cache
+      // them, so a short outage isn't served as a valid "nothing playing".
+      return respond({ available: false }, jsonHeaders, ctx, cache, cacheKey, {
+        status: 503,
+        cacheable: false
+      });
     }
   }
 }

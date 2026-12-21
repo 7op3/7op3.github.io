@@ -2,7 +2,6 @@
 layout: null
 permalink: /feed.xml
 ---
-
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ site.title | xml_escape }}</title>
@@ -10,7 +9,8 @@ permalink: /feed.xml
   <link href="{{ site.url }}/" rel="alternate"/>
   <link href="{{ site.url }}/feed.xml" rel="self"/>
   <id>{{ site.url }}/</id>
-  <updated>{{ build.time | date_to_xmlschema }}</updated>
+  {%- assign latest_post = collections.posts | first %}
+  <updated>{% if latest_post %}{{ latest_post.date | date_to_xmlschema }}{% else %}{{ feed.updated }}{% endif %}</updated>
   {%- assign feed_author = site.author %}
   <author>
     <name>{{ feed_author | xml_escape }}</name>

@@ -71,7 +71,7 @@ flowchart TD
 - It records the time of the build.
 - It sets up an empty list of blog posts for the feed.
 - It adds the helpers the templates use.
-- It copies `site/assets`, `_redirects` and `site/_routes.json` into `_site/` unchanged.
+- It copies `site/assets`, `_redirects`, `site/_routes.json` and `site/_headers` into `_site/` unchanged.
 
 The Pages function in `functions/` isn't part of the Eleventy build. It stays at the top of the repo, and Cloudflare Pages runs it next to the built site. `_routes.json` tells Cloudflare to run the function for `/api/sonosphere` only.
 
@@ -89,9 +89,10 @@ flowchart LR
 
 - `.github/workflows/update-anilist.yml` asks the AniList API for the lists of user `warps` and saves the answer to `site/_data/anilist.json`.
 - `.github/workflows/update-sonosphere.yml` asks Sonosphere's public API for the listening history of user `ame`, tidies it into one shape, and saves it to `site/_data/sonosphere.json`. The `SONOSPHERE_USERNAME` setting changes the user.
-- If some Sonosphere requests fail, the job saves what it got. If every request fails, it keeps the old file.
+- If some Sonosphere requests fail, the job keeps that section from the previous snapshot and only replaces the sections that succeeded. If every request fails, it keeps the old file.
+- `lib/sonosphere-data.js` does the merge and compares the result with the old snapshot, ignoring `fetchedAt`. The job writes and commits only when the content actually changed, so scheduled runs with identical data don't trigger a build.
 - During the build, `lib/anilist.js` groups the AniList entries by status and removes duplicates.
-- Both jobs push to `main`, so each refresh also updates the live site.
+- Both jobs push to `main` when their data changed, so each real change also updates the live site.
 
 ## The live "latest scrobble" tiles
 
@@ -129,16 +130,17 @@ On the live site, `site/assets/sonosphere.js` asks the site's own `/api/sonosphe
 - It passes on nothing from the visitor, not even the query string or cookies.
 - It passes the Worker's status code and `Retry-After` header back to the browser unchanged.
 - If the Worker can't be reached, it answers with status 503, which tells the browser to try again later.
-- Cloudflare keeps each good answer for 30 seconds.
+- Cloudflare keeps each good answer for 30 seconds. Failures are never kept.
 
 `src/index.js` is the `lastfm-proxy` Worker, deployed separately from the site:
 
 - It accepts only GET and OPTIONS requests.
 - It limits how often each IP address can call it.
-- It keeps its own copy of each answer for 30 seconds.
-- It asks Sonosphere's `user.getrecenttracks` for one track and returns it in the site's own format.
+- It keeps its own copy of each good answer for 30 seconds.
+- It asks Sonosphere's `user.getrecenttracks` for one track, with an eight-second timeout, and returns it in the site's own format.
+- If Sonosphere fails, it answers with status 503 and caches nothing, so a short outage doesn't look like "nothing playing".
 
-`site/assets/sonosphere.js` asks again every 30 seconds while a track is playing and every 120 seconds when nothing is playing. If a request fails, the tiles keep showing the saved data, and the script tries again after 15 seconds, up to three times.
+`site/assets/sonosphere.js` is loaded only on pages with listening tiles (Home, Now and Sonosphere). It asks again every 30 seconds while a track is playing and every 120 seconds when nothing is playing, and gives up on a request after eight seconds. If a request fails, the tiles keep showing the saved data, and the script tries again after 15 seconds, up to three times.
 
 ## The Discord status card
 
@@ -180,23 +182,29 @@ flowchart LR
 | Path | What it does |
 | --- | --- |
 | `site/index.md` | The Home page: a grid of tiles with an intro, the latest scrobble, current anime and manga, the Now update, socials, listening totals and the Discord card. |
-| `site/anilist.md` | Amelia's anime and manga, grouped by status, with search, filters and "show more" buttons. |
+| `site/anilist.md` | Amelia's anime and manga, grouped by status, with search and media filters. Planned titles are collapsed until opened. |
 | `site/sonosphere.md` | The listening page: totals, the latest scrobble, top artists, albums and tracks, and recent plays. |
 | `site/now.md` | The monthly update. `lib/now.js` turns each heading into its own tile. |
 | `site/projects.md`, `site/recs.md`, `site/socials.md`, `site/contact.md` | The other content pages. |
 | `site/404.md` | The not-found page at `/404.html`. |
-| `site/feed.liquid` | The Atom feed at `/feed.xml`. It has no posts yet. |
+| `site/feed.liquid` | The Atom feed at `/feed.xml`. It has no posts yet, so the feed has a fixed `<updated>` date and the RSS links stay hidden until the first post. |
+| `site/sitemap.liquid` | The sitemap at `/sitemap.xml`. |
+| `site/robots.liquid` | The robots file at `/robots.txt`, pointing at the sitemap. |
+| `site/_headers` | Cloudflare Pages response headers: content security policy, HSTS, and the other security headers. |
 | `site/_layouts/base.liquid` | The frame around every page: the head, the skip link, the header, the main content and the footer. |
 | `site/_includes/header.liquid` | The links bar at the top, with four links written in by hand. |
-| `site/_includes/footer.liquid` | The footer, with the light/dark switch, the links from `navigation.json` and the RSS link. |
+| `site/_includes/footer.liquid` | The footer, with the light/dark switch, the links from `navigation.json` and the RSS link (once there are posts). |
 | `site/_includes/discord-presence.liquid` | The Discord card and what it shows without JavaScript. |
 | `site/assets/main.css` | All styling, including the Tokyo Night dark and light color themes. |
+| `site/assets/theme-init.js` | Applies the saved or system theme to the page before it draws. |
 | `site/assets/site.js` | The light/dark switch, the switch to the system theme when no choice is saved, and a fallback for cover images that fail to load. |
 | `site/assets/discord.js` | Asks Lanyard for Amelia's Discord status and updates the card. |
 | `site/assets/sonosphere.js` | Asks for the latest track and updates the tiles. |
 | `site/assets/pagination.js` | The search box, filter buttons, category buttons and "show more" buttons. |
-| `lib/anilist.js` | Groups, deduplicates and counts the AniList entries during the build. |
+| `lib/anilist.js` | Groups, deduplicates and counts the AniList entries during the build, marking planned sections so they render collapsed. |
 | `lib/now.js` | Splits the Now page into sections during the build. |
+| `lib/sonosphere-data.js` | Merges Sonosphere API answers with the previous snapshot and detects real changes. |
+| `scripts/update-sonosphere.mjs` | Fetches Sonosphere data for the scheduled job and writes the snapshot when it changed. |
 
 ## Navigation and editing content
 

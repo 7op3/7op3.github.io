@@ -30,7 +30,7 @@ permalink: /
     <div class="cover-fan" aria-hidden="true">
       {% for entry in library.current limit: 3 %}{% if entry.media.coverImage.large %}<img data-optional-art src="{{ entry.media.coverImage.large | escape }}" alt="" width="82" height="116">{% endif %}{% endfor %}
     </div>
-    <h2>On my shelf.</h2><p>{{ library.animeCount }} anime <span>·</span> {{ library.mangaCount }} manga</p>
+    <h2>On my shelf.</h2><p>{{ library.shelfAnimeCount }} anime <span>·</span> {{ library.shelfMangaCount }} manga</p>
   </a>
   <a class="tile now-tile" href="/now/">
     <div class="tile-top"><span class="eyebrow">THE NOW PAGE</span><span class="arrow" aria-hidden="true">↗</span></div>
@@ -47,8 +47,7 @@ permalink: /
   </section>
   <section class="tile elsewhere" aria-labelledby="elsewhere-heading">
     <div class="tile-top"><h2 id="elsewhere-heading">Elsewhere</h2><span class="little-star" aria-hidden="true">✳</span></div>
-    {% assign social_names = "YouTube,Twitter / X,GitHub,AniList,Sonosphere" | split: "," %}
-    {% for name in social_names %}{% assign social = site.socials | first_where: "name", name %}
+    {% for social in site.socials %}
     <a class="social-row" href="{{ social.url | escape }}"><span class="social-icon" aria-hidden="true">{% include "social-icon.liquid", service: social.name %}</span><span>{{ social.name | escape }}<small>{{ social.handle | escape }}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
     {% endfor %}
   </section>
@@ -67,3 +66,4 @@ permalink: /
   </section>
 </div>
 <script type="module" src="/assets/discord.js"></script>
+<script src="/assets/sonosphere.js" defer></script>

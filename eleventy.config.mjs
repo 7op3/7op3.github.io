@@ -31,11 +31,22 @@ export default function (eleventyConfig) {
     year: now.getFullYear(),
   });
 
+  // Stable <updated> for the empty Atom feed. While the feed has no posts it
+  // should not claim to change on every deploy. Update when the feed changes.
+  eleventyConfig.addGlobalData("feed", {
+    updated: "2026-12-21T00:00:00Z",
+  });
+
   // No posts yet — feed renders empty until the first post lands
   eleventyConfig.addCollection("posts", () => []);
 
-  // Static assets (CSS, JS, favicons)
-  eleventyConfig.addPassthroughCopy({ "site/assets": "assets", "_redirects": "_redirects", "site/_routes.json": "_routes.json" });
+  // Static assets (CSS, JS, favicons) and Cloudflare Pages files
+  eleventyConfig.addPassthroughCopy({
+    "site/assets": "assets",
+    "site/_headers": "_headers",
+    "_redirects": "_redirects",
+    "site/_routes.json": "_routes.json",
+  });
 
   // Jekyll filter shims for Liquid
   eleventyConfig.addFilter("relativeUrl", (path) => {

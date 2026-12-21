@@ -8,7 +8,7 @@ is no Ruby and no CSS build step.
 
 ### Prerequisites
 
-- Node.js, for Eleventy and the Cloudflare Worker
+- Node.js 20 or newer (`.nvmrc` pins 22), for Eleventy and the Cloudflare Worker
 - pre-commit, optional, for the lint checks
 
 ### Installation
@@ -39,7 +39,10 @@ npm run worker:deploy # deploy the Worker; Pages builds don't deploy it
   - `index.md`, `socials.md`, `recs.md`, `projects.md`, `contact.md`,
     `anilist.md`, `sonosphere.md` and `now.md` are the content pages.
   - `404.md` is the not-found page. `feed.liquid` is the Atom feed at
-    `/feed.xml`.
+    `/feed.xml`. `sitemap.liquid` and `robots.liquid` build `/sitemap.xml` and
+    `/robots.txt`.
+  - `_headers` holds the Cloudflare Pages response headers, including the
+    content security policy. Eleventy copies it to `_site/_headers`.
   - `_layouts/` holds the page frames: `base.liquid` wraps every page, and
     `home.liquid`, `page.liquid` and `now.liquid` sit inside it.
   - `_includes/` holds shared pieces: the head, the top links bar, the footer,
@@ -48,10 +51,11 @@ npm run worker:deploy # deploy the Worker; Pages builds don't deploy it
     AniList and Sonosphere data. GitHub Actions rewrites them.
   - `_data/navigation.json` is the footer's "More pages" list.
   - `assets/` holds `main.css`, the only stylesheet, and the browser scripts:
-    `site.js` for the light/dark switch, `sonosphere.js` for the live latest
-    track, `discord.js` for the Discord card, and `pagination.js` for search
-    and "show more" on the `/sonosphere/` and `/anilist/` lists. It also holds
-    the fonts and favicons.
+    `theme-init.js` for the pre-paint theme attribute, `site.js` for the
+    light/dark switch, `sonosphere.js` for the live latest track (loaded only
+    on pages with listening tiles), `discord.js` for the Discord card, and
+    `pagination.js` for search and "show more" on the `/sonosphere/` and
+    `/anilist/` lists. It also holds the fonts and favicons.
 - `eleventy.config.mjs` sets the site-wide values and adds the template
   helpers. `relativeUrl` and `jsonify` fill in for Jekyll filters, and
   `first_where` replaces Jekyll's `where_exp`.
@@ -62,10 +66,16 @@ npm run worker:deploy # deploy the Worker; Pages builds don't deploy it
 - `lib/anilist.js` groups the AniList entries by status and removes
   duplicates for the templates.
 - `lib/now.js` splits the rendered Now page into one section per heading.
+- `lib/sonosphere-data.js` merges Sonosphere API answers into the snapshot and
+  decides whether anything actually changed.
+- `scripts/update-sonosphere.mjs` is the fetch-and-write script run by the
+  Sonosphere workflow.
 - `.github/workflows/update-anilist.yml` refreshes the AniList data every six
   hours.
 - `.github/workflows/update-sonosphere.yml` refreshes the Sonosphere data every
   six hours.
+- `.github/workflows/ci.yml` runs tests, the build and pre-commit on pull
+  requests and pushes to `main`.
 
 ## Deploy
 
@@ -79,20 +89,22 @@ Cloudflare Pages project `sevens` deploys the site.
 - The AniList and Sonosphere jobs push to `main` every six hours, so each push
   also deploys the live site.
 
-GitHub Actions only runs the AniList and Sonosphere data refreshes. It doesn't
-deploy the site.
+GitHub Actions runs the AniList and Sonosphere data refreshes and the CI
+checks. It doesn't deploy the site.
 
 ## Key features
 
 - **Light/dark switch.** CSS custom properties hold both themes. The choice is
   saved in `localStorage`. With no saved choice the site follows the operating
-  system setting. An inline script applies the theme before the page draws, so
+  system setting. `theme-init.js` applies the theme before the page draws, so
   the wrong theme never flashes.
 - **Navigation.** A floating bar at the top of every page has four links, at
   every screen width. Amelia approved this layout. The footer links the other
-  pages, the RSS feed and the light/dark switch.
+  pages, the RSS feed (once there are posts) and the light/dark switch.
 - **AniList page.** It is built from the saved data, and the browser adds
-  search and filters.
+  search and filters. Planned anime and manga render as collapsed sections
+  that open on click (native `<details>`, so they work without JavaScript).
+  The Home "On my shelf" tile counts only non-planned titles.
 - **Latest scrobble tiles.** The page shows the saved latest track. While the
   page is open, `sonosphere.js` replaces it with the live one. If JavaScript is
   off or the request fails, the saved track stays.
@@ -108,8 +120,10 @@ deploy the site.
   `site/now.md`, not from the templates.
 - **Accessibility.** The site has a skip link, visible focus outlines, ARIA
   labels and support for the reduced-motion setting.
-- **Security.** A content security policy meta tag lists the outside addresses
-  the browser may call: the Worker, AniList and Lanyard.
+- **Security.** `site/_headers` sends a content security policy and the other
+  security headers as real response headers on Cloudflare Pages. Scripts are
+  same-origin only; the outside addresses the browser may call are the Worker,
+  Discord avatars and Lanyard.
 
 ## Template notes (Eleventy and Liquid)
 
@@ -144,8 +158,8 @@ deploy the site.
   `{% if %}` without its `{% endif %}`. Check how the if, else and endif tags
   nest.
 - **CSS, scripts or images return 404 locally.** `eleventy.config.mjs` copies
-  `site/assets` with `addPassthroughCopy({ "site/assets": "assets" })`. Don't
-  remove that line.
+  `site/assets` and the Pages files with `addPassthroughCopy`. Don't remove
+  that line.
 - **The latest scrobble tiles don't update.** Check that the Worker is
   deployed, then call the Worker's address directly. Reading public Sonosphere
   data needs no API key.

@@ -1,6 +1,7 @@
+---
 name: Update Sonosphere data
 
-on:
+"on":
   schedule:
     - cron: "30 */6 * * *"
   workflow_dispatch: {}
@@ -17,116 +18,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Fetch Sonosphere data and update site/_data/sonosphere.json
-        uses: actions/github-script@v9
         env:
           SONOSPHERE_USERNAME: ${{ vars.SONOSPHERE_USERNAME }}
-        with:
-          script: |
-            const fs = require('fs');
-            const user = process.env.SONOSPHERE_USERNAME || 'ame';
-
-            const BASE = 'https://sonosphere.fm/2.0/';
-            const https = (url) => (url || '').replace(/^http:\/\/sonosphere\.fm/, 'https://sonosphere.fm');
-
-            async function sono(method, extra = {}) {
-              const params = new URLSearchParams({ method, user, format: 'json', ...extra });
-              const res = await fetch(`${BASE}?${params}`);
-              if (!res.ok) throw new Error(`HTTP ${res.status}`);
-              const json = await res.json();
-              if (json.error) throw new Error(json.message || `error ${json.error}`);
-              return json;
-            }
-
-            const asArray = (x) => (Array.isArray(x) ? x : x ? [x] : []);
-            const toInt = (x) => parseInt(x, 10) || 0;
-            const artistName = (a) => {
-              if (!a) return '';
-              if (typeof a === 'string') return a;
-              return a.name || a['#text'] || '';
-            };
-            const pickImage = (images, size) => {
-              const arr = asArray(images);
-              const found = arr.find((i) => i.size === size && i['#text']) || arr.find((i) => i['#text']);
-              return found ? found['#text'] : '';
-            };
-            const art = (images) => https(pickImage(images, 'large'));
-
-            async function safe(name, fn) {
-              try {
-                return await fn();
-              } catch (err) {
-                console.log(`${name} failed: ${err.message}`);
-                return null;
-              }
-            }
-
-            const info = await safe('user.getinfo', () => sono('user.getinfo'));
-            const topArtists = await safe('user.gettopartists', () => sono('user.gettopartists', { period: 'overall', limit: '50' }));
-            const topAlbums = await safe('user.gettopalbums', () => sono('user.gettopalbums', { period: 'overall', limit: '50' }));
-            const topTracks = await safe('user.gettoptracks', () => sono('user.gettoptracks', { period: 'overall', limit: '50' }));
-            const recent = await safe('user.getrecenttracks', () => sono('user.getrecenttracks', { limit: '50' }));
-
-            if (!info && !topArtists && !topAlbums && !topTracks && !recent) {
-              console.log('All Sonosphere requests failed, keeping existing data');
-              return;
-            }
-
-            const rawArtists = asArray(topArtists && topArtists.topartists && topArtists.topartists.artist);
-            const rawAlbums = asArray(topAlbums && topAlbums.topalbums && topAlbums.topalbums.album);
-            const rawTracks = asArray(topTracks && topTracks.toptracks && topTracks.toptracks.track);
-            const rawRecent = asArray(recent && recent.recenttracks && recent.recenttracks.track);
-
-            const data = {
-              fetchedAt: new Date().toISOString(),
-              user,
-              profileUrl: `https://sonosphere.fm/user/${user}`,
-              stats: info && info.user ? { playcount: toInt(info.user.playcount) } : null,
-              topArtists: rawArtists.map((a) => ({
-                name: a.name || '',
-                plays: toInt(a.playcount),
-                url: https(a.url),
-                image: art(a.image)
-              })),
-              topAlbums: rawAlbums.map((a) => ({
-                name: a.name || '',
-                artist: artistName(a.artist),
-                plays: toInt(a.playcount),
-                url: https(a.url),
-                image: art(a.image)
-              })),
-              topTracks: rawTracks.map((t) => ({
-                name: t.name || '',
-                artist: artistName(t.artist),
-                plays: toInt(t.playcount),
-                url: https(t.url),
-                image: art(t.image)
-              })),
-              recentTracks: rawRecent.map((t) => {
-                const d = t.date || {};
-                return {
-                  name: t.name || '',
-                  artist: artistName(t.artist),
-                  album: (t.album && t.album['#text']) || '',
-                  url: https(t.url) || `https://sonosphere.fm/user/${user}`,
-                  image: art(t.image),
-                  date: d['#text'] || '',
-                  uts: toInt(d.uts),
-                  nowPlaying: t['@attr'] && t['@attr'].nowplaying === 'true'
-                };
-              })
-            };
-
-            fs.writeFileSync('site/_data/sonosphere.json', JSON.stringify(data, null, 2) + '\n');
-            console.log('Sonosphere data updated successfully');
+        run: node scripts/update-sonosphere.mjs
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add site/_data/sonosphere.json
-          git commit -m "Update Sonosphere data" || true
+          if git diff --cached --quiet; then
+            echo "No Sonosphere data changes to commit"
+            exit 0
+          fi
+          git commit -m "Update Sonosphere data"
           git pull --rebase
           git push

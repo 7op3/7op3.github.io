@@ -7,7 +7,7 @@ let selectedKind = 'all';
 function filterLibrary() {
   let total = 0;
   const query = (search?.value || '').toLocaleLowerCase().trim();
-  for (const section of document.querySelectorAll('section[data-kind]')) {
+  for (const section of document.querySelectorAll('.library-section[data-kind]')) {
     let visible = 0;
     for (const card of section.querySelectorAll('.media-card')) {
       const titles = card.dataset.search || card.querySelector('h3').textContent;
@@ -15,6 +15,8 @@ function filterLibrary() {
       if (!card.hidden) visible++;
     }
     section.hidden = !visible || (selectedKind !== 'all' && section.dataset.kind !== selectedKind);
+    // Searching should reveal matching planned titles even while collapsed.
+    if (section.tagName === 'DETAILS' && query && visible > 0) section.open = true;
     if (!section.hidden) total += visible;
   }
   const empty = document.querySelector('.empty-message');

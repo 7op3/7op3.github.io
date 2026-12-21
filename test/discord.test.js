@@ -76,6 +76,8 @@ test('a failed poll clears an old online dot and activity, then live presence re
   assert.equal(card.nodes.status.textContent, 'Status unavailable');
   assert.equal(card.nodes.activity.textContent, 'View my Discord profile');
   assert.equal(card.nodes.detail.hidden, true);
+  assert.equal(card.nodes.avatar.hidden, true);
+  assert.equal(card.nodes.avatar.src, undefined);
   renderPresence(card, model);
   assert.equal(card.nodes.status.textContent, 'Online');
   assert.equal(card.nodes.activity.textContent, 'Playing NIKKE');

@@ -39,8 +39,8 @@ Cloudflare Pages also builds a preview for every push to a branch other than
 - **Home `/`.** The Tokyo Night tile layout is styled, not bare HTML. The tab
   title is `Home · Amelia`.
 - **Navigation.** The top bar has Home, AniList, Sonosphere and Now. The footer
-  has the other pages from `site/_data/navigation.json`, the RSS link and the
-  light/dark switch.
+  has the other pages from `site/_data/navigation.json`, the light/dark switch
+  and, once the feed has posts, the RSS link.
 - **Theme.** The footer switch changes `data-theme` on the page and saves the
   choice to `localStorage`. Before any choice is saved, the site follows the
   operating system setting.
@@ -48,7 +48,9 @@ Cloudflare Pages also builds a preview for every push to a branch other than
   `/recs/`, `/projects/`, `/contact/` and `/404.html` each show their heading.
 - **Media lists.** The AniList and Sonosphere lists come from the saved
   `site/_data/*.json` files. Without JavaScript the full lists show. With
-  JavaScript, `pagination.js` adds filters and "show more" buttons.
+  JavaScript, `pagination.js` adds filters and "show more" buttons. On
+  `/anilist/`, planned sections start collapsed and open when clicked; a
+  search opens a planned section when a title inside matches.
 - **Latest scrobble tiles.** `sonosphere.js` updates them through
   `/api/sonosphere` on Pages. On local ports 4000 and 8080 it calls the Worker
   directly. If the request fails, the saved track should stay on the page.
