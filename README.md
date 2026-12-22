@@ -41,8 +41,9 @@ The short version:
 
 | File or folder | What it holds |
 | --- | --- |
-| `site/*.md` | The text of each page, including the monthly `now.md` update and the `404.md` not-found page. |
-| `site/feed.liquid` | The Atom feed at `/feed.xml`. It has no posts yet. |
+| `site/*.md` | The text of each page, including the `now.md` index and the `404.md` not-found page. |
+| `site/now/*.md` | Monthly Now updates, tagged `now`. The newest shows at `/now/`; older ones stay at `/now/YYYY-MM/`. |
+| `site/feed.liquid` | The Atom feed at `/feed.xml`, built from the monthly Now updates. |
 | `site/_layouts/`, `site/_includes/` | The page frame and the pieces shared between pages. |
 | `site/_data/navigation.json` | The "More pages" list in the footer. |
 | `site/_includes/header.liquid` | The four main links at the top of every page. They are written into this file by hand. |

@@ -9,18 +9,18 @@ permalink: /feed.xml
   <link href="{{ site.url }}/" rel="alternate"/>
   <link href="{{ site.url }}/feed.xml" rel="self"/>
   <id>{{ site.url }}/</id>
-  {%- assign latest_post = collections.posts | first %}
-  <updated>{% if latest_post %}{{ latest_post.date | date_to_xmlschema }}{% else %}{{ feed.updated }}{% endif %}</updated>
+  {%- assign latest_update = collections.now | first %}
+  <updated>{% if latest_update %}{{ latest_update.data.updated | date_to_xmlschema }}{% else %}{{ feed.updated }}{% endif %}</updated>
   {%- assign feed_author = site.author %}
   <author>
     <name>{{ feed_author | xml_escape }}</name>
   </author>
 
-  {%- for post in collections.posts %}
+  {%- for post in collections.now %}
   <entry>
     <title>{{ post.data.title | xml_escape }}</title>
     <link href="{{ site.url }}{{ post.url }}"/>
-    <updated>{{ post.date | date_to_xmlschema }}</updated>
+    <updated>{{ post.data.updated | date_to_xmlschema }}</updated>
     <id>{{ site.url }}{{ post.url }}</id>
     <content type="html">{{ post.content | strip_html | xml_escape }}</content>
   </entry>

@@ -39,7 +39,7 @@ The site has four:
 
 ## Components
 
-- **Site templates:** `site/*.md`, `site/feed.liquid`, `site/_layouts/`,
+- **Site templates:** `site/*.md`, `site/now/*.md`, `site/feed.liquid`, `site/_layouts/`,
   `site/_includes/`, `eleventy.config.mjs`
 - **Browser scripts:** `site/assets/discord.js`, `site/assets/pagination.js`,
   `site/assets/site.js`, `site/assets/sonosphere.js`, and

@@ -11,6 +11,6 @@
     {% for item in navigation %}{% unless item.url == "/" or item.url == "/anilist/" or item.url == "/sonosphere/" or item.url == "/now/" %}
     <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
     {% endunless %}{% endfor %}
-    {% if collections.posts.size > 0 %}<a href="/feed.xml">RSS</a>{% endif %}
+    {% if collections.now.size > 0 %}<a href="/feed.xml">RSS</a>{% endif %}
   </nav>
 </footer>

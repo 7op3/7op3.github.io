@@ -8,7 +8,7 @@ permalink: /
 
 {% assign library = anilist | library %}
 {% assign track = sonosphere.recentTracks | first %}
-{% assign now_update = collections.all | where: "url", "/now/" | first %}
+{% assign latest_now = collections.now | first %}
 <div class="board-label"><span>AMELIA’S LITTLE CORNER</span><span>CODE · ANIME · MANGA · MUSIC</span></div>
 <div class="home-grid">
   <section class="tile intro">
@@ -34,8 +34,8 @@ permalink: /
   </a>
   <a class="tile now-tile" href="/now/">
     <div class="tile-top"><span class="eyebrow">THE NOW PAGE</span><span class="arrow" aria-hidden="true">↗</span></div>
-    <div class="calendar"><span>{{ now_update.data.updated | date: "%B", "UTC" | upcase }}</span><strong>{{ now_update.data.updated | date: "%d", "UTC" }}<span>’{{ now_update.data.updated | date: "%y", "UTC" }}</span></strong></div>
-    <h2>A little update.</h2><p>{{ now_update.data.summary | default: 'What I’m up to this month.' | escape }}</p>
+    <div class="calendar"><span>{{ latest_now.data.updated | date: "%B", "UTC" | upcase }}</span><strong>{{ latest_now.data.updated | date: "%d", "UTC" }}<span>’{{ latest_now.data.updated | date: "%y", "UTC" }}</span></strong></div>
+    <h2>A little update.</h2><p>{{ latest_now.data.summary | default: 'What I’m up to this month.' | escape }}</p>
   </a>
   <section class="tile shelf-tile" aria-labelledby="current-heading">
     <div class="tile-top"><h2 id="current-heading">In progress</h2><a class="text-link" href="/anilist/">My AniList <span class="arrow" aria-hidden="true">↗</span></a></div>

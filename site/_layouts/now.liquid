@@ -1,18 +1,30 @@
 ---
 layout: base.liquid
 ---
-{% assign sections = content | now_sections %}
+{% if is_now_index %}
+{% assign entry = collections.now | first %}
+{% assign entry_updated = entry.data.updated %}
+{% assign entry_content = entry.content %}
+{% else %}
+{% assign entry_updated = updated %}
+{% assign entry_content = content %}
+{% endif %}
+{% assign sections = entry_content | now_sections %}
 {% assign track = sonosphere.recentTracks | first %}
 <header class="page-heading">
   <div><p class="eyebrow">WHAT I’M UP TO</p><h1>Now<span>.</span></h1><p>A small update from my corner of the internet.</p></div>
-  <span class="subtle-button"><span class="status-dot" aria-hidden="true"></span>{{ updated | date: "%B %Y", "UTC" }}</span>
+  {% if is_now_index %}
+  <span class="subtle-button"><span class="status-dot" aria-hidden="true"></span>{{ entry_updated | date: "%B %Y", "UTC" }}</span>
+  {% else %}
+  <a class="subtle-button" href="/now/">Current update <span class="arrow" aria-hidden="true">↗</span></a>
+  {% endif %}
 </header>
 <div class="now-grid">
   <aside class="tile month-tile" aria-label="Update date">
     <p class="eyebrow">LAST UPDATED</p>
-    <div class="month-name">{{ updated | date: "%B", "UTC" }}</div><strong>{{ updated | date: "%d", "UTC" }}</strong>
-    <p class="year">{{ updated | date: "%Y", "UTC" }}</p>
-    <time datetime="{{ updated | escape }}">{{ updated | date: "%d %B %Y", "UTC" }}</time>
+    <div class="month-name">{{ entry_updated | date: "%B", "UTC" }}</div><strong>{{ entry_updated | date: "%d", "UTC" }}</strong>
+    <p class="year">{{ entry_updated | date: "%Y", "UTC" }}</p>
+    <time datetime="{{ entry_updated | escape }}">{{ entry_updated | date: "%d %B %Y", "UTC" }}</time>
     <div class="month-bottom"><span>{% for section in sections %}{% if section.titleHtml == "The site" %}Making a site.<br>{% elsif section.titleHtml == "NIKKE" %}Playing NIKKE.<br>{% elsif section.titleHtml != "" %}{{ section.titleHtml }}.<br>{% endif %}{% endfor %}Listening to music.</span><span aria-hidden="true">✳</span></div>
   </aside>
   <div class="now-sections">
@@ -23,6 +35,21 @@ layout: base.liquid
       {{ section.body }}
     </section>
     {% endfor %}
+    {% if is_now_index and collections.now.size > 1 %}
+    <section class="tile now-copy now-archive" aria-labelledby="now-archive-heading">
+      <p class="eyebrow">ARCHIVE</p>
+      <h2 id="now-archive-heading">Past updates</h2>
+      <div class="now-archive-list">
+        {% for update in collections.now offset: 1 %}
+        <a href="{{ update.url | escape }}">
+          <time datetime="{{ update.data.updated | escape }}">{{ update.data.updated | date: "%B %Y", "UTC" }}</time>
+          <span>{{ update.data.summary | default: "Monthly update" | escape }}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
     <a class="tile now-listening" href="/sonosphere/" data-listening aria-live="polite" aria-atomic="true">
       {% include "image.liquid", image_url: track.image, eager: false, image_fallback: '♪' %}
       <span class="track-details"><span class="eyebrow">AND IN THE BACKGROUND</span><strong data-track-name>{{ track.name | default: 'My listening history' | escape }}</strong><small data-track-artist>{{ track.artist | escape }}</small></span>
@@ -30,4 +57,9 @@ layout: base.liquid
     </a>
   </div>
 </div>
+{% if is_now_index %}
+<p class="sync-note">Latest update · <a href="{{ entry.url | escape }}">Permalink</a></p>
+{% else %}
+<p class="sync-note"><a href="/now/">All updates</a></p>
+{% endif %}
 <script src="/assets/sonosphere.js" defer></script>

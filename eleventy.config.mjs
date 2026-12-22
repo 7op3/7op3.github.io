@@ -31,14 +31,15 @@ export default function (eleventyConfig) {
     year: now.getFullYear(),
   });
 
-  // Stable <updated> for the empty Atom feed. While the feed has no posts it
-  // should not claim to change on every deploy. Update when the feed changes.
+  // Fallback <updated> for the Atom feed when there are no updates yet.
   eleventyConfig.addGlobalData("feed", {
-    updated: "2026-12-21T00:00:00Z",
+    updated: "2026-12-01T00:00:00Z",
   });
 
-  // No posts yet — feed renders empty until the first post lands
-  eleventyConfig.addCollection("posts", () => []);
+  // Monthly Now updates, newest first. Each file is tagged `now`.
+  eleventyConfig.addCollection("now", (collectionApi) =>
+    collectionApi.getFilteredByTag("now").sort((a, b) => b.date - a.date)
+  );
 
   // Static assets (CSS, JS, favicons) and Cloudflare Pages files
   eleventyConfig.addPassthroughCopy({

@@ -69,7 +69,7 @@ flowchart TD
 
 - It sets the site-wide `site` values, such as the title and social links.
 - It records the time of the build.
-- It sets up an empty list of blog posts for the feed.
+- It collects the monthly Now updates, newest first, for the Now page and feed.
 - It adds the helpers the templates use.
 - It copies `site/assets`, `_redirects`, `site/_routes.json` and `site/_headers` into `_site/` unchanged.
 
@@ -184,16 +184,17 @@ flowchart LR
 | `site/index.md` | The Home page: a grid of tiles with an intro, the latest scrobble, current anime and manga, the Now update, socials, listening totals and the Discord card. |
 | `site/anilist.md` | Amelia's anime and manga, grouped by status, with search and media filters. Planned titles are collapsed until opened. |
 | `site/sonosphere.md` | The listening page: totals, the latest scrobble, top artists, albums and tracks, and recent plays. |
-| `site/now.md` | The monthly update. `lib/now.js` turns each heading into its own tile. |
+| `site/now.md` | The `/now/` index, showing the newest monthly update. `lib/now.js` turns each heading into its own tile. |
+| `site/now/*.md` | Monthly Now updates, tagged `now`. Older updates stay at `/now/YYYY-MM/`. |
 | `site/projects.md`, `site/recs.md`, `site/socials.md`, `site/contact.md` | The other content pages. |
 | `site/404.md` | The not-found page at `/404.html`. |
-| `site/feed.liquid` | The Atom feed at `/feed.xml`. It has no posts yet, so the feed has a fixed `<updated>` date and the RSS links stay hidden until the first post. |
+| `site/feed.liquid` | The Atom feed at `/feed.xml`, with one entry per monthly Now update. |
 | `site/sitemap.liquid` | The sitemap at `/sitemap.xml`. |
 | `site/robots.liquid` | The robots file at `/robots.txt`, pointing at the sitemap. |
 | `site/_headers` | Cloudflare Pages response headers: content security policy, HSTS, and the other security headers. |
 | `site/_layouts/base.liquid` | The frame around every page: the head, the skip link, the header, the main content and the footer. |
 | `site/_includes/header.liquid` | The links bar at the top, with four links written in by hand. |
-| `site/_includes/footer.liquid` | The footer, with the light/dark switch, the links from `navigation.json` and the RSS link (once there are posts). |
+| `site/_includes/footer.liquid` | The footer, with the light/dark switch, the links from `navigation.json` and the RSS link. |
 | `site/_includes/discord-presence.liquid` | The Discord card and what it shows without JavaScript. |
 | `site/assets/main.css` | All styling, including the Tokyo Night dark and light color themes. |
 | `site/assets/theme-init.js` | Applies the saved or system theme to the page before it draws. |
@@ -212,7 +213,7 @@ The links bar at the top of every page has four links written into `site/_includ
 
 To add a page, create `site/<name>.md` with front matter, the settings block at the top of the file. Then add the page to `site/_data/navigation.json`. To put it in the top links bar too, also add it to `site/_includes/header.liquid`.
 
-`eleventy.config.mjs` holds the site title, description, Discord ID, social links and address. The Now page's date and summary come from the front matter of `site/now.md`. The rest of that file is ordinary Markdown.
+`eleventy.config.mjs` holds the site title, description, Discord ID, social links and address. Monthly Now updates live in `site/now/*.md` with `date`, `updated`, `summary` and `tags: [now]` in their front matter; the newest one supplies the date and summary on `/now/` and Home.
 
 ## Deployment
 

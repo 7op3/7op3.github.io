@@ -38,9 +38,11 @@ npm run worker:deploy # deploy the Worker by hand; Pages builds don't deploy it
 - `site/` holds everything Eleventy builds.
   - `index.md`, `socials.md`, `recs.md`, `projects.md`, `contact.md`,
     `anilist.md`, `sonosphere.md` and `now.md` are the content pages.
+  - `now.md` is the `/now/` index. Monthly updates live in `site/now/*.md`
+    with `tags: [now]`; the newest one shows on `/now/`.
   - `404.md` is the not-found page. `feed.liquid` is the Atom feed at
-    `/feed.xml`. `sitemap.liquid` and `robots.liquid` build `/sitemap.xml` and
-    `/robots.txt`.
+    `/feed.xml`, built from the monthly Now updates. `sitemap.liquid` and
+    `robots.liquid` build `/sitemap.xml` and `/robots.txt`.
   - `_headers` holds the Cloudflare Pages response headers, including the
     content security policy. Eleventy copies it to `_site/_headers`.
   - `_layouts/` holds the page frames: `base.liquid` wraps every page, and
@@ -108,7 +110,7 @@ and the Worker deploy. It doesn't deploy the site.
   the wrong theme never flashes.
 - **Navigation.** A floating bar at the top of every page has four links, at
   every screen width. Amelia approved this layout. The footer links the other
-  pages, the RSS feed (once there are posts) and the light/dark switch.
+  pages, the RSS feed and the light/dark switch.
 - **AniList page.** It is built from the saved data, and the browser adds
   search and filters. Planned anime and manga render as collapsed sections
   that open on click (native `<details>`, so they work without JavaScript).
@@ -125,7 +127,9 @@ and the Worker deploy. It doesn't deploy the site.
 - **Visual design.** Amelia approved the rounded-tile grid layout, the Tokyo
   Night and Tokyo Night Light themes, the self-hosted DM Sans font, the rows of
   cover art and the listening lists. The Now page's date and text come from
-  `site/now.md`, not from the templates.
+  the newest `site/now/*.md` update, not from the templates. Add a monthly
+  file with `date`, `updated`, `summary` and `tags: [now]`; `/now/` picks it
+  automatically and older updates stay archived.
 - **Accessibility.** The site has a skip link, visible focus outlines, ARIA
   labels and support for the reduced-motion setting.
 - **Security.** `site/_headers` sends a content security policy and the other

@@ -1335,6 +1335,36 @@ a.subtle-button:hover {
   color:var(--dim);
   font-size:20px;
 }
+.now-archive-list {
+  display:grid;
+  gap:2px;
+}
+.now-archive-list a {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  color:var(--muted);
+}
+.now-archive-list a:last-child {
+  border-bottom:0;
+}
+.now-archive-list time {
+  font:10px var(--mono);
+  color:var(--dim);
+  min-width:100px;
+}
+.now-archive-list a>span:nth-child(2) {
+  flex:1;
+}
+.now-archive-list .arrow,.sync-note a {
+  color:var(--dim);
+}
+.now-archive-list a:hover,.sync-note a:hover {
+  color:var(--cyan);
+}
 .art-fallback {
   display:grid;
   place-items:center;
