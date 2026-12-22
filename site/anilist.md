@@ -56,5 +56,5 @@ permalink: /anilist/
   {% else %}<p>AniList data is unavailable. You can still visit <a href="https://anilist.co/user/warps">my profile</a>.</p>{% endfor %}
 </div>
 <p class="empty-message" role="status" hidden>No titles found. Try another search or media type.</p>
-<p class="sync-note">From my AniList snapshot · Refreshed every six hours</p>
+<p class="sync-note">From my AniList snapshot{% if anilist.fetchedAt %} · Last updated <time datetime="{{ anilist.fetchedAt | escape }}">{{ anilist.fetchedAt | date: "%Y-%m-%d %H:%M", "UTC" }} UTC</time>{% endif %} · Refreshed every six hours</p>
 <script src="/assets/pagination.js" defer></script>

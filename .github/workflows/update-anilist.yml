@@ -26,6 +26,7 @@ jobs:
           script: |
             const fs = require('fs');
             const user = 'warps';
+            const file = 'site/_data/anilist.json';
 
             try {
               const statuses = [
@@ -85,31 +86,39 @@ jobs:
               });
 
               if (!response.ok) {
-                console.log(
-                  'AniList API returned ' + response.status +
-                    ', skipping update'
-                );
-              } else {
-                const data = await response.json();
-                if (data.errors) {
-                  console.log(
-                    'AniList GraphQL error: ' +
-                      JSON.stringify(data.errors) +
-                      ', skipping update'
-                  );
-                } else {
-                  fs.writeFileSync(
-                    'site/_data/anilist.json',
-                    JSON.stringify(data, null, 2) + '\n'
-                  );
-                  console.log('AniList data updated successfully');
-                }
+                throw new Error('AniList API returned ' + response.status);
               }
+              const data = await response.json();
+              if (data.errors) {
+                throw new Error(
+                  'AniList GraphQL error: ' + JSON.stringify(data.errors)
+                );
+              }
+              let previous = null;
+              try {
+                previous = JSON.parse(fs.readFileSync(file, 'utf8'));
+              } catch (err) {
+                console.log(
+                  'No readable previous snapshot: ' + err.message
+                );
+              }
+              // fetchedAt changes on every run, so compare only the data.
+              const comparable = (value) => {
+                if (!value) return '';
+                const { fetchedAt, ...rest } = value;
+                return JSON.stringify(rest);
+              };
+              const next = { fetchedAt: new Date().toISOString(), ...data };
+              if (comparable(previous) === comparable(next)) {
+                console.log(
+                  'AniList data unchanged; keeping existing snapshot'
+                );
+                return;
+              }
+              fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+              console.log('AniList data updated successfully');
             } catch (err) {
-              console.log(
-                'AniList update failed: ' + err.message +
-                  ', skipping update'
-              );
+              core.setFailed('AniList update failed: ' + err.message);
             }
 
       - name: Commit and push

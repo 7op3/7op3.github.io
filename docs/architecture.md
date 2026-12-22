@@ -87,9 +87,9 @@ flowchart LR
   commit --> rebuild["Cloudflare Pages rebuilds the site"]
 ```
 
-- `.github/workflows/update-anilist.yml` asks the AniList API for the lists of user `warps` and saves the answer to `site/_data/anilist.json`.
+- `.github/workflows/update-anilist.yml` asks the AniList API for the lists of user `warps` and saves the answer, with a `fetchedAt` timestamp, to `site/_data/anilist.json`. It only rewrites the file when the lists changed.
 - `.github/workflows/update-sonosphere.yml` asks Sonosphere's public API for the listening history of user `ame`, including top artists, albums and tracks for all time, 1 year, 3 months, 1 month and 1 week, tidies it into one shape, and saves it to `site/_data/sonosphere.json`. The `SONOSPHERE_USERNAME` setting changes the user.
-- If some Sonosphere requests fail, the job keeps that section from the previous snapshot and only replaces the sections that succeeded. If every request fails, it keeps the old file. A previous snapshot without ranges keeps its old top lists as the all-time range.
+- If some Sonosphere requests fail, the job keeps that section from the previous snapshot and only replaces the sections that succeeded. If every request fails, it keeps the old file and the job fails, so the failure shows up in GitHub Actions. The AniList job also fails when its request fails. A previous snapshot without ranges keeps its old top lists as the all-time range.
 - `lib/sonosphere-data.js` does the merge and compares the result with the old snapshot, ignoring `fetchedAt`. The job writes and commits only when the content actually changed, so scheduled runs with identical data don't trigger a build.
 - During the build, `lib/anilist.js` groups the AniList entries by status and removes duplicates.
 - Both jobs push to `main` when their data changed, so each real change also updates the live site.

@@ -112,7 +112,8 @@ and the Worker deploy. It doesn't deploy the site.
   every screen width. Amelia approved this layout. The footer links the other
   pages, the RSS feed and the light/dark switch.
 - **AniList page.** It is built from the saved data, with episode, chapter
-  and score totals. The browser adds search, media type and status filters.
+  and score totals and the snapshot's last-updated time. The browser adds
+  search, media type and status filters.
   Planned anime and manga render as collapsed sections that open on click
   (native `<details>`, so they work without JavaScript). The Home "On my
   shelf" tile counts only non-planned titles.
@@ -180,5 +181,6 @@ and the Worker deploy. It doesn't deploy the site.
   data needs no API key.
 - **The AniList or Sonosphere data is out of date.** Check that the
   `update-anilist.yml` and `update-sonosphere.yml` workflows are running. They
-  write to `site/_data/*.json`. The Sonosphere workflow reads the
-  `SONOSPHERE_USERNAME` variable and uses `ame` when it isn't set.
+  write to `site/_data/*.json` and fail in Actions when the refresh can't
+  complete. The Sonosphere workflow reads the `SONOSPHERE_USERNAME` variable
+  and uses `ame` when it isn't set.

@@ -47,8 +47,7 @@ async function main() {
 
   const next = mergeSnapshot({ user, info, ranges, recent }, previous);
   if (!next) {
-    console.log('All Sonosphere requests failed, keeping existing data');
-    return;
+    throw new Error('All Sonosphere requests failed, keeping existing data');
   }
   if (!snapshotChanged(previous, next)) {
     console.log('Sonosphere data unchanged; keeping existing snapshot');
@@ -60,4 +59,9 @@ async function main() {
   console.log('Sonosphere data updated successfully');
 }
 
-await main();
+try {
+  await main();
+} catch (err) {
+  console.error(`Sonosphere update failed: ${err.message}`);
+  process.exitCode = 1;
+}
