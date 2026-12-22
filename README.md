@@ -54,6 +54,7 @@ The short version:
 | `site/assets/sonosphere.js` | Updates the "latest scrobble" tiles while the page is open. |
 | `site/assets/pagination.js` | Adds search, filter buttons and "show more" buttons to long lists. |
 | `lib/anilist.js` | Groups the AniList entries by status, removes duplicates and sums progress and score totals. |
+| `lib/anilist-data.js` | Builds the AniList query, merges API answers into the saved snapshot and detects real changes. |
 | `lib/now.js` | Splits the Now page into one tile per heading. |
 | `site/_data/anilist.json`, `site/_data/sonosphere.json` | Saved copies of the AniList and Sonosphere data. The scheduled jobs rewrite them every six hours. |
 

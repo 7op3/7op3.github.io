@@ -67,15 +67,21 @@ npm run worker:deploy # deploy the Worker by hand; Pages builds don't deploy it
   `/api/sonosphere`. It always calls the same Worker address.
 - `lib/anilist.js` groups the AniList entries by status and removes
   duplicates for the templates.
+- `lib/anilist-data.js` builds the AniList query, merges API answers into the
+  snapshot and decides whether anything actually changed.
 - `lib/now.js` splits the rendered Now page into one section per heading.
 - `lib/sonosphere-data.js` merges Sonosphere API answers into the snapshot and
   decides whether anything actually changed.
+- `scripts/update-anilist.mjs` is the fetch-and-write script run by the
+  AniList workflow.
 - `scripts/update-sonosphere.mjs` is the fetch-and-write script run by the
   Sonosphere workflow.
 - `.github/workflows/update-anilist.yml` refreshes the AniList data every six
-  hours.
+  hours using `scripts/update-anilist.mjs`. It reads the `ANILIST_USERNAME`
+  variable and uses `warps` when it isn't set.
 - `.github/workflows/update-sonosphere.yml` refreshes the Sonosphere data every
-  six hours.
+  six hours using `scripts/update-sonosphere.mjs`. It reads the
+  `SONOSPHERE_USERNAME` variable and uses `ame` when it isn't set.
 - `.github/workflows/ci.yml` runs tests, the build and pre-commit on pull
   requests and pushes to `main`.
 - `.github/workflows/deploy-worker.yml` runs the tests and deploys the Worker
@@ -181,6 +187,7 @@ and the Worker deploy. It doesn't deploy the site.
   data needs no API key.
 - **The AniList or Sonosphere data is out of date.** Check that the
   `update-anilist.yml` and `update-sonosphere.yml` workflows are running. They
-  write to `site/_data/*.json` and fail in Actions when the refresh can't
-  complete. The Sonosphere workflow reads the `SONOSPHERE_USERNAME` variable
-  and uses `ame` when it isn't set.
+  run `scripts/update-anilist.mjs` and `scripts/update-sonosphere.mjs`, write
+  to `site/_data/*.json` and fail in Actions when the refresh can't complete.
+  The workflows read `ANILIST_USERNAME` (default `warps`) and
+  `SONOSPHERE_USERNAME` (default `ame`).
