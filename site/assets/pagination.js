@@ -37,12 +37,32 @@ statusFilter?.addEventListener('change', () => {
 });
 search?.addEventListener('input', filterLibrary);
 const musicButtons = [...document.querySelectorAll('button[data-music]')];
-for (const button of musicButtons) button.addEventListener('click', () => {
-  musicButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  for (const section of document.querySelectorAll('section[data-music]')) {
-    section.hidden = button.dataset.music !== 'all' && button.dataset.music !== section.dataset.music;
+const periodButtons = [...document.querySelectorAll('button[data-period]')];
+let selectedMusic = 'all';
+let selectedPeriod = document.querySelector('button[data-period][aria-pressed="true"]')?.dataset.period || 'overall';
+function filterMusic() {
+  for (const block of document.querySelectorAll('[data-period-block]')) {
+    const active = block.dataset.periodBlock === selectedPeriod;
+    block.hidden = !active;
+    if (!active) continue;
+    for (const section of block.querySelectorAll('section[data-music]')) {
+      section.hidden = selectedMusic !== 'all' && selectedMusic !== section.dataset.music;
+    }
   }
-  document.querySelector('.listening-grid')?.classList.toggle('single-category', button.dataset.music !== 'all');
+  for (const section of document.querySelectorAll('section[data-music][data-standalone]')) {
+    section.hidden = selectedMusic !== 'all' && selectedMusic !== section.dataset.music;
+  }
+  document.querySelector('.listening-grid')?.classList.toggle('single-category', selectedMusic !== 'all');
+}
+for (const button of musicButtons) button.addEventListener('click', () => {
+  selectedMusic = button.dataset.music;
+  musicButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  filterMusic();
+});
+for (const button of periodButtons) button.addEventListener('click', () => {
+  selectedPeriod = button.dataset.period;
+  periodButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  filterMusic();
 });
 for (const list of document.querySelectorAll('.expandable')) {
   const children = [...list.children];

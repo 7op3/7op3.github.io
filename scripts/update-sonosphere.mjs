@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { mergeSnapshot, snapshotChanged } from '../lib/sonosphere-data.js';
+import { RANGES, mergeSnapshot, snapshotChanged } from '../lib/sonosphere-data.js';
 
 const user = process.env.SONOSPHERE_USERNAME || 'ame';
 const file = new URL('../site/_data/sonosphere.json', import.meta.url);
@@ -31,15 +31,21 @@ async function main() {
     console.log(`No readable previous snapshot: ${err.message}`);
   }
 
-  const [info, topArtists, topAlbums, topTracks, recent] = await Promise.all([
+  const [info, recent] = await Promise.all([
     safe('user.getinfo', () => sono('user.getinfo')),
-    safe('user.gettopartists', () => sono('user.gettopartists', { period: 'overall', limit: '50' })),
-    safe('user.gettopalbums', () => sono('user.gettopalbums', { period: 'overall', limit: '50' })),
-    safe('user.gettoptracks', () => sono('user.gettoptracks', { period: 'overall', limit: '50' })),
-    safe('user.getrecenttracks', () => sono('user.getrecenttracks', { limit: '50' }))
+    safe('user.getrecenttracks', () => sono('user.getrecenttracks', { limit: '50' })),
   ]);
+  const ranges = {};
+  for (const { id, period } of RANGES) {
+    const [topArtists, topAlbums, topTracks] = await Promise.all([
+      safe(`${id}.topArtists`, () => sono('user.gettopartists', { period, limit: '50' })),
+      safe(`${id}.topAlbums`, () => sono('user.gettopalbums', { period, limit: '50' })),
+      safe(`${id}.topTracks`, () => sono('user.gettoptracks', { period, limit: '50' })),
+    ]);
+    ranges[id] = { topArtists, topAlbums, topTracks };
+  }
 
-  const next = mergeSnapshot({ user, info, topArtists, topAlbums, topTracks, recent }, previous);
+  const next = mergeSnapshot({ user, info, ranges, recent }, previous);
   if (!next) {
     console.log('All Sonosphere requests failed, keeping existing data');
     return;

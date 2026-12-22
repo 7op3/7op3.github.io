@@ -8,6 +8,7 @@ permalink: /
 
 {% assign library = anilist | library %}
 {% assign track = sonosphere.recentTracks | first %}
+{% assign overall = sonosphere.ranges | first_where: "id", "overall" %}
 {% assign latest_now = collections.now | first %}
 <div class="board-label"><span>AMELIA’S LITTLE CORNER</span><span>CODE · ANIME · MANGA · MUSIC</span></div>
 <div class="home-grid">
@@ -60,7 +61,7 @@ permalink: /
     <a class="home-listening-summary" href="/sonosphere/">
     <div class="tile-top"><span class="eyebrow" id="listening-count-heading">LISTENING, IN NUMBERS</span><span class="arrow" aria-hidden="true">↗</span></div>
     <strong>{{ sonosphere.stats.playcount | default: 0 | number_format }}</strong><p>scrobbles & counting.</p>
-    <div class="artist-chips">{% for artist in sonosphere.topArtists limit: 4 %}<span>{% include "image.liquid", image_url: artist.image, eager: false, image_fallback: '♪' %}{{ artist.name | escape }}</span>{% endfor %}</div>
+    <div class="artist-chips">{% for artist in overall.topArtists limit: 4 %}<span>{% include "image.liquid", image_url: artist.image, eager: false, image_fallback: '♪' %}{{ artist.name | escape }}</span>{% endfor %}</div>
     </a>
     {% include "discord-presence.liquid" %}
   </section>

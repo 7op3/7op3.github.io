@@ -56,8 +56,8 @@ npm run worker:deploy # deploy the Worker by hand; Pages builds don't deploy it
     `theme-init.js` for the pre-paint theme attribute, `site.js` for the
     light/dark switch, `sonosphere.js` for the live latest track (loaded only
     on pages with listening tiles), `discord.js` for the Discord card, and
-    `pagination.js` for search and "show more" on the `/sonosphere/` and
-    `/anilist/` lists. It also holds the fonts and favicons.
+    `pagination.js` for search, filters, time ranges and "show more" on the
+    `/sonosphere/` and `/anilist/` lists. It also holds the fonts and favicons.
 - `eleventy.config.mjs` sets the site-wide values and adds the template
   helpers. `relativeUrl` and `jsonify` fill in for Jekyll filters, and
   `first_where` replaces Jekyll's `where_exp`.
@@ -119,9 +119,11 @@ and the Worker deploy. It doesn't deploy the site.
 - **Latest scrobble tiles.** The page shows the saved latest track. While the
   page is open, `sonosphere.js` replaces it with the live one. If JavaScript is
   off or the request fails, the saved track stays.
-- **Sonosphere page.** Top artists, albums and tracks and recent plays come
-  from `_data/sonosphere.json` at build time. The page makes no API calls, so
-  it can't hit a rate limit.
+- **Sonosphere page.** Top artists, albums and tracks for all time, 1 year,
+  3 months, 1 month and 1 week, plus recent plays, come from
+  `_data/sonosphere.json` at build time. The page makes no API calls, so it
+  can't hit a rate limit. The browser switches between the time ranges and
+  listening categories; all-time lists stay visible without JavaScript.
 - **Discord card.** `discord.js` asks Lanyard for Amelia's Discord status
   every 30 seconds while the tab is visible. It shows "Status unavailable"
   when a request fails.
