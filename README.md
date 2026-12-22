@@ -53,7 +53,7 @@ The short version:
 | `site/assets/discord.js` | Asks Lanyard for Amelia's Discord status and updates the card. |
 | `site/assets/sonosphere.js` | Updates the "latest scrobble" tiles while the page is open. |
 | `site/assets/pagination.js` | Adds search, filter buttons and "show more" buttons to long lists. |
-| `lib/anilist.js` | Groups the AniList entries by status and removes duplicates. |
+| `lib/anilist.js` | Groups the AniList entries by status, removes duplicates and sums progress and score totals. |
 | `lib/now.js` | Splits the Now page into one tile per heading. |
 | `site/_data/anilist.json`, `site/_data/sonosphere.json` | Saved copies of the AniList and Sonosphere data. The scheduled jobs rewrite them every six hours. |
 

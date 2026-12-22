@@ -182,7 +182,7 @@ flowchart LR
 | Path | What it does |
 | --- | --- |
 | `site/index.md` | The Home page: a grid of tiles with an intro, the latest scrobble, current anime and manga, the Now update, socials, listening totals and the Discord card. |
-| `site/anilist.md` | Amelia's anime and manga, grouped by status, with search and media filters. Planned titles are collapsed until opened. |
+| `site/anilist.md` | Amelia's anime and manga, grouped by status, with collection stats and search, media type and status filters. Planned titles are collapsed until opened. |
 | `site/sonosphere.md` | The listening page: totals, the latest scrobble, top artists, albums and tracks, and recent plays. |
 | `site/now.md` | The `/now/` index, showing the newest monthly update. `lib/now.js` turns each heading into its own tile. |
 | `site/now/*.md` | Monthly Now updates, tagged `now`. Older updates stay at `/now/YYYY-MM/`. |
@@ -201,8 +201,8 @@ flowchart LR
 | `site/assets/site.js` | The light/dark switch, the switch to the system theme when no choice is saved, and a fallback for cover images that fail to load. |
 | `site/assets/discord.js` | Asks Lanyard for Amelia's Discord status and updates the card. |
 | `site/assets/sonosphere.js` | Asks for the latest track and updates the tiles. |
-| `site/assets/pagination.js` | The search box, filter buttons, category buttons and "show more" buttons. |
-| `lib/anilist.js` | Groups, deduplicates and counts the AniList entries during the build, marking planned sections so they render collapsed. |
+| `site/assets/pagination.js` | The search box, media type and status filters, category buttons and "show more" buttons. |
+| `lib/anilist.js` | Groups, deduplicates, counts and totals the AniList entries during the build, marking planned sections so they render collapsed. |
 | `lib/now.js` | Splits the Now page into sections during the build. |
 | `lib/sonosphere-data.js` | Merges Sonosphere API answers with the previous snapshot and detects real changes. |
 | `scripts/update-sonosphere.mjs` | Fetches Sonosphere data for the scheduled job and writes the snapshot when it changed. |

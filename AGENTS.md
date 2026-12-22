@@ -111,10 +111,11 @@ and the Worker deploy. It doesn't deploy the site.
 - **Navigation.** A floating bar at the top of every page has four links, at
   every screen width. Amelia approved this layout. The footer links the other
   pages, the RSS feed and the light/dark switch.
-- **AniList page.** It is built from the saved data, and the browser adds
-  search and filters. Planned anime and manga render as collapsed sections
-  that open on click (native `<details>`, so they work without JavaScript).
-  The Home "On my shelf" tile counts only non-planned titles.
+- **AniList page.** It is built from the saved data, with episode, chapter
+  and score totals. The browser adds search, media type and status filters.
+  Planned anime and manga render as collapsed sections that open on click
+  (native `<details>`, so they work without JavaScript). The Home "On my
+  shelf" tile counts only non-planned titles.
 - **Latest scrobble tiles.** The page shows the saved latest track. While the
   page is open, `sonosphere.js` replaces it with the live one. If JavaScript is
   off or the request fails, the saved track stays.

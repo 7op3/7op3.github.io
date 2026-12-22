@@ -14,6 +14,9 @@ permalink: /anilist/
 <div class="stats-grid" aria-label="Collection totals">
   <div class="tile stat"><span class="eyebrow">ANIME</span><strong>{{ library.animeCount }}<small>titles</small></strong></div>
   <div class="tile stat"><span class="eyebrow">MANGA</span><strong>{{ library.mangaCount }}<small>titles</small></strong></div>
+  <div class="tile stat"><span class="eyebrow">EPISODES</span><strong>{{ library.episodesWatched | number_format }}<small>watched</small></strong></div>
+  <div class="tile stat"><span class="eyebrow">CHAPTERS</span><strong>{{ library.chaptersRead | number_format }}<small>read</small></strong></div>
+  <div class="tile stat"><span class="eyebrow">MEAN SCORE</span><strong>{% if library.scoredCount %}{{ library.meanScore }}<small>/10</small>{% else %}—<small>no scores</small>{% endif %}</strong></div>
   <div class="tile stat"><span class="eyebrow">COMPLETED</span><strong>{{ library.completedCount }}<small>in total</small></strong></div>
 </div>
 <div class="collection-controls" data-library-controls hidden>
@@ -22,12 +25,18 @@ permalink: /anilist/
     <button type="button" data-kind="anime" aria-pressed="false">Anime</button>
     <button type="button" data-kind="manga" aria-pressed="false">Manga</button>
   </div>
-  <label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a title…" aria-label="Find an anime or manga"></label>
+  <div class="library-filters">
+    <label class="search status-filter"><span class="sr-only">Status</span><select data-status-filter aria-label="Filter by status">
+      <option value="all">All statuses</option>
+      {% for filter in library.statusFilters %}<option value="{{ filter.value }}">{{ filter.label | escape }}</option>{% endfor %}
+    </select></label>
+    <label class="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Find a title…" aria-label="Find an anime or manga"></label>
+  </div>
 </div>
 <div class="library">
   {% for section in library.sections %}
   {% if section.planned %}
-  <details class="tile library-section planned-section" data-kind="{{ section.kind }}" data-size="{% if section.entries.size == 1 %}single{% elsif section.entries.size < 4 %}few{% else %}many{% endif %}">
+  <details class="tile library-section planned-section" data-kind="{{ section.kind }}" data-status="{{ section.status }}" data-size="{% if section.entries.size == 1 %}single{% elsif section.entries.size < 4 %}few{% else %}many{% endif %}">
     <summary class="tile-top planned-toggle">
       <h2 id="section-{{ section.id }}">{{ section.title | escape }} <span class="section-count">{{ section.entries.size }}</span></h2>
       <span class="eyebrow planned-hint"><span class="when-closed">SHOW</span><span class="when-open">HIDE</span></span>
@@ -37,7 +46,7 @@ permalink: /anilist/
     </div>
   </details>
   {% else %}
-  <section class="tile library-section" data-kind="{{ section.kind }}" data-size="{% if section.entries.size == 1 %}single{% elsif section.entries.size < 4 %}few{% else %}many{% endif %}" aria-labelledby="section-{{ section.id }}">
+  <section class="tile library-section" data-kind="{{ section.kind }}" data-status="{{ section.status }}" data-size="{% if section.entries.size == 1 %}single{% elsif section.entries.size < 4 %}few{% else %}many{% endif %}" aria-labelledby="section-{{ section.id }}">
     <div class="tile-top"><h2 id="section-{{ section.id }}">{{ section.title | escape }} <span class="section-count">{{ section.entries.size }}</span></h2><span class="eyebrow">{{ section.kind | upcase }}</span></div>
     <div class="media-grid">
       {% for entry in section.entries %}{% include "anilist-item.liquid", media: entry.media, entry: entry, kind: section.kind %}{% endfor %}

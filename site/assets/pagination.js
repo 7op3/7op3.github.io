@@ -2,8 +2,10 @@
 document.querySelector('[data-library-controls]')?.removeAttribute('hidden');
 document.querySelector('[data-music-controls]')?.removeAttribute('hidden');
 const kindButtons = [...document.querySelectorAll('button[data-kind]')];
+const statusFilter = document.querySelector('select[data-status-filter]');
 const search = document.querySelector('input[type="search"]');
 let selectedKind = 'all';
+let selectedStatus = statusFilter?.value || 'all';
 function filterLibrary() {
   let total = 0;
   const query = (search?.value || '').toLocaleLowerCase().trim();
@@ -14,9 +16,11 @@ function filterLibrary() {
       card.hidden = !titles.toLocaleLowerCase().includes(query);
       if (!card.hidden) visible++;
     }
-    section.hidden = !visible || (selectedKind !== 'all' && section.dataset.kind !== selectedKind);
+    section.hidden = !visible
+      || (selectedKind !== 'all' && section.dataset.kind !== selectedKind)
+      || (selectedStatus !== 'all' && section.dataset.status !== selectedStatus);
     // Searching should reveal matching planned titles even while collapsed.
-    if (section.tagName === 'DETAILS' && query && visible > 0) section.open = true;
+    if (section.tagName === 'DETAILS' && query && visible > 0 && !section.hidden) section.open = true;
     if (!section.hidden) total += visible;
   }
   const empty = document.querySelector('.empty-message');
@@ -25,6 +29,10 @@ function filterLibrary() {
 for (const button of kindButtons) button.addEventListener('click', () => {
   selectedKind = button.dataset.kind;
   kindButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  filterLibrary();
+});
+statusFilter?.addEventListener('change', () => {
+  selectedStatus = statusFilter.value;
   filterLibrary();
 });
 search?.addEventListener('input', filterLibrary);

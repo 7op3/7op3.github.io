@@ -39,7 +39,34 @@ test('missing data is an empty library, not a broken build', () => {
     assert.equal(result.completedCount, 0);
     assert.equal(result.shelfAnimeCount, 0);
     assert.equal(result.shelfMangaCount, 0);
+    assert.equal(result.episodesWatched, 0);
+    assert.equal(result.chaptersRead, 0);
+    assert.equal(result.scoredCount, 0);
+    assert.equal(result.meanScore, null);
+    assert.deepEqual(result.statusFilters, []);
   }
+});
+test('progress, scores and status filters are summarized without double counting', () => {
+  const completed = { status: 'COMPLETED', progress: 12, score: 8, media: { id: 1 } };
+  const result = library({ data: {
+    anime: { lists: [{ entries: [
+      completed,
+      { status: 'CURRENT', progress: 5, score: 0, media: { id: 2 } },
+      completed,
+    ] }] },
+    manga: { lists: [{ entries: [
+      { status: 'COMPLETED', progress: 30, score: 10, media: { id: 3 } },
+      { status: 'PAUSED', progress: 4, score: 0, media: { id: 4 } },
+    ] }] },
+  } });
+  assert.equal(result.episodesWatched, 17);
+  assert.equal(result.chaptersRead, 34);
+  assert.equal(result.scoredCount, 2);
+  assert.equal(result.meanScore, 9);
+  assert.deepEqual(
+    result.statusFilters.map(filter => [filter.value, filter.label]),
+    [['CURRENT', 'Current'], ['COMPLETED', 'Completed'], ['PAUSED', 'Paused']],
+  );
 });
 test('home shelf combines current anime and manga with their correct destinations', () => {
   const anime = entry(10, 'CURRENT');
