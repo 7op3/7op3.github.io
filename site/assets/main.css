@@ -1129,7 +1129,7 @@ a.subtle-button:hover {
   flex:1;
   align-content:space-between;
 }
-.listening-grid>.tile {
+.listening-grid .tile {
   padding:27px 30px;
 }
 .listening-grid .tile-top {
@@ -1459,7 +1459,7 @@ a.subtle-button:hover {
   .listening-grid {
     grid-template-columns:1fr 1.2fr;
   }
-  .listening-grid>.tile {
+  .listening-grid .tile {
     padding:25px;
   }
   .last-track {
@@ -2159,7 +2159,7 @@ a.subtle-button:hover {
     grid-template-columns:1fr;
     gap:12px;
   }
-  .listening-grid>.tile {
+  .listening-grid .tile {
     padding:25px;
   }
   .listening-grid .tile-top {
