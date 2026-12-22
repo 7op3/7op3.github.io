@@ -208,6 +208,7 @@ flowchart LR
 | `lib/sonosphere-data.js` | Merges Sonosphere API answers with the previous snapshot and detects real changes. |
 | `scripts/update-anilist.mjs` | Fetches AniList data for the scheduled job and writes the snapshot when it changed. |
 | `scripts/update-sonosphere.mjs` | Fetches Sonosphere data for the scheduled job and writes the snapshot when it changed. |
+| `scripts/check-links.mjs` | Checks internal links, assets and fragments in `_site/`; CI runs it after the build. |
 
 ## Navigation and editing content
 
@@ -236,7 +237,8 @@ The Pages function goes live with the site because it lives in `functions/`. The
 npm install
 npm run dev        # build the site and serve it, rebuilding when files change
 npm run build      # write the finished site to _site/
-npm test           # run the tests for the helpers, the Discord card and the Pages function
+node scripts/check-links.mjs # check internal links in _site/
+npm test           # run the tests for the helpers, scripts, Discord card and Pages function
 npm run lint       # run the pre-commit checks
 npm run worker:dev # optional: run the Worker locally
 ```

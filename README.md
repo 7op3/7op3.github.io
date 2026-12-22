@@ -57,6 +57,7 @@ The short version:
 | `lib/anilist-data.js` | Builds the AniList query, merges API answers into the saved snapshot and detects real changes. |
 | `lib/now.js` | Splits the Now page into one tile per heading. |
 | `site/_data/anilist.json`, `site/_data/sonosphere.json` | Saved copies of the AniList and Sonosphere data. The scheduled jobs rewrite them every six hours. |
+| `scripts/check-links.mjs` | Checks internal links in `_site/` after a build. CI runs it on every push and pull request. |
 
 The links bar at the top of every page has Home, AniList, Sonosphere and Now, on phones and desktops alike. The footer links the other pages, the RSS feed and the light/dark switch.
 
@@ -101,8 +102,7 @@ Cloudflare Pages project `sevens` runs `npx @11ty/eleventy` and publishes the `_
 
 - A push to `main` updates `seven.oops.wtf`.
 - A push to any other branch gets its own preview address.
-- The scheduled data jobs push to `main`, so each refresh also updates the live site.
+- The scheduled data jobs push to `main` when their data changes, so each refresh also updates the live site.
+- GitHub Actions doesn't build or deploy the site; Cloudflare Pages does. CI runs the tests, builds the site, checks its internal links and runs the lint hooks.
 
-GitHub Actions only refreshes data. It doesn't deploy the site.
-
-The Worker is deployed separately. Run `npm run worker:deploy` only when `src/index.js` or `wrangler.toml` changes.
+The Worker in `src/index.js` is deployed by `.github/workflows/deploy-worker.yml` when a push to `main` changes `src/`, `wrangler.toml`, `package.json`, `package-lock.json` or `.nvmrc`. The workflow runs the tests first and needs the `CLOUDFLARE_API_TOKEN` repository secret with Workers Scripts:Edit permission. Run it by hand from the Actions tab, or deploy manually with `npm run worker:deploy`.

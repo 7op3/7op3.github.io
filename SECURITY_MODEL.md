@@ -107,8 +107,8 @@ The site has four:
 - Someone who abuses the public Worker to use up its quota or to use it as a
   proxy.
 - The supply chain: npm dev dependencies, GitHub Actions pinned by full commit
-  SHA (`actions/checkout`, `actions/github-script`, `actions/setup-node`,
-  `actions/setup-python`), and pre-commit hooks.
+  SHA (`actions/checkout`, `actions/setup-node`, `actions/setup-python`), and
+  pre-commit hooks.
 
 ## Existing controls
 

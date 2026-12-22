@@ -76,14 +76,16 @@ npm run worker:deploy # deploy the Worker by hand; Pages builds don't deploy it
   AniList workflow.
 - `scripts/update-sonosphere.mjs` is the fetch-and-write script run by the
   Sonosphere workflow.
+- `scripts/check-links.mjs` checks internal links and fragments in `_site/`
+  after a build.
 - `.github/workflows/update-anilist.yml` refreshes the AniList data every six
   hours using `scripts/update-anilist.mjs`. It reads the `ANILIST_USERNAME`
   variable and uses `warps` when it isn't set.
 - `.github/workflows/update-sonosphere.yml` refreshes the Sonosphere data every
   six hours using `scripts/update-sonosphere.mjs`. It reads the
   `SONOSPHERE_USERNAME` variable and uses `ame` when it isn't set.
-- `.github/workflows/ci.yml` runs tests, the build and pre-commit on pull
-  requests and pushes to `main`.
+- `.github/workflows/ci.yml` runs tests, the build, the internal link check and
+  pre-commit on pull requests and pushes to `main`.
 - `.github/workflows/deploy-worker.yml` runs the tests and deploys the Worker
   when a push to `main` changes Worker files or dependencies. It reads the
   `CLOUDFLARE_API_TOKEN` Actions secret.
@@ -172,7 +174,8 @@ and the Worker deploy. It doesn't deploy the site.
    browser console shows no content security policy errors.
 5. Click every link in the top bar, the footer and the page text. Check that an
    unknown address shows `/404.html`.
-6. Run `npm test` and `npm run lint` before you commit.
+6. Run `npm test`, `npm run build`, `node scripts/check-links.mjs` and
+   `npm run lint` before you commit.
 
 ## Troubleshooting
 
