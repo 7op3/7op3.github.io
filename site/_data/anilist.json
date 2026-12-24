@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T21:41:07.000Z",
+  "fetchedAt": "2026-12-24T05:21:08.027Z",
   "data": {
     "anime": {
       "lists": [
@@ -554,6 +554,24 @@
                 "chapters": 224,
                 "coverImage": {
                   "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30642-0mjRDkf4THpo.jpg"
+                }
+              }
+            },
+            {
+              "status": "PLANNING",
+              "progress": 0,
+              "score": 0,
+              "media": {
+                "id": 221508,
+                "title": {
+                  "romaji": "Bocchi the Rock! Another Story: SIDEROS RISING",
+                  "english": null,
+                  "native": "ぼっち・ざ・ろっく！Another Story SIDEROS RISING"
+                },
+                "episodes": null,
+                "chapters": null,
+                "coverImage": {
+                  "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx221508-4VMrymHH9I5O.jpg"
                 }
               }
             }
