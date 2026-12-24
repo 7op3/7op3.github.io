@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T23:22:45.483Z",
+  "fetchedAt": "2026-12-24T06:33:24.984Z",
   "user": "ame",
   "profileUrl": "https://sonosphere.fm/user/ame",
   "stats": {
@@ -2062,7 +2062,7 @@
         },
         {
           "name": "kuru",
-          "plays": 298,
+          "plays": 296,
           "url": "https://sonosphere.fm/music/kuru",
           "image": "https://sonosphere.fm/api/image/ad3bbca3049f6c10b217d52b9d34b14f"
         },
@@ -2748,13 +2748,6 @@
           "image": "https://sonosphere.fm/api/image/430328c24f24487eb1254ff812a43d78"
         },
         {
-          "name": "Blink2",
-          "artist": "kuru",
-          "plays": 9,
-          "url": "https://sonosphere.fm/music/kuru/_/Blink2",
-          "image": "https://sonosphere.fm/api/image/e15d2d8c935eed877cf9be1fc4348297"
-        },
-        {
           "name": "garçon",
           "artist": "Im a Monster",
           "plays": 9,
@@ -2935,6 +2928,13 @@
           "plays": 8,
           "url": "https://sonosphere.fm/music/Gunk/_/Best+Jester+in+the+Circus",
           "image": "https://sonosphere.fm/api/image/100b986921849251d95384bbf37c2a1b"
+        },
+        {
+          "name": "Blink2",
+          "artist": "kuru",
+          "plays": 8,
+          "url": "https://sonosphere.fm/music/kuru/_/Blink2",
+          "image": "https://sonosphere.fm/api/image/e15d2d8c935eed877cf9be1fc4348297"
         },
         {
           "name": "blx",
