@@ -16,8 +16,8 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
-    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "wrangler": "^4.173.1"
   },
   "overrides": {
