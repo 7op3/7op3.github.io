@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T06:58:49.936Z",
+  "fetchedAt": "2026-12-30T19:49:34.524Z",
   "user": "ame",
   "profileUrl": "https://sonosphere.fm/user/ame",
   "stats": {
@@ -1136,7 +1136,7 @@
         },
         {
           "name": "Dani Kiyoko",
-          "plays": 347,
+          "plays": 346,
           "url": "https://sonosphere.fm/music/Dani+Kiyoko",
           "image": "https://sonosphere.fm/api/image/c9de8105f05a3d4731122ca31d910b53"
         },
@@ -1381,7 +1381,7 @@
         {
           "name": "The Kids Want Sutetchi",
           "artist": "Dani Kiyoko",
-          "plays": 347,
+          "plays": 346,
           "url": "https://sonosphere.fm/music/Dani+Kiyoko/The+Kids+Want+Sutetchi",
           "image": "https://sonosphere.fm/api/image/23e6315ef2357a65b91511ede72a6ce8"
         },
@@ -2032,13 +2032,13 @@
       "topArtists": [
         {
           "name": "heartstopmiami",
-          "plays": 445,
+          "plays": 443,
           "url": "https://sonosphere.fm/music/heartstopmiami",
           "image": "https://sonosphere.fm/api/image/e6a671dfe3c3a9ca545b2f0e594ddb04"
         },
         {
           "name": "Yuke",
-          "plays": 418,
+          "plays": 416,
           "url": "https://sonosphere.fm/music/Yuke",
           "image": "https://sonosphere.fm/api/image/0945022cd342293bf013ce26ebeaf8d5"
         },
@@ -2050,7 +2050,7 @@
         },
         {
           "name": "Lucy Bedroque",
-          "plays": 291,
+          "plays": 289,
           "url": "https://sonosphere.fm/music/Lucy+Bedroque",
           "image": "https://sonosphere.fm/api/image/f2fb5be35accc2027d5ce5f91a615ded"
         },
@@ -2080,25 +2080,25 @@
         },
         {
           "name": "osquinn",
-          "plays": 225,
+          "plays": 224,
           "url": "https://sonosphere.fm/music/osquinn",
           "image": "https://sonosphere.fm/api/image/3333bd8980d21d7f348c3f98aa79cc04"
         },
         {
           "name": "OsamaSon",
-          "plays": 212,
+          "plays": 211,
           "url": "https://sonosphere.fm/music/OsamaSon",
           "image": "https://sonosphere.fm/api/image/65a5d2f505be98738acb70ee2ddef7ec"
         },
         {
           "name": "froe",
-          "plays": 176,
+          "plays": 174,
           "url": "https://sonosphere.fm/music/froe",
           "image": "https://sonosphere.fm/api/image/d01ab688485f3e297f08ab3e6f4d366c"
         },
         {
           "name": "Nettspend",
-          "plays": 173,
+          "plays": 171,
           "url": "https://sonosphere.fm/music/Nettspend",
           "image": "https://sonosphere.fm/api/image/661ee3d6cfd0373e146db62ae33725e7"
         },
@@ -2110,21 +2110,21 @@
         },
         {
           "name": "blxty",
-          "plays": 157,
+          "plays": 155,
           "url": "https://sonosphere.fm/music/blxty",
           "image": "https://sonosphere.fm/api/image/8871bd8aac1893999b7d3a3b67e09db3"
-        },
-        {
-          "name": "ksuuvi",
-          "plays": 153,
-          "url": "https://sonosphere.fm/music/ksuuvi",
-          "image": "https://sonosphere.fm/api/image/6810875ccdd0fb7b44645da747e41256"
         },
         {
           "name": "tropes",
           "plays": 153,
           "url": "https://sonosphere.fm/music/tropes",
           "image": "https://sonosphere.fm/api/image/5c233f800dc51765030241e114a03e4e"
+        },
+        {
+          "name": "ksuuvi",
+          "plays": 152,
+          "url": "https://sonosphere.fm/music/ksuuvi",
+          "image": "https://sonosphere.fm/api/image/6810875ccdd0fb7b44645da747e41256"
         },
         {
           "name": "Gunk",
@@ -2134,7 +2134,7 @@
         },
         {
           "name": "KAY NIVE$",
-          "plays": 125,
+          "plays": 123,
           "url": "https://sonosphere.fm/music/KAY+NIVE%24",
           "image": "https://sonosphere.fm/api/image/bb5912808d081e0adaba8d52dd12f896"
         },
@@ -2146,7 +2146,7 @@
         },
         {
           "name": "Harto Falión",
-          "plays": 93,
+          "plays": 92,
           "url": "https://sonosphere.fm/music/Harto+Fali%C3%B3n",
           "image": "https://sonosphere.fm/api/image/ab6269d032d6600d847f3be6d18ce214"
         },
@@ -2158,13 +2158,13 @@
         },
         {
           "name": "Edward Skeletrix",
-          "plays": 87,
+          "plays": 86,
           "url": "https://sonosphere.fm/music/Edward+Skeletrix",
           "image": "https://sonosphere.fm/api/image/b5cfd8d27825b8e6ab5ccf5cbca86d14"
         },
         {
           "name": "Im a Monster",
-          "plays": 87,
+          "plays": 86,
           "url": "https://sonosphere.fm/music/Im+a+Monster",
           "image": "https://sonosphere.fm/api/image/12f2c8f77c4e168239f7310968848a95"
         },
@@ -2176,7 +2176,7 @@
         },
         {
           "name": "prettifun",
-          "plays": 85,
+          "plays": 84,
           "url": "https://sonosphere.fm/music/prettifun",
           "image": "https://sonosphere.fm/api/image/e7eac1ab97659f01c357bcbc4e9a774f"
         },
@@ -2194,7 +2194,7 @@
         },
         {
           "name": "Yamamaya",
-          "plays": 75,
+          "plays": 74,
           "url": "https://sonosphere.fm/music/Yamamaya",
           "image": "https://sonosphere.fm/api/image/e761faa0d2c70dadd65fce888d2b1f63"
         },
@@ -2335,14 +2335,14 @@
         {
           "name": "him",
           "artist": "Nettspend",
-          "plays": 148,
+          "plays": 146,
           "url": "https://sonosphere.fm/music/Nettspend/him",
           "image": "https://sonosphere.fm/api/image/ca0661149912b620b42732573e7cb08e"
         },
         {
           "name": "Sic Parvis Magna",
           "artist": "heartstopmiami",
-          "plays": 127,
+          "plays": 126,
           "url": "https://sonosphere.fm/music/heartstopmiami/Sic+Parvis+Magna",
           "image": "https://sonosphere.fm/api/image/eb1884a6ecd34e0c3a7fa9b2d58a1938"
         },
@@ -2356,7 +2356,7 @@
         {
           "name": "Cheetah World 2",
           "artist": "Yuke",
-          "plays": 110,
+          "plays": 109,
           "url": "https://sonosphere.fm/music/Yuke/Cheetah+World+2",
           "image": "https://sonosphere.fm/api/image/8dcdaea30d69ca0690ce2af70a6b4d62"
         },
@@ -2384,14 +2384,14 @@
         {
           "name": "Miss Misery",
           "artist": "Yuke",
-          "plays": 96,
+          "plays": 95,
           "url": "https://sonosphere.fm/music/Yuke/Miss+Misery",
           "image": "https://sonosphere.fm/api/image/b6a86a876ae58667c04f35b75d953ce9"
         },
         {
           "name": "Psykotic",
           "artist": "OsamaSon",
-          "plays": 96,
+          "plays": 95,
           "url": "https://sonosphere.fm/music/OsamaSon/Psykotic",
           "image": "https://sonosphere.fm/api/image/3a4c291aee90bd645cb6027aa1f3a2e8"
         },
@@ -2433,23 +2433,9 @@
         {
           "name": "stars fell on trench",
           "artist": "osquinn",
-          "plays": 88,
+          "plays": 87,
           "url": "https://sonosphere.fm/music/osquinn/stars+fell+on+trench",
           "image": "https://sonosphere.fm/api/image/2af9f37e3aa82570159d28f86dbe9676"
-        },
-        {
-          "name": "bb",
-          "artist": "blxty",
-          "plays": 87,
-          "url": "https://sonosphere.fm/music/blxty/bb",
-          "image": "https://sonosphere.fm/api/image/d5b99098a0a68090729b312e6b7285f9"
-        },
-        {
-          "name": "Museum Music",
-          "artist": "Im a Monster",
-          "plays": 87,
-          "url": "https://sonosphere.fm/music/Im+a+Monster/Museum+Music",
-          "image": "https://sonosphere.fm/api/image/300a1e6a98e16b7eb91dabd75114259c"
         },
         {
           "name": "Whatevermind",
@@ -2459,11 +2445,18 @@
           "image": "https://sonosphere.fm/api/image/622df7552ea4ca0dd8ffe625b3de1e54"
         },
         {
-          "name": "Unmusique",
-          "artist": "Lucy Bedroque",
+          "name": "bb",
+          "artist": "blxty",
           "plays": 86,
-          "url": "https://sonosphere.fm/music/Lucy+Bedroque/Unmusique",
-          "image": "https://sonosphere.fm/api/image/decc04465077ee5fa3e323532a5137b3"
+          "url": "https://sonosphere.fm/music/blxty/bb",
+          "image": "https://sonosphere.fm/api/image/d5b99098a0a68090729b312e6b7285f9"
+        },
+        {
+          "name": "Museum Music",
+          "artist": "Im a Monster",
+          "plays": 86,
+          "url": "https://sonosphere.fm/music/Im+a+Monster/Museum+Music",
+          "image": "https://sonosphere.fm/api/image/300a1e6a98e16b7eb91dabd75114259c"
         },
         {
           "name": "c",
@@ -2471,6 +2464,13 @@
           "plays": 85,
           "url": "https://sonosphere.fm/music/Lucy+Bedroque/c",
           "image": "https://sonosphere.fm/api/image/bcbff3425054e30ae7b5419d0f88db8d"
+        },
+        {
+          "name": "Unmusique",
+          "artist": "Lucy Bedroque",
+          "plays": 84,
+          "url": "https://sonosphere.fm/music/Lucy+Bedroque/Unmusique",
+          "image": "https://sonosphere.fm/api/image/decc04465077ee5fa3e323532a5137b3"
         },
         {
           "name": "Backstage hologram",
@@ -2489,7 +2489,7 @@
         {
           "name": "FunHouse",
           "artist": "prettifun",
-          "plays": 80,
+          "plays": 79,
           "url": "https://sonosphere.fm/music/prettifun/FunHouse",
           "image": "https://sonosphere.fm/api/image/9f0ce71d4105f4b71378a875688cbd39"
         },
@@ -2503,14 +2503,14 @@
         {
           "name": "Museum Music",
           "artist": "Edward Skeletrix",
-          "plays": 74,
+          "plays": 73,
           "url": "https://sonosphere.fm/music/Edward+Skeletrix/Museum+Music",
           "image": "https://sonosphere.fm/api/image/a53818bb974affafafd41d49832be1a7"
         },
         {
           "name": "C0NSTANT CALAMITÀ",
           "artist": "heartstopmiami",
-          "plays": 73,
+          "plays": 72,
           "url": "https://sonosphere.fm/music/heartstopmiami/C0NSTANT+CALAMIT%C3%80",
           "image": "https://sonosphere.fm/api/image/428c7f11105605efcf1c338ed51f2414"
         },
@@ -2543,13 +2543,6 @@
           "image": "https://sonosphere.fm/api/image/430328c24f24487eb1254ff812a43d78"
         },
         {
-          "name": "die with an Audience",
-          "artist": "froe",
-          "plays": 67,
-          "url": "https://sonosphere.fm/music/froe/die+with+an+Audience",
-          "image": "https://sonosphere.fm/api/image/78fcdca755094095b7a00e41680c4099"
-        },
-        {
           "name": "GroakdontCroak vol. 1",
           "artist": "Xang",
           "plays": 66,
@@ -2564,6 +2557,13 @@
           "image": "https://sonosphere.fm/api/image/2e5b0ea3d09cf087dffe20acd78afbe0"
         },
         {
+          "name": "die with an Audience",
+          "artist": "froe",
+          "plays": 65,
+          "url": "https://sonosphere.fm/music/froe/die+with+an+Audience",
+          "image": "https://sonosphere.fm/api/image/78fcdca755094095b7a00e41680c4099"
+        },
+        {
           "name": "SISTERHOOD",
           "artist": "Lucy Bedroque",
           "plays": 64,
@@ -2573,7 +2573,7 @@
         {
           "name": "restored",
           "artist": "blxty",
-          "plays": 61,
+          "plays": 60,
           "url": "https://sonosphere.fm/music/blxty/restored",
           "image": "https://sonosphere.fm/api/image/085ff5915f528672b4bd33c623153337"
         },
@@ -2601,7 +2601,7 @@
         {
           "name": "ksuuvi buckets xtended",
           "artist": "ksuuvi",
-          "plays": 54,
+          "plays": 53,
           "url": "https://sonosphere.fm/music/ksuuvi/ksuuvi+buckets+xtended",
           "image": "https://sonosphere.fm/api/image/f83c3db45ff78949c6f753f38ec86046"
         },
@@ -2634,13 +2634,6 @@
           "image": "https://sonosphere.fm/api/image/50692113c84e643be039060009e330ea"
         },
         {
-          "name": "DeadEndParty",
-          "artist": "KAY NIVE$",
-          "plays": 43,
-          "url": "https://sonosphere.fm/music/KAY+NIVE%24/DeadEndParty",
-          "image": "https://sonosphere.fm/api/image/bb96fd7de2c5f5cccabb5710cbff3172"
-        },
-        {
           "name": "FIX YOUR HEART OR DIE",
           "artist": "sydney runner",
           "plays": 43,
@@ -2667,6 +2660,13 @@
           "plays": 43,
           "url": "https://sonosphere.fm/music/heartstopmiami/S.M.H.",
           "image": "https://sonosphere.fm/api/image/8b072b609d5be48546fb7300601ca5ff"
+        },
+        {
+          "name": "DeadEndParty",
+          "artist": "KAY NIVE$",
+          "plays": 42,
+          "url": "https://sonosphere.fm/music/KAY+NIVE%24/DeadEndParty",
+          "image": "https://sonosphere.fm/api/image/bb96fd7de2c5f5cccabb5710cbff3172"
         },
         {
           "name": "Let me die",
@@ -2697,13 +2697,6 @@
           "plays": 10,
           "url": "https://sonosphere.fm/music/osquinn/_/it's+nothing",
           "image": "https://sonosphere.fm/api/image/2af9f37e3aa82570159d28f86dbe9676"
-        },
-        {
-          "name": "Musician",
-          "artist": "heartstopmiami",
-          "plays": 10,
-          "url": "https://sonosphere.fm/music/heartstopmiami/_/Musician",
-          "image": "https://sonosphere.fm/api/image/eb1884a6ecd34e0c3a7fa9b2d58a1938"
         },
         {
           "name": "New Tune",
@@ -2753,6 +2746,13 @@
           "plays": 9,
           "url": "https://sonosphere.fm/music/Yuke/_/moneyteam92",
           "image": "https://sonosphere.fm/api/image/b6a86a876ae58667c04f35b75d953ce9"
+        },
+        {
+          "name": "Musician",
+          "artist": "heartstopmiami",
+          "plays": 9,
+          "url": "https://sonosphere.fm/music/heartstopmiami/_/Musician",
+          "image": "https://sonosphere.fm/api/image/eb1884a6ecd34e0c3a7fa9b2d58a1938"
         },
         {
           "name": "olive",
@@ -2879,13 +2879,6 @@
           "plays": 8,
           "url": "https://sonosphere.fm/music/bbyazul/_/brioche",
           "image": "https://sonosphere.fm/api/image/c92c3d6e5fa323000655ab93785df0e4"
-        },
-        {
-          "name": "CALAMITÀ",
-          "artist": "heartstopmiami",
-          "plays": 8,
-          "url": "https://sonosphere.fm/music/heartstopmiami/_/CALAMIT%C3%80",
-          "image": "https://sonosphere.fm/api/image/428c7f11105605efcf1c338ed51f2414"
         },
         {
           "name": "DIE YOUNG",
@@ -3033,6 +3026,13 @@
           "plays": 8,
           "url": "https://sonosphere.fm/music/osquinn/_/lowlife",
           "image": "https://sonosphere.fm/api/image/1637c3f7e2cc08cdfb32f86f7f624093"
+        },
+        {
+          "name": "Noir kei",
+          "artist": "kuru",
+          "plays": 8,
+          "url": "https://sonosphere.fm/music/kuru/_/Noir+kei",
+          "image": "https://sonosphere.fm/api/image/fe14b301c4b4b4165cf7a1c1b66b118e"
         }
       ]
     },
