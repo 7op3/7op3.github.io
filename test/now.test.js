@@ -5,15 +5,15 @@ import { nowSections } from '../lib/now.js';
 test('monthly Markdown headings become tiles without duplicating or losing paragraphs', () => {
   const result = nowSections('<h2>The site</h2>\n<p>First paragraph.</p>\n<h2>NIKKE</h2>\n<p>Second.</p><p>Third.</p>');
   assert.deepEqual(result, [
-    { titleHtml: 'The site', category: 'Making', body: '<p>First paragraph.</p>' },
-    { titleHtml: 'NIKKE', category: 'Playing', body: '<p>Second.</p><p>Third.</p>' },
+    { title: 'The site', titleHtml: 'The site', body: '<p>First paragraph.</p>' },
+    { title: 'NIKKE', titleHtml: 'NIKKE', body: '<p>Second.</p><p>Third.</p>' },
   ]);
 });
 
 test('future monthly topics, heading attributes, and introductory content are preserved', () => {
   const result = nowSections('<p>Intro.</p><h2 id="reading">Reading <em>lately</em></h2><p>A new topic.</p>');
   assert.equal(result[0].body, '<p>Intro.</p>');
-  assert.deepEqual(result[1], { titleHtml: 'Reading <em>lately</em>', category: 'This month', body: '<p>A new topic.</p>' });
+  assert.deepEqual(result[1], { title: 'Reading lately', titleHtml: 'Reading <em>lately</em>', body: '<p>A new topic.</p>' });
   assert.deepEqual(nowSections(''), []);
   assert.equal(nowSections('<p>No headings this month.</p>')[0].body, '<p>No headings this month.</p>');
 });

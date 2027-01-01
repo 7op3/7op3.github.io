@@ -25,12 +25,12 @@ layout: base.liquid
     <div class="month-name">{{ entry_updated | date: "%B", "UTC" }}</div><strong>{{ entry_updated | date: "%d", "UTC" }}</strong>
     <p class="year">{{ entry_updated | date: "%Y", "UTC" }}</p>
     <time datetime="{{ entry_updated | escape }}">{{ entry_updated | date: "%d %B %Y", "UTC" }}</time>
-    <div class="month-bottom"><span>{% for section in sections %}{% if section.titleHtml == "The site" %}Making a site.<br>{% elsif section.titleHtml == "NIKKE" %}Playing NIKKE.<br>{% elsif section.titleHtml != "" %}{{ section.titleHtml }}.<br>{% endif %}{% endfor %}Listening to music.</span><span aria-hidden="true">✳</span></div>
+    <div class="month-bottom"><span>{% for section in sections %}{% if section.title != "" %}{{ section.title }}.<br>{% endif %}{% endfor %}Listening to music.</span><span aria-hidden="true">✳</span></div>
   </aside>
   <div class="now-sections">
     {% for section in sections %}
     <section class="tile now-copy">
-      <p class="eyebrow">{{ section.category | upcase }}</p>
+      <p class="eyebrow">{% if section.title != "" %}{{ section.title | upcase }}{% else %}This month{% endif %}</p>
       {% if section.titleHtml != "" %}<h2>{{ section.titleHtml }}</h2>{% endif %}
       {{ section.body }}
     </section>
