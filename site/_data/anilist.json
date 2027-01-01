@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T23:15:18.073Z",
+  "fetchedAt": "2027-01-01T05:51:58.215Z",
   "data": {
     "anime": {
       "lists": [
@@ -600,7 +600,7 @@
             },
             {
               "status": "CURRENT",
-              "progress": 22,
+              "progress": 23,
               "score": 0,
               "media": {
                 "id": 163400,
